@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { Envelope, Umi } from './mascot/Mascot';
 import { FindHelpPage, type RequestComposer } from '../pages/FindHelpPage';
 import { invitationStatus } from '../pages/InvitationsPage';
 import { categoryLabel } from '../pages/SavedRequestsPage';
@@ -6,7 +7,7 @@ import { errorMessage, type Account } from '../services/api';
 import { useAuth } from '../services/auth';
 import { requestStatusLabels, type Inbox } from '../services/lifecycle';
 import { matchingApi, type CompanionType, type RequestBrief, type RequestCategory } from '../services/matching';
-import { go, mascot } from './ui';
+import { go } from './ui';
 
 type CategoryChoice = 'tech' | 'academic' | 'career' | 'team';
 const categories: [CategoryChoice, string][] = [['tech', 'Tech'], ['academic', 'Academic'], ['career', 'Career'], ['team', 'Team']];
@@ -20,7 +21,11 @@ const placeholders: Record<CategoryChoice, string> = {
 export function Home({ account, inbox, inboxError }: { account: Account; inbox: Inbox | null; inboxError: string }) {
   return <div className="home-grid">
     <div className="stack">
-      <FindHelpPage onSaved={(id, type) => go(`${type === 'HACKATHON_TEAM' ? 'team' : 'request'}/${id}`)} composer={(model) =>
+      <FindHelpPage onSaved={(id, type) => {
+        // Real, saved request: ask the request page to play the delivery moment once.
+        try { sessionStorage.setItem(`umate.delivery.${id}`, '1'); } catch { /* private mode: skip the moment */ }
+        go(`${type === 'HACKATHON_TEAM' ? 'team' : 'request'}/${id}`);
+      }} composer={(model) =>
         <Composer model={model} firstName={account.fullName.trim().split(/\s+/u)[0]} />} />
       <YourRequests />
     </div>
@@ -52,7 +57,10 @@ function Composer({ model, firstName }: { model: RequestComposer; firstName: str
   const [companion, setCompanion] = useState<CompanionType>('HACKATHON_TEAM');
   const [eventName, setEventName] = useState('');
   const [role, setRole] = useState('');
-  const { description, setDescription, maxDescription, analyzing, busy, aiReady, analyze, manual } = model;
+  const { description, setDescription, maxDescription, analyzing, busy, aiReady, analyze, manual, matching } = model;
+  const [focused, setFocused] = useState(false);
+  const typing = focused && description.length > 0;
+  const sending = analyzing || !!matching;
 
   function openManual() {
     const category: RequestCategory = selected === 'team' ? 'COMPANION'
@@ -76,9 +84,12 @@ function Composer({ model, firstName }: { model: RequestComposer; firstName: str
   }
 
   return <section className="hero">
-    <img src={mascot} alt="UMate mascot" className="mascot bob" />
-    <div><p className="greeting">Hi {firstName}</p><h1>Find someone who's been there.</h1></div>
-    <form className="composer" onSubmit={submit}>
+    <div className="hero-head"><p className="greeting">Hi {firstName}</p><h1>Find someone who's been there.</h1></div>
+    <div className="composer-wrap">
+      <div className="peek" aria-hidden="true">
+        <Umi width="100%" part="back" gaze={sending ? 'down' : 'pointer'} expression={typing ? 'attentive' : 'idle'} />
+      </div>
+      <form className="composer" onSubmit={submit} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
       <div className="seg" role="group" aria-label="Category">
         {categories.map(([choice, label]) => <button key={choice} type="button" className={selected === choice ? 'on' : undefined}
           aria-pressed={selected === choice} disabled={busy}
@@ -123,7 +134,13 @@ function Composer({ model, firstName }: { model: RequestComposer; firstName: str
         <button type="button" className="btn-txt" disabled={busy} onClick={openManual}>Enter manually</button>
       </div>}
       {!selected && aiReady === false && <p className="xs muted">AI is unavailable. Review your request manually.</p>}
-    </form>
+      </form>
+      <div className="peek peek-front" aria-hidden="true">
+        <Umi width="100%" part="front" arms={sending ? 'hold' : focused ? 'edge' : 'rest'}>
+          {sending && <Envelope style={{ left: '38%', top: '34%' }} />}
+        </Umi>
+      </div>
+    </div>
   </section>;
 }
 

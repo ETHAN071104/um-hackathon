@@ -13,7 +13,8 @@ import { ForYou } from './ForYou';
 import { Home } from './Home';
 import { Me } from './Me';
 import { RequestView } from './RequestView';
-import { Back, go, initials, mascot, Navigation } from './ui';
+import { Umi } from './mascot/Mascot';
+import { Back, go, initials, Navigation } from './ui';
 
 function getRoute() {
   return window.location.hash.replace(/^#\/?/u, '') || 'home';
@@ -79,7 +80,7 @@ function Login({ notice, onLogin }: { notice?: string; onLogin: () => void }) {
 
   return <section className="auth-view" aria-labelledby="login-title">
     <div className="auth-intro">
-      <img src={mascot} alt="UMate mascot" className="mascot bob" width="110" height="110" />
+      <Umi width={110} />
       <h1 id="login-title" className="display">Find someone who's been there.</h1>
       <p className="muted">For FSKTM students</p>
     </div>

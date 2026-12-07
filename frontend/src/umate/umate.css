@@ -240,3 +240,49 @@ summary{cursor:pointer}
   .request-intro h1{font-size:38px}
 }
 @media (prefers-reduced-motion:reduce){.bob,.hop,.pop{animation:none}.sw::after{transition:none}}
+
+/* ============ Final redesign: Playful Minimalism ============ */
+:root{--bg:#FAF9F5;--ink:#26201C;--brand:#C2502F;--brand-soft:#DDE9D5;--peach:#F4C3A7;--surface:#FFFFFF;
+  --display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;--font:'DM Sans',system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--font)}
+h1,h2,h3,.section-title{font-family:var(--display)}
+.hero{background:transparent;border-radius:0;padding:0;gap:8px}
+.hero-head{display:flex;flex-direction:column;gap:2px}
+.hero h1{font:700 26px/1.1 var(--display);letter-spacing:-.6px;padding:0;margin:0}
+.greeting{margin:0;font-size:14px;color:var(--brand);font-weight:500}
+.composer-wrap{position:relative;margin-top:62px}
+.composer{position:relative;z-index:1;background:var(--surface);border:1.5px solid var(--ink);border-radius:14px;box-shadow:0 2px 0 var(--ink)}
+.peek{position:absolute;right:28px;top:-86px;width:118px;z-index:0;pointer-events:none}
+.peek-front{z-index:2;top:-86px}
+.btn{border-bottom-width:0;box-shadow:0 2px 0 rgba(38,32,28,.35)}
+.seg button.on{background:var(--brand-soft);color:var(--ink)}
+@media (min-width:900px){.hero h1{font-size:34px}.composer-wrap{margin-top:76px}.peek{width:140px;top:-104px;right:40px}.peek-front{top:-104px}}
+
+/* Request journey and signature moments */
+.stage{position:relative;border:1.5px solid var(--ink);border-radius:14px;background:var(--surface);padding:14px 16px;overflow:hidden;display:grid;gap:10px}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stage-track{position:relative;height:96px}
+.stage-track .rig,.stage-track .envelope,.stage-track .peer{position:absolute}
+.peer{width:26px;height:26px;border-radius:50%;background:var(--brand-soft);border:1.5px solid var(--ink);display:grid;place-items:center;font:700 12px var(--display);opacity:0}
+.journey{display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.journey li{font-size:13px;display:flex;align-items:center;gap:6px}
+.journey li+li::before{content:'';width:14px;height:2px;background:var(--ink);opacity:.25}
+.journey .done{font-weight:600}
+.journey .done::after{content:'✓';color:var(--brand)}
+.arrival{position:relative;height:0;overflow:visible}
+.arrival .rig{position:absolute;right:12px;top:-96px}
+.answer-new{outline:2px solid var(--peach);outline-offset:3px;border-radius:12px;animation:new-answer 2.4s ease-out 1}
+@keyframes new-answer{from{background:var(--peach)}to{background:transparent}}
+.celebrate{position:relative;height:150px;display:flex;justify-content:center;align-items:flex-end}
+.celebrate .rig{position:absolute;bottom:0}
+.spark{position:absolute;left:50%;bottom:90px;font:700 20px var(--display);color:var(--brand);opacity:0}
+.skip{font-size:13px}
+.mati-note{display:flex;align-items:center;gap:10px}
+.err.calm{color:var(--ink)}
+.team-roster{background:var(--surface);border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px}
+.dnd-umi{flex:none;width:64px}
+.fy-heading .rig{margin-left:auto;margin-right:8px}
+.resolved{background:var(--brand-soft);border-radius:14px}
+.resolved img,.waiting img,.rig img{border:0;border-radius:0}
+.waiting{display:flex;align-items:center;gap:12px;padding:10px 0}
+.waiting p{margin:0}

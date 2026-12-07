@@ -1,0 +1,55 @@
+/* ============ Mascot rigs. Positions come from rig.ts; everything here is transform and opacity only. ============ */
+.rig{position:relative;display:block;flex:none;pointer-events:none;user-select:none;-webkit-user-select:none}
+.rig-lean,.rig-breathe{position:absolute;inset:0}
+.rig-lean{transform-origin:50% 96%;transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+.rig-breathe{transform-origin:50% 100%;animation:rig-breathe 4.8s ease-in-out infinite}
+@keyframes rig-breathe{50%{transform:scale(1.008,1.016)}}
+.rig img,.rig svg{max-width:none}
+.ly{position:absolute;display:block}
+img.ly{height:auto}
+.ly.face-svg{left:0;top:0;width:100%;height:100%;overflow:visible}
+
+/* Umi's eyes follow --gx/--gy (set from the pointer) and blink by squashing vertically. */
+.eye{transform:translate(calc(var(--gx,0) * 20%),calc(var(--gy,0) * 15%));transition:transform .14s ease-out}
+.eye img{display:block;width:100%;height:100%;transform-origin:50% 55%;transition:transform .07s ease-out}
+.rig[data-blink="1"] .eye img{transform:scaleY(.1)}
+.eyes-joy,.eyes-sleep,.mouth-o{opacity:0;transition:opacity .12s}
+
+/* Expressions */
+.rig-umi[data-expression="attentive"] .rig-lean{transform:translate(-2%,2.5%) rotate(-2.5deg) scale(1.03)}
+.rig-umi[data-expression="attentive"] .eye img{transform:scale(1.1)}
+.rig-umi[data-expression="attentive"][data-blink="1"] .eye img{transform:scale(1.1,.1)}
+.rig-umi[data-expression="attentive"] .mouth-smile{opacity:0}
+.rig-umi[data-expression="attentive"] .mouth-o{opacity:1}
+.rig-umi[data-expression="attentive"] .sprout{transform:rotate(-7deg) scaleY(1.05);transform-origin:50% 95%}
+.sprout{transition:transform .3s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 95%}
+.rig-umi[data-expression="joy"] .eye,.rig-umi[data-expression="sleep"] .eye{opacity:0}
+.rig-umi[data-expression="joy"] .eyes-joy,.rig-umi[data-expression="sleep"] .eyes-sleep{opacity:1}
+.rig-umi[data-expression="joy"] .mouth-smile{transform:scale(1.18);transform-origin:50% 40%}
+.rig-umi[data-expression="joy"] .sprout{animation:sprout-wiggle .5s ease-in-out 3}
+@keyframes sprout-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg)}70%{transform:rotate(8deg)}}
+.rig-umi[data-expression="sleep"] .rig-lean{transform:translateY(3%) rotate(2deg)}
+.rig-umi[data-expression="sleep"] .rig-breathe{animation-duration:6.5s}
+.rig-umi[data-expression="sleep"] .sprout{transform:rotate(14deg) scaleY(.96)}
+
+/* Arms: the lobes are short, so poses are mostly lifts and small swings, never long rotations. */
+.arm{transition:transform .32s cubic-bezier(.3,1.35,.5,1)}
+.rig[data-arms="edge"] .arm-l{transform:translate(14%,-10%) rotate(-18deg)}
+.rig[data-arms="edge"] .arm-r{transform:translate(-14%,-10%) rotate(18deg)}
+.rig[data-arms="hold"] .arm-l{transform:translate(38%,10%) rotate(32deg)}
+.rig[data-arms="hold"] .arm-r{transform:translate(-38%,10%) rotate(-32deg)}
+.rig[data-arms="raise"] .arm-r{transform:translate(8%,-52%) rotate(-24deg)}
+.rig-mati[data-arms="raise"] .arm-r{transform:none}
+.rig-mati[data-arms="raise"] .arm-l{transform:translate(-8%,-52%) rotate(24deg)}
+.rig[data-arms="cheer"] .arm-l{transform:translate(-10%,-50%) rotate(26deg)}
+.rig[data-arms="cheer"] .arm-r{transform:translate(10%,-50%) rotate(-26deg)}
+
+/* Props */
+.envelope{position:absolute;display:block;width:22%;height:auto;filter:drop-shadow(0 2px 0 rgba(38,32,28,.12))}
+.blanket{position:absolute;left:-9%;width:118%;top:60%;height:44%;transform-origin:50% 100%;animation:blanket-in .45s cubic-bezier(.3,1.2,.4,1) both}
+@keyframes blanket-in{from{opacity:0;transform:translateY(40%) scaleY(.7)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .rig-breathe,.rig-umi[data-expression="joy"] .sprout,.blanket{animation:none}
+  .rig-lean,.arm,.eye,.eye img,.sprout{transition:none}
+}

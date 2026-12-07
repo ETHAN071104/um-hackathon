@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { invitationStatus, useInvitationActions } from '../pages/InvitationsPage';
 import { categoryLabel } from '../pages/SavedRequestsPage';
 import type { Inbox, Invitation } from '../services/lifecycle';
-import { mascot, useDesktop } from './ui';
+import { Mati } from './mascot/Mascot';
+import { useDesktop } from './ui';
 
 export function ForYou({ inbox, error, refresh, initialSelection }: {
   inbox: Inbox | null; error: string; refresh: () => Promise<void>; initialSelection?: string;
@@ -15,12 +16,13 @@ export function ForYou({ inbox, error, refresh, initialSelection }: {
   return <>
     <div className="fy-heading">
       <div><h1 className="display">For you</h1>{inbox && <span className="small muted">{inbox.unreadCount} unread</span>}</div>
+      {!!inbox && inbox.unreadCount > 0 && <Mati width={44} arms="raise" />}
       <button className="btn-txt" onClick={() => void refresh()}>Refresh invitations</button>
     </div>
     {!inbox && !error && <p role="status">Loading invitations…</p>}
     {error && <p className="err" role="alert">{error}</p>}
     {!!inbox && items.length === 0 && <section className="empty-inbox">
-      <img src={mascot} alt="UMate mascot" className="mascot bob" width="120" height="120" />
+      <Mati width={96} expression="idle" />
       <h2 className="section-title">You're all caught up</h2>
       <a href="#/me" className="link small">Update your availability</a>
     </section>}
@@ -78,7 +80,7 @@ function InvitationDetail({ invitation, refresh, inline }: { invitation: Invitat
       <div className="invite-actions"><button className="btn" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send answer'}</button></div>
     </form>}
     {accepted && companion && <p className="small muted">Your name is shared after the requester confirms the connection.</p>}
-    {invitation.response && <div><h3 className="small">Your submitted response</h3>
+    {invitation.response && <div><Mati width={48} arms="raise" /><h3 className="small">Your submitted response</h3>
       <p className="request-description">{invitation.response.content}</p></div>}
     {notice && <p className="notice" role="status">{notice}</p>}
     {error && <p className="err" role="alert">{error}</p>}

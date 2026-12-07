@@ -14,6 +14,9 @@ export interface RequestComposer {
   analyzing: boolean;
   busy: boolean;
   aiReady: boolean | null;
+  /** True while the confirmed request is being matched by the backend. */
+  matching?: boolean;
+  error?: string;
   analyze: (event: FormEvent<HTMLFormElement>) => Promise<void>;
   manual: (category: RequestCategory, fields?: Partial<RequestDetails>) => void;
 }
@@ -97,7 +100,7 @@ export function FindHelpPage({ onSaved, composer }: {
   return <>
     {composer ? composer({
       description, setDescription: updateDescription, maxDescription: options?.maxDescription,
-      analyzing: busy === 'Interpreting your request…', busy: !!busy, aiReady, analyze, manual: startManual,
+      analyzing: busy === 'Interpreting your request…', busy: !!busy, aiReady, matching: busy === 'Finding eligible students…', error, analyze, manual: startManual,
     }) : <section className="account-panel" aria-labelledby="help-heading">
       <h2 id="help-heading">Who can Retriever find for you today?</h2>
       <form className="account-form" onSubmit={analyze}>
