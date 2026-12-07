@@ -1,0 +1,9 @@
+{
+  "question": {"role": "Requester", "lead": 23, "exit": 10},
+  "invite1": {"role": "Helper 01", "lead": 21, "exit": 10},
+  "originals": {"role": "Requester", "prefix": "Back to", "lead": 20, "exit": 10},
+  "academic_form": {"lines": ["Invitation for", "Academic FYP"], "lead": 18, "exit": 8},
+  "hackathon_form": {"lines": ["Developer participant", "for Campus Hack Day"], "lead": 22, "exit": 8},
+  "ride_form": {"lines": ["Eligible participant", "for the UM Main Gate", "to Universiti LRT route"], "lead": 21, "exit": 8},
+  "connections": {"lines": ["Connections"], "lead": 19, "exit": 8}
+}

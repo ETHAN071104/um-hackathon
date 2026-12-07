@@ -1,0 +1,30 @@
+{
+  "D01": [
+    "Let me show you how it works.",
+    "I've created a student account, and I'll describe some of my experience here.",
+    "UMate uses AI to suggest my skills and scores.",
+    "I can review them, make changes, or fill them in manually.",
+    "I can also decide whether I'm available to help other students."
+  ],
+  "D02": [
+    "Now, let's say I'm having trouble with a Java assignment.",
+    "Instead of filling in everything myself, I can just describe the problem.",
+    "UMate identifies the request as technical and suggests the relevant skills.",
+    "I'll check the details and confirm the request.",
+    "The system then looks for eligible students and sends out up to three invitations."
+  ],
+  "D03": [
+    "Let's see what happens on the other side.",
+    "The matched students receive an invitation.",
+    "They can accept it and share their own suggestions.",
+    "Back in my account, I can read their individual replies.",
+    "If I want a quick overview, Collective Wisdom brings their suggestions together, while keeping references to the original responses.",
+    "Once my problem is solved, I can close the request."
+  ],
+  "D04": [
+    "We also match students for final-year project guidance.",
+    "For Campus Hack Day, this student matched with a developer.",
+    "This ride-sharing request goes from UM Main Gate to Universiti LRT.",
+    "Once both students confirm, their connection appears here."
+  ]
+}

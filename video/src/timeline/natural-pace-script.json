@@ -1,0 +1,42 @@
+{
+  "T01": [
+    {"text":"Ask a question on the UMate home screen.", "hold":0.85},
+    {"text":"React sends the reviewed question. Java validates the form.", "hold":0.95},
+    {"text":"We turn the checked form into a HelpRequest.", "hold":0.80},
+    {"text":"MatchingEngine picks helpers. We prepare their invitations.", "hold":0.90},
+    {"text":"Java saves the request and its matches together.", "hold":1.45}
+  ],
+  "T02": [
+    {"text":"Profile edits give matching a reliable student record.", "hold":0.65},
+    {"text":"Student fields are private. Java checks the capability profile.", "hold":0.80},
+    {"text":"Fixed arrays replace ArrayList. Each insert advances the count.", "hold":0.95},
+    {"text":"The count bounds lookups. A full array rejects new records.", "hold":1.30}
+  ],
+  "T03": [
+    {"text":"Technical, Academic, and Campus Companion requests need different rules.", "hold":0.65},
+    {"text":"We put shared fields in the abstract HelpRequest class.", "hold":0.75},
+    {"text":"Three subclasses inherit those fields and supply their own rule.", "hold":0.95},
+    {"text":"MatchingEngine calls one method. Java picks the override at runtime.", "hold":1.35}
+  ],
+  "T04": [
+    {"text":"This debugging request needs someone who knows Java.", "hold":0.65},
+    {"text":"We check availability, credentials, confirmation, and exclude self-matches.", "hold":0.80},
+    {"text":"Skills and scores determine primary or fallback eligibility.", "hold":0.80},
+    {"text":"Within a tier, fewer selections over seven days means higher priority.", "hold":0.90},
+    {"text":"Fisher–Yates shuffles just the tied candidates.", "hold":1.20},
+    {"text":"We pick up to three distinct helpers, primary first.", "hold":1.35}
+  ],
+  "T05": [
+    {"text":"Collective Wisdom turns several replies into one summary.", "hold":0.65},
+    {"text":"OpenRouter also suggests profile skills and classifies requests.", "hold":0.90},
+    {"text":"Students review suggestions. Java validates returned fields and references.", "hold":0.95},
+    {"text":"Java still decides who matches and what gets saved.", "hold":1.30}
+  ],
+  "T06": [
+    {"text":"Confirming a request sends the reviewed form to Java.", "hold":0.65},
+    {"text":"Our controller calls the service and returns the saved ID.", "hold":0.90},
+    {"text":"Custom exceptions turn invalid operations into specific HTTP errors.", "hold":0.90},
+    {"text":"We atomically replace a text snapshot before publishing the saved state.", "hold":0.95},
+    {"text":"On restart, Java reads the same file and restores committed requests.", "hold":1.40}
+  ]
+}

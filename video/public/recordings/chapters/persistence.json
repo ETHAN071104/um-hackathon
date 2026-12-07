@@ -1,0 +1,84 @@
+{
+  "provider": "Live OpenRouter",
+  "configured": true,
+  "files": {
+    "fresh": {},
+    "seeded": {
+      "students.txt": {
+        "bytes": 3472,
+        "header": "retriever-students-v4",
+        "records": 12
+      }
+    },
+    "registered": {
+      "students.txt": {
+        "bytes": 3704,
+        "header": "retriever-students-v4",
+        "records": 13
+      }
+    },
+    "requestCreated": {
+      "students.txt": {
+        "bytes": 3704,
+        "header": "retriever-students-v4",
+        "records": 13
+      },
+      "requests.txt": {
+        "bytes": 2144,
+        "header": "retriever-requests-v2",
+        "records": 1
+      }
+    },
+    "resolved": {
+      "students.txt": {
+        "bytes": 3704,
+        "header": "retriever-students-v4",
+        "records": 13
+      },
+      "requests.txt": {
+        "bytes": 4300,
+        "header": "retriever-requests-v2",
+        "records": 1
+      }
+    },
+    "afterRestart": {
+      "students.txt": {
+        "bytes": 3704,
+        "header": "retriever-students-v4",
+        "records": 13
+      },
+      "requests.txt": {
+        "bytes": 4300,
+        "header": "retriever-requests-v2",
+        "records": 1
+      }
+    }
+  },
+  "restart": {
+    "stoppedPid": 73691,
+    "exitStatus": 130,
+    "startedPid": 73817,
+    "startupOutput": "Retriever Backend listening on http://localhost:49315 (13 student records loaded)",
+    "restoredSameRequest": true,
+    "originalResponses": 3,
+    "savedSummaryMatches": true
+  },
+  "exceptions": {
+    "DuplicateRecordException": {
+      "status": 409,
+      "message": "An account with that matric number already exists."
+    },
+    "InvalidInputException": {
+      "status": 400,
+      "message": "Passwords must match."
+    },
+    "AuthenticationException": {
+      "status": 401,
+      "message": "Invalid matric number or password."
+    },
+    "RecordNotFoundException": {
+      "status": 404,
+      "message": "Request not found."
+    }
+  }
+}

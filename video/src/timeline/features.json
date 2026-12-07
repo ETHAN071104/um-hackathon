@@ -1,0 +1,82 @@
+[
+  {
+    "id": "T01", "title": "How UMate works", "deck": "Turn a student’s question into a request Java can process.",
+    "chapter": "Technical explanation", "startFrame": 0, "duration": 15, "adjust": [-2, 5],
+    "speaker": "[System overview]", "ai": "voiceover/ai/T01.mp3", "human": "voiceover/human/T01.wav",
+    "visualCues": [0, 4.55, 9.25],
+    "subtitles": [
+      [0.25, "We built UMate to help students find classmates with relevant experience."],
+      [4.75, "React handles the screens. Our Java backend validates requests and manages student records."],
+      [9.45, "RequestService coordinates the submission. MatchingEngine chooses helpers, and Java saves the result."]
+    ]
+  },
+  {
+    "id": "T02", "title": "Managing student information", "deck": "Keep edits valid and keep the roster ready for matching.",
+    "chapter": "Technical explanation", "startFrame": 450, "duration": 25, "adjust": [-3, 6],
+    "speaker": "[Student profile presenter]", "ai": "voiceover/ai/T02.mp3", "human": "voiceover/human/T02.wav",
+    "visualCues": [0, 4.3, 9.3, 14.25, 19.9],
+    "subtitles": [
+      [0.25, "When students edit their profiles, the matching system needs consistent information."],
+      [4.48, "We encapsulated student details in private fields. An edit creates a new, validated Student."],
+      [9.48, "CapabilityProfile checks scores and skills so matching can use a consistent record."],
+      [14.42, "We use plain arrays instead of ArrayList. Each insert advances the active record count."],
+      [20.10, "Lookups scan occupied slots. Capacity checks reject excess records before a write."]
+    ],
+    "effects": [[15.22, "insert"], [16.42, "count"], [19.18, "count"]]
+  },
+  {
+    "id": "T03", "title": "Supporting different student needs", "deck": "Share the request structure and give each category its own eligibility rules.",
+    "chapter": "Technical explanation", "startFrame": 1200, "duration": 30, "adjust": [-3, 6],
+    "speaker": "[Request design presenter]", "ai": "voiceover/ai/T03.mp3", "human": "voiceover/human/T03.wav",
+    "visualCues": [0, 5.2, 11.3, 18.05, 24.1],
+    "subtitles": [
+      [0.25, "Students can ask for Technical, Academic, or Campus Companion help. Each needs different matching rules."],
+      [5.43, "We put shared details, like the requester and required skills, in the abstract HelpRequest class."],
+      [11.56, "The category chooses a subclass. It inherits the shared structure and implements its own eligibility method."],
+      [18.27, "MatchingEngine makes the same call through HelpRequest. Java dispatches it to the actual subclass at runtime."],
+      [24.3, "That lets us use one matching engine for skill-based help, hackathon teams, and ride requests."]
+    ]
+  },
+  {
+    "id": "T04", "title": "Finding the right people", "deck": "Filter first, prioritize fairly, then shuffle ties.",
+    "chapter": "Technical explanation", "startFrame": 2100, "duration": 30, "adjust": [-3, 6],
+    "speaker": "[Matching presenter]", "ai": "voiceover/ai/T04.mp3", "human": "voiceover/human/T04.wav",
+    "visualCues": [0, 4.4, 9.15, 14.6, 20.2, 25.4],
+    "subtitles": [
+      [0.25, "This CSV debugging request makes Java an essential skill."],
+      [4.56, "We exclude the requester and require availability, account credentials, and a confirmed profile."],
+      [9.38, "The Technical policy checks scores and skills. Primary starts at eighty, fallback at seventy."],
+      [14.82, "Within each tier, students with fewer selections over seven days get priority."],
+      [20.38, "We use Fisher–Yates to shuffle only ties, swapping within the eligible group."],
+      [25.64, "We fill up to three distinct slots, using primary candidates before fallback."]
+    ],
+    "effects": [[21.2, "swap"], [23.14, "swap"], [26.1, "select"]]
+  },
+  {
+    "id": "T05", "title": "Making UMate intelligent", "deck": "Use AI where students express what they know or need in their own words.",
+    "chapter": "Technical explanation", "startFrame": 3000, "duration": 20, "adjust": [-3, 6],
+    "speaker": "[AI integration presenter]", "ai": "voiceover/ai/T05.mp3", "human": "voiceover/human/T05.wav",
+    "visualCues": [0, 5.45, 10.25, 15.0],
+    "subtitles": [
+      [0.25, "We use AI to interpret student experience and requests, and synthesize helper replies into Collective Wisdom."],
+      [5.65, "Java sends the relevant information to OpenRouter over HTTPS and reads the structured response."],
+      [10.48, "Students review profiles and drafts. Java checks fields and summary references."],
+      [15.22, "Our Java backend still decides who qualifies, who has access, and what gets saved."]
+    ],
+    "effects": [[6.45, "send"]]
+  },
+  {
+    "id": "T06", "title": "Keeping UMate connected and reliable", "deck": "Validate each submission and commit it before showing success.",
+    "chapter": "Technical explanation", "startFrame": 3600, "duration": 25, "adjust": [-3, 6],
+    "speaker": "[API and persistence presenter]", "ai": "voiceover/ai/T06.mp3", "human": "voiceover/human/T06.wav",
+    "visualCues": [0, 4.3, 9.1, 14.15, 19.4],
+    "subtitles": [
+      [0.25, "When a student confirms their request, React sends the reviewed details to Java."],
+      [4.52, "RequestController reads the input. RequestService matches helpers and stages the request in the repository."],
+      [9.32, "The controller returns the saved request ID, which React uses to open the result."],
+      [14.4, "We catch custom exceptions and return specific responses when input or operations are invalid."],
+      [19.62, "Java atomically replaces TXT snapshots and reloads committed records on startup. We show this later."]
+    ],
+    "effects": [[4.85, "send"], [21.45, "save"]]
+  }
+]

@@ -1,0 +1,8 @@
+:root{
+  --bg:#FFFDF9; --surface:#FFFFFF; --ink:#2B2622; --ink-2:#4A403A; --muted:#6B625B; --faint:#B0A69D;
+  --line:#EFE7DF; --line-2:#E2D9D0;
+  --brand:#C2502F; --brand-dark:#943A1E; --brand-text:#B4462A; --brand-soft:#FBE3D6; --brand-tint:#FBEDE5;
+  --mint:#DDF3EA; --mint-ink:#146B52; --mint-deep:#0F4F3C; --green:#2E9E7A;
+  --amber:#9A6A00; --amber-soft:#FFF1C9;
+  --radius:12px; --font:'DM Sans',system-ui,sans-serif; --display:'Bricolage Grotesque','DM Sans',sans-serif;
+}

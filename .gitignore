@@ -1,0 +1,8 @@
+/backend/build/
+/backend/data/*
+!/backend/data/.gitkeep
+/frontend/dist/
+/frontend/node_modules/
+.DS_Store
+.env
+.env.*

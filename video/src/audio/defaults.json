@@ -1,0 +1,11 @@
+{
+  "narrationSource": "ai",
+  "narrationVolume": 0.94,
+  "musicEnabled": true,
+  "musicVolume": 0.22,
+  "ducking": true,
+  "soundEffectsEnabled": true,
+  "soundEffectsVolume": 0.28,
+  "recordingAudioEnabled": false,
+  "recordingAudioVolume": 1
+}

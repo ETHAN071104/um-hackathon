@@ -1,0 +1,49 @@
+.intro-frame { overflow: hidden; color: var(--ink); font: 500 28px/1.25 var(--font); }
+.intro-frame h1 { font-family: var(--display); font-optical-sizing: auto; }
+.intro-line { display: block; overflow: clip; letter-spacing: -.058em; }
+.intro-line > span { display: block; }
+.intro-answer { background: var(--brand-soft); }
+.intro-answer-title { position: absolute; left: 112px; top: 83px; }
+.intro-answer-why, .intro-answer-built { font-weight: 795; font-size: 145px; line-height: 1; }
+.intro-answer-brand { color: var(--brand-dark); font-weight: 900; font-size: 362px; line-height: 1; letter-spacing: -.07em; }
+.intro-answer-brand span span { color: var(--brand); }
+.intro-answer-mascot {
+  position: absolute;
+  left: 1446px;
+  top: 545px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 7px solid var(--bg);
+  object-fit: cover;
+}
+.intro-team { background: var(--bg); }
+.intro-team-alpha { background: transparent; }
+.intro-team-surface, .intro-team-guide { position: absolute; }
+.intro-team-surface { background: var(--mint); }
+.intro-team-guide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border: 4px dashed var(--mint-ink);
+  color: var(--mint-deep);
+  font-size: 24px;
+}
+.intro-team-guide strong { font: 780 40px/1.1 var(--display); }
+.intro-team-kicker, .intro-competition { position: absolute; left: 118px; top: 106px; font-size: 29px; font-weight: 750; letter-spacing: .07em; }
+.intro-team-title { position: absolute; left: 108px; top: 196px; }
+.intro-team-meet, .intro-team-the { font-weight: 795; font-size: 168px; line-height: .95; }
+.intro-team-team { padding: 0 17px 14px 1px; margin-top: 13px; font-weight: 890; font-size: 209px; line-height: 1.07; }
+.intro-team-team b { display: inline-block; background: var(--brand); color: var(--bg); padding: 0 27px 7px; box-shadow: 11px 11px 0 var(--ink); font-weight: inherit; }
+.intro-team-identity { position: absolute; left: 118px; top: 842px; max-width: 810px; color: var(--ink); display: grid; gap: 7px; overflow-wrap: anywhere; }
+.intro-team-identity strong { font: 720 47px/1.05 var(--display); }
+.intro-team-identity span { color: var(--muted); font-size: 25px; }
+.intro-track { background: var(--brand); color: var(--bg); }
+.intro-track .intro-line { padding-right: .08em; letter-spacing: -.045em; }
+.intro-competition { top: 86px; text-transform: uppercase; }
+.intro-track-label, .intro-track-number, .intro-track-name { position: absolute; width: max-content; text-transform: uppercase; }
+.intro-track-label { top: 187px; left: 118px; font-size: 105px; font-weight: 760; line-height: 1.15; }
+.intro-track-number { top: 270px; left: 83px; font-size: 530px; font-weight: 900; line-height: 1.03; }
+.intro-track-name { top: 339px; left: 904px; font-size: 136px; font-weight: 830; line-height: .99; }

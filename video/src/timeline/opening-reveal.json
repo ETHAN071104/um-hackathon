@@ -1,0 +1,17 @@
+[
+  {
+    "id": "I00",
+    "title": "UMate product reveal",
+    "deck": "",
+    "chapter": "Opening",
+    "startFrame": 0,
+    "duration": 7,
+    "adjust": [0, 0],
+    "speaker": "",
+    "ai": "",
+    "human": "",
+    "visualCues": [0, 0.2, 0.65, 1.6, 2.3, 3.3, 4.43, 5.1, 5.87],
+    "subtitles": [],
+    "effects": [[0.6, "send"], [2.57, "insert"], [4.53, "select"]]
+  }
+]

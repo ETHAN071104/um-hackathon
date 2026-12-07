@@ -1,0 +1,322 @@
+{
+  "cases": {
+    "InvalidInputException": {
+      "testClass": "PhaseTwoHttpTests",
+      "observedSites": [
+        "util.Json$Fields.add:54",
+        "util.Json$Fields.allow:66",
+        "util.Json$Parser.malformed:276"
+      ],
+      "assertedStatus": 400,
+      "output": "PASS body limits, safe validation errors, registration, and credential rejection"
+    },
+    "AuthenticationException": {
+      "testClass": "PhaseTwoHttpTests",
+      "observedSites": [
+        "controller.AccountController.bearerToken:84",
+        "repository.SessionRepository.requireIndex:58",
+        "service.AccountService.invalidCredentials:194"
+      ],
+      "assertedStatus": 401,
+      "output": "PASS body limits, safe validation errors, registration, and credential rejection"
+    },
+    "DuplicateRecordException": {
+      "testClass": "PhaseTwoHttpTests",
+      "observedSites": [
+        "service.AccountService.requireUnusedMatric:79"
+      ],
+      "assertedStatus": 409,
+      "output": "PASS body limits, safe validation errors, registration, and credential rejection"
+    },
+    "RecordNotFoundException": {
+      "testClass": "PhaseFourHttpTests",
+      "observedSites": [
+        "repository.RequestRepository.findOwned:124",
+        "service.RequestClassifier.source:91"
+      ],
+      "assertedStatus": 404,
+      "output": "PASS ownership, privacy, explicit confirmation, and durable no-op retry"
+    },
+    "RepositoryFullException": {
+      "testClass": "PhaseTwoHttpTests",
+      "observedSites": [
+        "repository.SessionRepository.create:33",
+        "repository.StudentRepository.add:31"
+      ],
+      "assertedStatus": 503,
+      "output": "PASS body limits, safe validation errors, registration, and credential rejection"
+    },
+    "DataPersistenceException": {
+      "testClass": "PhaseTwoHttpTests",
+      "observedSites": [
+        "repository.SnapshotFile.replace:65"
+      ],
+      "assertedStatus": 500,
+      "output": "PASS HTTP write failure returns 500 and preserves the committed account"
+    },
+    "LifecycleException": {
+      "testClass": "PhaseFiveHttpTests",
+      "observedSites": [
+        "exception.LifecycleException.conflict:16",
+        "model.Invitation.decide:30"
+      ],
+      "assertedStatus": 410,
+      "output": "PASS expired HTTP action and unsuccessful closure"
+    },
+    "ProfileProposalException": {
+      "testClass": "service.ai.PhaseThreeProviderTests",
+      "observedSites": [
+        "service.OnboardingService.requireDraft:118"
+      ],
+      "assertedStatus": 404,
+      "output": "PASS HTTP profile ownership, tamper rejection, explicit save, discard, and safe provider errors"
+    },
+    "AiException": {
+      "testClass": "service.ai.PhaseThreeProviderTests",
+      "observedSites": [
+        "service.RequestClassifier.classify:76",
+        "service.RequestClassifier.invalidOutput:112",
+        "service.RequestClassifier.unavailable:108",
+        "service.ai.AiProfileOutput.invalid:41",
+        "service.ai.OpenAiProvider.completion:85",
+        "service.ai.OpenAiProvider.timedOut:111",
+        "service.ai.OpenAiProvider.unavailable:107"
+      ],
+      "assertedStatus": 502,
+      "output": "PASS HTTP profile ownership, tamper rejection, explicit save, discard, and safe provider errors"
+    },
+    "RequestBodyException": {
+      "testClass": "PhaseTwoHttpTests",
+      "observedSites": [
+        "controller.AccountController.bodyText:107",
+        "controller.AccountController.bodyText:110"
+      ],
+      "assertedStatus": 413,
+      "output": "PASS body limits, safe validation errors, registration, and credential rejection"
+    },
+    "ResponseTooLargeException": {
+      "testClass": "service.ai.PhaseThreeProviderTests",
+      "observedSites": [
+        "service.ai.OpenAiProvider$BoundedBody.onNext:132"
+      ],
+      "assertedStatus": null,
+      "output": "PASS configurable HTTPS provider, structured wire contract, invalid key, upstream errors, body limit, and timeout"
+    }
+  },
+  "suites": {
+    "accounts": {
+      "testClass": "PhaseTwoHttpTests",
+      "passes": [
+        "PASS preserved public API and protected routes require authentication",
+        "PASS body limits, safe validation errors, registration, and credential rejection",
+        "PASS session-scoped authorization, safe responses, and independent logout",
+        "PASS HTTP write failure returns 500 and preserves the committed account"
+      ],
+      "traces": [
+        [
+          "controller.AccountController$RequestBodyException",
+          "controller.AccountController.bodyText:107"
+        ],
+        [
+          "controller.AccountController$RequestBodyException",
+          "controller.AccountController.bodyText:110"
+        ],
+        [
+          "exception.AuthenticationException",
+          "controller.AccountController.bearerToken:84"
+        ],
+        [
+          "exception.AuthenticationException",
+          "repository.SessionRepository.requireIndex:58"
+        ],
+        [
+          "exception.AuthenticationException",
+          "service.AccountService.invalidCredentials:194"
+        ],
+        [
+          "exception.DataPersistenceException",
+          "repository.SnapshotFile.replace:65"
+        ],
+        [
+          "exception.DuplicateRecordException",
+          "service.AccountService.requireUnusedMatric:79"
+        ],
+        [
+          "exception.InvalidInputException",
+          "util.Json$Fields.add:54"
+        ],
+        [
+          "exception.InvalidInputException",
+          "util.Json$Fields.allow:66"
+        ],
+        [
+          "exception.InvalidInputException",
+          "util.Json$Parser.malformed:276"
+        ],
+        [
+          "exception.RecordNotFoundException",
+          "repository.StudentRepository.findByMatricNumber:48"
+        ],
+        [
+          "exception.RepositoryFullException",
+          "repository.SessionRepository.create:33"
+        ],
+        [
+          "exception.RepositoryFullException",
+          "repository.StudentRepository.add:31"
+        ]
+      ]
+    },
+    "provider": {
+      "testClass": "service.ai.PhaseThreeProviderTests",
+      "passes": [
+        "PASS configurable HTTPS provider, structured wire contract, invalid key, upstream errors, body limit, and timeout",
+        "PASS HTTPS request classification, structured requirements, incomplete data, malformed results, timeout, and rejection",
+        "PASS HTTPS collective wisdom transport and OpenRouter configuration contract (no external call)",
+        "PASS HTTP profile ownership, tamper rejection, explicit save, discard, and safe provider errors"
+      ],
+      "traces": [
+        [
+          "controller.AccountController$RequestBodyException",
+          "controller.AccountController.bodyText:110"
+        ],
+        [
+          "exception.AiException",
+          "service.RequestClassifier.classify:76"
+        ],
+        [
+          "exception.AiException",
+          "service.RequestClassifier.invalidOutput:112"
+        ],
+        [
+          "exception.AiException",
+          "service.RequestClassifier.unavailable:108"
+        ],
+        [
+          "exception.AiException",
+          "service.ai.AiProfileOutput.invalid:41"
+        ],
+        [
+          "exception.AiException",
+          "service.ai.OpenAiProvider.completion:85"
+        ],
+        [
+          "exception.AiException",
+          "service.ai.OpenAiProvider.timedOut:111"
+        ],
+        [
+          "exception.AiException",
+          "service.ai.OpenAiProvider.unavailable:107"
+        ],
+        [
+          "exception.AuthenticationException",
+          "controller.AccountController.bearerToken:84"
+        ],
+        [
+          "exception.InvalidInputException",
+          "service.OnboardingService.validateDescription:152"
+        ],
+        [
+          "exception.InvalidInputException",
+          "util.Json$Fields.allow:66"
+        ],
+        [
+          "exception.InvalidInputException",
+          "util.Json$Fields.require:91"
+        ],
+        [
+          "exception.InvalidInputException",
+          "util.Json$Parser.malformed:276"
+        ],
+        [
+          "exception.InvalidInputException",
+          "util.RequestJson.read:37"
+        ],
+        [
+          "exception.ProfileProposalException",
+          "service.OnboardingService.requireDraft:118"
+        ],
+        [
+          "service.ai.OpenAiProvider$ResponseTooLargeException",
+          "service.ai.OpenAiProvider$BoundedBody.onNext:132"
+        ]
+      ]
+    },
+    "matching": {
+      "testClass": "PhaseFourHttpTests",
+      "passes": [
+        "PASS authenticated request endpoints, strict input, and public meeting areas",
+        "PASS ownership, privacy, explicit confirmation, and durable no-op retry",
+        "PASS manual fallback, zero-match response, and isolated collaboration settings"
+      ],
+      "traces": [
+        [
+          "exception.AiException",
+          "service.RequestClassifier.invalidOutput:112"
+        ],
+        [
+          "exception.AuthenticationException",
+          "controller.AccountController.bearerToken:84"
+        ],
+        [
+          "exception.InvalidInputException",
+          "model.RequestForm.checkDescription:75"
+        ],
+        [
+          "exception.InvalidInputException",
+          "model.RequestForm.text:86"
+        ],
+        [
+          "exception.InvalidInputException",
+          "util.Json$Fields.allow:66"
+        ],
+        [
+          "exception.InvalidInputException",
+          "util.Json$Parser.malformed:276"
+        ],
+        [
+          "exception.InvalidInputException",
+          "util.RequestJson.read:37"
+        ],
+        [
+          "exception.RecordNotFoundException",
+          "repository.RequestRepository.findOwned:124"
+        ],
+        [
+          "exception.RecordNotFoundException",
+          "service.RequestClassifier.source:91"
+        ]
+      ]
+    },
+    "lifecycle": {
+      "testClass": "PhaseFiveHttpTests",
+      "passes": [
+        "PASS authenticated inbox, persisted unread counts, isolated responses, summary, and request resolution",
+        "PASS expired HTTP action and unsuccessful closure",
+        "PASS collaboration views remain participant scoped and redact contact-like skill text"
+      ],
+      "traces": [
+        [
+          "exception.AuthenticationException",
+          "controller.AccountController.bearerToken:84"
+        ],
+        [
+          "exception.LifecycleException",
+          "exception.LifecycleException.conflict:16"
+        ],
+        [
+          "exception.LifecycleException",
+          "model.Invitation.decide:30"
+        ],
+        [
+          "exception.RecordNotFoundException",
+          "repository.RequestRepository.findOwned:124"
+        ],
+        [
+          "exception.RecordNotFoundException",
+          "service.RequestLifecycleService.ownedInvitation:309"
+        ]
+      ]
+    }
+  }
+}

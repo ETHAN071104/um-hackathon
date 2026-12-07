@@ -1,0 +1,618 @@
+[
+  {
+    "id": "T01",
+    "title": "How UMate works",
+    "deck": "Turn a student’s question into a request Java can process.",
+    "chapter": "Technical explanation",
+    "startFrame": 0,
+    "duration": 25.033333333333335,
+    "adjust": [
+      0,
+      90
+    ],
+    "speaker": "[System overview]",
+    "ai": "voiceover/ai/questions/T01.wav",
+    "human": "voiceover/human/T01.wav",
+    "visualCues": [
+      0,
+      5.033333333333333,
+      10.666666666666668,
+      14.766666666666667,
+      20.166666666666664
+    ],
+    "subtitles": [
+      [
+        0.26666666666666666,
+        "How does UMate process a student's request?"
+      ],
+      [
+        3.7,
+        "React sends the reviewed question. Java validates the form."
+      ],
+      [
+        10.933333333333334,
+        "We turn the checked form into a HelpRequest."
+      ],
+      [
+        15.033333333333333,
+        "MatchingEngine picks helpers. We prepare their invitations."
+      ],
+      [
+        20.433333333333334,
+        "Java saves the request and its matches together."
+      ]
+    ],
+    "effects": [],
+    "beats": [
+      {
+        "text": "How does UMate process a student's request?",
+        "audioSeconds": 2.8359791666666667,
+        "words": 7,
+        "rate": 114,
+        "start": 0.26666666666666666,
+        "end": 3.1026458333333333,
+        "cue": 0,
+        "hold": 0.4
+      },
+      {
+        "text": "React sends the reviewed question. Java validates the form.",
+        "rate": 108,
+        "words": 9,
+        "audioSeconds": 4.412608,
+        "cue": 5.033333333333333,
+        "start": 3.7,
+        "end": 8.112608,
+        "hold": 0.95
+      },
+      {
+        "text": "We turn the checked form into a HelpRequest.",
+        "rate": 106,
+        "words": 8,
+        "audioSeconds": 3.030431,
+        "cue": 10.666666666666668,
+        "start": 10.933333333333334,
+        "end": 13.963764333333334,
+        "hold": 0.8
+      },
+      {
+        "text": "MatchingEngine picks helpers. We prepare their invitations.",
+        "rate": 126,
+        "words": 7,
+        "audioSeconds": 4.22771,
+        "cue": 14.766666666666667,
+        "start": 15.033333333333333,
+        "end": 19.261043333333333,
+        "hold": 0.9
+      },
+      {
+        "text": "Java saves the request and its matches together.",
+        "rate": 108,
+        "words": 8,
+        "audioSeconds": 3.14059,
+        "cue": 20.166666666666664,
+        "start": 20.433333333333334,
+        "end": 23.573923333333333,
+        "hold": 1.45
+      }
+    ],
+    "question": {
+      "endFrame": 106,
+      "spokenStartFrame": 8,
+      "spokenEndFrame": 94,
+      "holdFrames": 12
+    }
+  },
+  {
+    "id": "T02",
+    "title": "Managing student information",
+    "deck": "Keep edits valid and keep the roster ready for matching.",
+    "chapter": "Technical explanation",
+    "startFrame": 751,
+    "duration": 22.7,
+    "adjust": [
+      0,
+      90
+    ],
+    "speaker": "[Student profile presenter]",
+    "ai": "voiceover/ai/questions/T02.wav",
+    "human": "voiceover/human/T02.wav",
+    "visualCues": [
+      0,
+      5.333333333333333,
+      11.066666666666666,
+      16.866666666666667
+    ],
+    "subtitles": [
+      [
+        0.26666666666666666,
+        "How do we manage student data without ArrayList?"
+      ],
+      [
+        4,
+        "Fixed arrays hold our records. Java keeps student fields private and validates scores."
+      ],
+      [
+        11.333333333333334,
+        "Fixed arrays replace ArrayList. Each insert advances the count."
+      ],
+      [
+        17.133333333333333,
+        "The count bounds lookups. A full array rejects new records."
+      ]
+    ],
+    "effects": [
+      [
+        13.466666666666667,
+        "insert"
+      ],
+      [
+        14.466666666666667,
+        "count"
+      ]
+    ],
+    "beats": [
+      {
+        "text": "How do we manage student data without ArrayList?",
+        "audioSeconds": 3.1494375,
+        "words": 8,
+        "rate": 114,
+        "start": 0.26666666666666666,
+        "end": 3.4161041666666665,
+        "cue": 0,
+        "hold": 0.4
+      },
+      {
+        "text": "Fixed arrays hold our records. Java keeps student fields private and validates scores.",
+        "audioSeconds": 6.044958333333334,
+        "words": 13,
+        "rate": 112,
+        "start": 4,
+        "end": 10.044958333333334,
+        "cue": 5.333333333333333,
+        "hold": 0.8
+      },
+      {
+        "text": "Fixed arrays replace ArrayList. Each insert advances the count.",
+        "rate": 114,
+        "words": 9,
+        "audioSeconds": 4.582086,
+        "cue": 11.066666666666666,
+        "start": 11.333333333333334,
+        "end": 15.915419333333334,
+        "hold": 0.95
+      },
+      {
+        "text": "The count bounds lookups. A full array rejects new records.",
+        "rate": 114,
+        "words": 10,
+        "audioSeconds": 4.248163,
+        "cue": 16.866666666666667,
+        "start": 17.133333333333333,
+        "end": 21.38149633333333,
+        "hold": 1.3
+      }
+    ],
+    "question": {
+      "endFrame": 115,
+      "spokenStartFrame": 8,
+      "spokenEndFrame": 103,
+      "holdFrames": 12
+    }
+  },
+  {
+    "id": "T03",
+    "title": "Supporting different student needs",
+    "deck": "Share the request structure and give each category its own eligibility rules.",
+    "chapter": "Technical explanation",
+    "startFrame": 1432,
+    "duration": 22.3,
+    "adjust": [
+      0,
+      90
+    ],
+    "speaker": "[Request design presenter]",
+    "ai": "voiceover/ai/questions/T03.wav",
+    "human": "voiceover/human/T03.wav",
+    "visualCues": [
+      0,
+      5.866666666666666,
+      10.733333333333333,
+      15.899999999999999
+    ],
+    "subtitles": [
+      [
+        0.26666666666666666,
+        "How do we support different requests using one system?"
+      ],
+      [
+        4.533333333333333,
+        "We put shared fields in the abstract HelpRequest class."
+      ],
+      [
+        11,
+        "Three subclasses inherit those fields and supply their own rule."
+      ],
+      [
+        16.166666666666668,
+        "MatchingEngine calls one method. Java picks the override at runtime."
+      ]
+    ],
+    "effects": [],
+    "beats": [
+      {
+        "text": "How do we support different requests using one system?",
+        "audioSeconds": 3.671895833333333,
+        "words": 9,
+        "rate": 116,
+        "start": 0.26666666666666666,
+        "end": 3.9385624999999997,
+        "cue": 0,
+        "hold": 0.4
+      },
+      {
+        "text": "We put shared fields in the abstract HelpRequest class.",
+        "rate": 120,
+        "words": 9,
+        "audioSeconds": 3.820816,
+        "cue": 5.866666666666666,
+        "start": 4.533333333333333,
+        "end": 8.354149333333334,
+        "hold": 0.75
+      },
+      {
+        "text": "Three subclasses inherit those fields and supply their own rule.",
+        "rate": 112,
+        "words": 10,
+        "audioSeconds": 3.949569,
+        "cue": 10.733333333333333,
+        "start": 11,
+        "end": 14.949569,
+        "hold": 0.95
+      },
+      {
+        "text": "MatchingEngine calls one method. Java picks the override at runtime.",
+        "rate": 122,
+        "words": 10,
+        "audioSeconds": 4.750113,
+        "cue": 15.899999999999999,
+        "start": 16.166666666666668,
+        "end": 20.916779666666667,
+        "hold": 1.35
+      }
+    ],
+    "question": {
+      "endFrame": 131,
+      "spokenStartFrame": 8,
+      "spokenEndFrame": 119,
+      "holdFrames": 12
+    }
+  },
+  {
+    "id": "T04",
+    "title": "Finding the right people",
+    "deck": "Filter first, prioritize fairly, then shuffle ties.",
+    "chapter": "Technical explanation",
+    "startFrame": 2101,
+    "duration": 32.7,
+    "adjust": [
+      0,
+      90
+    ],
+    "speaker": "[Matching presenter]",
+    "ai": "voiceover/ai/questions/T04.wav",
+    "human": "voiceover/human/T04.wav",
+    "visualCues": [
+      0,
+      4.4,
+      11.7,
+      16.633333333333333,
+      22.599999999999998,
+      27.166666666666664
+    ],
+    "subtitles": [
+      [
+        0.26666666666666666,
+        "How does UMate find the right people?"
+      ],
+      [
+        3.066666666666667,
+        "We check availability, credentials, confirmation, and exclude self-matches."
+      ],
+      [
+        11.966666666666667,
+        "Skills and scores determine primary or fallback eligibility."
+      ],
+      [
+        16.9,
+        "Within a tier, fewer selections over seven days means higher priority."
+      ],
+      [
+        22.866666666666667,
+        "Fisher–Yates shuffles just the tied candidates."
+      ],
+      [
+        27.433333333333334,
+        "We pick up to three distinct helpers, primary first."
+      ]
+    ],
+    "effects": [
+      [
+        24.4,
+        "swap"
+      ],
+      [
+        28.866666666666664,
+        "select"
+      ]
+    ],
+    "beats": [
+      {
+        "text": "How does UMate find the right people?",
+        "audioSeconds": 2.2090833333333335,
+        "words": 7,
+        "rate": 113,
+        "start": 0.26666666666666666,
+        "end": 2.47575,
+        "cue": 0,
+        "hold": 0.4
+      },
+      {
+        "text": "We check availability, credentials, confirmation, and exclude self-matches.",
+        "rate": 126,
+        "words": 8,
+        "audioSeconds": 6.224172,
+        "cue": 4.4,
+        "start": 3.066666666666667,
+        "end": 9.290838666666668,
+        "hold": 0.8
+      },
+      {
+        "text": "Skills and scores determine primary or fallback eligibility.",
+        "rate": 126,
+        "words": 8,
+        "audioSeconds": 3.865488,
+        "cue": 11.7,
+        "start": 11.966666666666667,
+        "end": 15.832154666666668,
+        "hold": 0.8
+      },
+      {
+        "text": "Within a tier, fewer selections over seven days means higher priority.",
+        "rate": 116,
+        "words": 11,
+        "audioSeconds": 4.773152,
+        "cue": 16.633333333333333,
+        "start": 16.9,
+        "end": 21.673151999999998,
+        "hold": 0.9
+      },
+      {
+        "text": "Fisher–Yates shuffles just the tied candidates.",
+        "rate": 126,
+        "words": 6,
+        "audioSeconds": 3.095964,
+        "cue": 22.599999999999998,
+        "start": 22.866666666666667,
+        "end": 25.962630666666666,
+        "hold": 1.2
+      },
+      {
+        "text": "We pick up to three distinct helpers, primary first.",
+        "rate": 118,
+        "words": 9,
+        "audioSeconds": 3.902132,
+        "cue": 27.166666666666664,
+        "start": 27.433333333333334,
+        "end": 31.33546533333333,
+        "hold": 1.35
+      }
+    ],
+    "question": {
+      "endFrame": 87,
+      "spokenStartFrame": 8,
+      "spokenEndFrame": 75,
+      "holdFrames": 12
+    }
+  },
+  {
+    "id": "T05",
+    "title": "Making UMate intelligent",
+    "deck": "Use AI where students express what they know or need in their own words.",
+    "chapter": "Technical explanation",
+    "startFrame": 3082,
+    "duration": 22.533333333333335,
+    "adjust": [
+      0,
+      90
+    ],
+    "speaker": "[AI integration presenter]",
+    "ai": "voiceover/ai/questions/T05.wav",
+    "human": "voiceover/human/T05.wav",
+    "visualCues": [
+      0,
+      4.633333333333334,
+      10.7,
+      17.333333333333332
+    ],
+    "subtitles": [
+      [
+        0.26666666666666666,
+        "How do we integrate AI into UMate?"
+      ],
+      [
+        3.3,
+        "Java uses OpenRouter for profiles, request categories, and summaries."
+      ],
+      [
+        10.966666666666667,
+        "Students review suggestions. Java validates returned fields and references."
+      ],
+      [
+        17.6,
+        "Java still decides who matches and what gets saved."
+      ]
+    ],
+    "effects": [
+      [
+        6.333333333333333,
+        "send"
+      ]
+    ],
+    "beats": [
+      {
+        "text": "How do we integrate AI into UMate?",
+        "audioSeconds": 2.4528541666666666,
+        "words": 7,
+        "rate": 115,
+        "start": 0.26666666666666666,
+        "end": 2.719520833333333,
+        "cue": 0,
+        "hold": 0.4
+      },
+      {
+        "text": "Java uses OpenRouter for profiles, request categories, and summaries.",
+        "audioSeconds": 5.8805,
+        "words": 9,
+        "rate": 126,
+        "start": 3.3,
+        "end": 9.180499999999999,
+        "cue": 4.633333333333334,
+        "hold": 0.9
+      },
+      {
+        "text": "Students review suggestions. Java validates returned fields and references.",
+        "rate": 126,
+        "words": 9,
+        "audioSeconds": 5.386395,
+        "cue": 10.7,
+        "start": 10.966666666666667,
+        "end": 16.35306166666667,
+        "hold": 0.95
+      },
+      {
+        "text": "Java still decides who matches and what gets saved.",
+        "rate": 108,
+        "words": 9,
+        "audioSeconds": 3.616599,
+        "cue": 17.333333333333332,
+        "start": 17.6,
+        "end": 21.216599000000002,
+        "hold": 1.3
+      }
+    ],
+    "question": {
+      "endFrame": 94,
+      "spokenStartFrame": 8,
+      "spokenEndFrame": 82,
+      "holdFrames": 12
+    }
+  },
+  {
+    "id": "T06",
+    "title": "Keeping UMate connected and reliable",
+    "deck": "Validate each submission and commit it before showing success.",
+    "chapter": "Technical explanation",
+    "startFrame": 3758,
+    "duration": 29.466666666666665,
+    "adjust": [
+      0,
+      90
+    ],
+    "speaker": "[API and persistence presenter]",
+    "ai": "voiceover/ai/questions/T06.wav",
+    "human": "voiceover/human/T06.wav",
+    "visualCues": [
+      0,
+      5,
+      10.233333333333333,
+      16.9,
+      22.766666666666666
+    ],
+    "subtitles": [
+      [
+        0.26666666666666666,
+        "How do we keep UMate connected and reliable?"
+      ],
+      [
+        3.6666666666666665,
+        "React posts the reviewed form. Java returns its saved ID."
+      ],
+      [
+        10.5,
+        "Custom exceptions turn invalid operations into specific HTTP errors."
+      ],
+      [
+        17.166666666666668,
+        "We atomically replace a text snapshot before publishing the saved state."
+      ],
+      [
+        23.03333333333333,
+        "On restart, Java reads the same file and restores committed requests."
+      ]
+    ],
+    "effects": [
+      [
+        18.95,
+        "save"
+      ]
+    ],
+    "beats": [
+      {
+        "text": "How do we keep UMate connected and reliable?",
+        "audioSeconds": 2.8011458333333334,
+        "words": 8,
+        "rate": 114,
+        "start": 0.26666666666666666,
+        "end": 3.0678125,
+        "cue": 0,
+        "hold": 0.4
+      },
+      {
+        "text": "React posts the reviewed form. Java returns its saved ID.",
+        "audioSeconds": 4.760958333333333,
+        "words": 10,
+        "rate": 108,
+        "start": 3.6666666666666665,
+        "end": 8.427624999999999,
+        "cue": 5,
+        "hold": 0.9
+      },
+      {
+        "text": "Custom exceptions turn invalid operations into specific HTTP errors.",
+        "rate": 126,
+        "words": 9,
+        "audioSeconds": 5.48381,
+        "cue": 10.233333333333333,
+        "start": 10.5,
+        "end": 15.98381,
+        "hold": 0.9
+      },
+      {
+        "text": "We atomically replace a text snapshot before publishing the saved state.",
+        "rate": 110,
+        "words": 11,
+        "audioSeconds": 4.621859,
+        "cue": 16.9,
+        "start": 17.166666666666668,
+        "end": 21.78852566666667,
+        "hold": 0.95
+      },
+      {
+        "text": "On restart, Java reads the same file and restores committed requests.",
+        "rate": 119,
+        "words": 11,
+        "audioSeconds": 5.017687,
+        "cue": 22.766666666666666,
+        "start": 23.03333333333333,
+        "end": 28.05102033333333,
+        "hold": 1.4
+      }
+    ],
+    "question": {
+      "endFrame": 105,
+      "spokenStartFrame": 8,
+      "spokenEndFrame": 93,
+      "holdFrames": 12
+    }
+  }
+]

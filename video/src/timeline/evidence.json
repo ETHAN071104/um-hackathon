@@ -1,0 +1,2664 @@
+{
+  "wiring": {
+    "path": "backend/src/controller/ApiController.java",
+    "ranges": [
+      [
+        45,
+        50
+      ]
+    ],
+    "lines": [
+      {
+        "number": 45,
+        "source": "    public ApiController(AccountService accounts, SessionRepository sessions, OnboardingService onboarding,"
+      },
+      {
+        "number": 46,
+        "source": "                         RequestClassifier classifier, RequestService requests, RequestSummaryService summaries, Clock clock) {"
+      },
+      {
+        "number": 47,
+        "source": "        this.accounts = new AccountController(accounts, sessions);"
+      },
+      {
+        "number": 48,
+        "source": "        this.onboarding = new OnboardingController(this.accounts, onboarding);"
+      },
+      {
+        "number": 49,
+        "source": "        this.requests = requests == null ? null : new RequestController(this.accounts, accounts, classifier, requests);"
+      },
+      {
+        "number": 50,
+        "source": "        this.lifecycle = requests == null ? null : new LifecycleController(this.accounts, accounts, requests, summaries, clock);"
+      }
+    ]
+  },
+  "matchCommit": {
+    "path": "backend/src/service/RequestService.java",
+    "ranges": [
+      [
+        67,
+        73
+      ]
+    ],
+    "lines": [
+      {
+        "number": 67,
+        "source": "        HelpRequest request = HelpRequest.create(UUID.randomUUID().toString(), owner, checked, source, now);"
+      },
+      {
+        "number": 68,
+        "source": "        synchronized (accounts) {"
+      },
+      {
+        "number": 69,
+        "source": "            MatchResult result = matching.match(request, lifecycle.availableCandidates(now), requests.getCommitted(), now);"
+      },
+      {
+        "number": 70,
+        "source": "            if (result.getSelectedCount() > 0) request.markMatched();"
+      },
+      {
+        "number": 71,
+        "source": "            RequestLifecycle state = RequestLifecycle.UNACTIVATED.append(lifecycle.createInvitations(request,"
+      },
+      {
+        "number": 72,
+        "source": "                    result.getSelectedIds(), result.getSelectedTiers(), now));"
+      },
+      {
+        "number": 73,
+        "source": "            CommittedRequest record = new CommittedRequest(request, result, key, state);"
+      }
+    ]
+  },
+  "commit": {
+    "path": "backend/src/service/RequestService.java",
+    "ranges": [
+      [
+        73,
+        79
+      ]
+    ],
+    "lines": [
+      {
+        "number": 73,
+        "source": "            CommittedRequest record = new CommittedRequest(request, result, key, state);"
+      },
+      {
+        "number": 74,
+        "source": "            RequestRepository proposed = requests.copy();"
+      },
+      {
+        "number": 75,
+        "source": "            proposed.add(record);"
+      },
+      {
+        "number": 76,
+        "source": "            store.save(proposed);"
+      },
+      {
+        "number": 77,
+        "source": "            requests = proposed;"
+      },
+      {
+        "number": 78,
+        "source": "            classifier.consume(owner, draftId);"
+      },
+      {
+        "number": 79,
+        "source": "            return new Commit(record, true);"
+      }
+    ]
+  },
+  "studentState": {
+    "path": "backend/src/model/Student.java",
+    "ranges": [
+      [
+        6,
+        13
+      ]
+    ],
+    "lines": [
+      {
+        "number": 6,
+        "source": "public final class Student {"
+      },
+      {
+        "number": 7,
+        "source": "    private final String studentId;"
+      },
+      {
+        "number": 8,
+        "source": "    private final String matricNumber;"
+      },
+      {
+        "number": 9,
+        "source": "    private final String fullName;"
+      },
+      {
+        "number": 10,
+        "source": "    private final int yearOfStudy;"
+      },
+      {
+        "number": 11,
+        "source": "    private final String programme;"
+      },
+      {
+        "number": 12,
+        "source": "    private final CapabilityProfile capabilityProfile;"
+      },
+      {
+        "number": 13,
+        "source": "    private final boolean available;"
+      }
+    ]
+  },
+  "studentValidate": {
+    "path": "backend/src/model/Student.java",
+    "ranges": [
+      [
+        38,
+        46
+      ]
+    ],
+    "lines": [
+      {
+        "number": 38,
+        "source": "        this.programme = Validation.requiredText(programme, \"Programme\");"
+      },
+      {
+        "number": 39,
+        "source": "        if (yearOfStudy < 1) {"
+      },
+      {
+        "number": 40,
+        "source": "            throw new InvalidInputException(\"Year of study must be at least 1.\");"
+      },
+      {
+        "number": 41,
+        "source": "        }"
+      },
+      {
+        "number": 42,
+        "source": "        if (capabilityProfile == null) {"
+      },
+      {
+        "number": 43,
+        "source": "            throw new InvalidInputException(\"A capability profile is required.\");"
+      },
+      {
+        "number": 44,
+        "source": "        }"
+      },
+      {
+        "number": 45,
+        "source": "        this.yearOfStudy = yearOfStudy;"
+      },
+      {
+        "number": 46,
+        "source": "        this.capabilityProfile = capabilityProfile;"
+      }
+    ]
+  },
+  "studentAccess": {
+    "path": "backend/src/model/Student.java",
+    "ranges": [
+      [
+        54,
+        60
+      ],
+      [
+        65,
+        69
+      ]
+    ],
+    "lines": [
+      {
+        "number": 54,
+        "source": "    public String getStudentId() { return studentId; }"
+      },
+      {
+        "number": 55,
+        "source": "    public String getMatricNumber() { return matricNumber; }"
+      },
+      {
+        "number": 56,
+        "source": "    public String getFullName() { return fullName; }"
+      },
+      {
+        "number": 57,
+        "source": "    public int getYearOfStudy() { return yearOfStudy; }"
+      },
+      {
+        "number": 58,
+        "source": "    public String getProgramme() { return programme; }"
+      },
+      {
+        "number": 59,
+        "source": "    public CapabilityProfile getCapabilityProfile() { return capabilityProfile; }"
+      },
+      {
+        "number": 60,
+        "source": "    public boolean isAvailable() { return available; }"
+      },
+      {
+        "number": 65,
+        "source": "    public Student withDetails(String fullName, String programme, int yearOfStudy, boolean available)"
+      },
+      {
+        "number": 66,
+        "source": "            throws InvalidInputException {"
+      },
+      {
+        "number": 67,
+        "source": "        return new Student(studentId, matricNumber, fullName, yearOfStudy, programme, capabilityProfile, available,"
+      },
+      {
+        "number": 68,
+        "source": "                credential, demo, collaborationPreferences);"
+      },
+      {
+        "number": 69,
+        "source": "    }"
+      }
+    ]
+  },
+  "parent": {
+    "path": "backend/src/model/HelpRequest.java",
+    "ranges": [
+      [
+        9,
+        17
+      ],
+      [
+        20,
+        25
+      ]
+    ],
+    "lines": [
+      {
+        "number": 9,
+        "source": "public abstract class HelpRequest {"
+      },
+      {
+        "number": 10,
+        "source": "    private final String requestId;"
+      },
+      {
+        "number": 11,
+        "source": "    private final String requesterId;"
+      },
+      {
+        "number": 12,
+        "source": "    private final RequestForm form;"
+      },
+      {
+        "number": 13,
+        "source": "    private final String[] essentialSkills;"
+      },
+      {
+        "number": 14,
+        "source": "    private final String[] preferredSkills;"
+      },
+      {
+        "number": 15,
+        "source": "    private final ClassificationSource source;"
+      },
+      {
+        "number": 16,
+        "source": "    private final Instant createdAt;"
+      },
+      {
+        "number": 17,
+        "source": "    private RequestStatus status = RequestStatus.OPEN;"
+      },
+      {
+        "number": 20,
+        "source": "                          Instant createdAt) throws InvalidInputException {"
+      },
+      {
+        "number": 21,
+        "source": "        this.requestId = Validation.requiredText(requestId, \"Request ID\");"
+      },
+      {
+        "number": 22,
+        "source": "        this.requesterId = Validation.requiredText(requesterId, \"Requester ID\");"
+      },
+      {
+        "number": 23,
+        "source": "        this.form = form.validate(true);"
+      },
+      {
+        "number": 24,
+        "source": "        this.essentialSkills = SkillTags.parse(this.form.essentialSkills());"
+      },
+      {
+        "number": 25,
+        "source": "        this.preferredSkills = SkillTags.parse(this.form.preferredSkills());"
+      }
+    ]
+  },
+  "factory": {
+    "path": "backend/src/model/HelpRequest.java",
+    "ranges": [
+      [
+        34,
+        38
+      ]
+    ],
+    "lines": [
+      {
+        "number": 34,
+        "source": "        return switch (form.category()) {"
+      },
+      {
+        "number": 35,
+        "source": "            case TECHNICAL -> new TechnicalRequest(id, owner, form, source, time);"
+      },
+      {
+        "number": 36,
+        "source": "            case ACADEMIC -> new AcademicRequest(id, owner, form, source, time);"
+      },
+      {
+        "number": 37,
+        "source": "            case COMPANION -> new CompanionRequest(id, owner, form, source, time);"
+      },
+      {
+        "number": 38,
+        "source": "        };"
+      }
+    ]
+  },
+  "technicalCtor": {
+    "path": "backend/src/model/TechnicalRequest.java",
+    "ranges": [
+      [
+        6,
+        10
+      ]
+    ],
+    "lines": [
+      {
+        "number": 6,
+        "source": "public final class TechnicalRequest extends HelpRequest {"
+      },
+      {
+        "number": 7,
+        "source": "    TechnicalRequest(String id, String owner, RequestForm form, ClassificationSource source, Instant time)"
+      },
+      {
+        "number": 8,
+        "source": "            throws InvalidInputException {"
+      },
+      {
+        "number": 9,
+        "source": "        super(id, owner, form, source, time);"
+      },
+      {
+        "number": 10,
+        "source": "    }"
+      }
+    ]
+  },
+  "overrides": {
+    "path": "backend/src/model/TechnicalRequest.java",
+    "ranges": [
+      [
+        12,
+        16
+      ]
+    ],
+    "lines": [
+      {
+        "number": 12,
+        "source": "    @Override"
+      },
+      {
+        "number": 13,
+        "source": "    public RequestCategory getCategory() { return RequestCategory.TECHNICAL; }"
+      },
+      {
+        "number": 14,
+        "source": ""
+      },
+      {
+        "number": 15,
+        "source": "    @Override"
+      },
+      {
+        "number": 16,
+        "source": "    public boolean meetsCategoryCriteria(Student candidate, boolean fallback) {"
+      }
+    ]
+  },
+  "abstractContract": {
+    "path": "backend/src/model/HelpRequest.java",
+    "ranges": [
+      [
+        90,
+        91
+      ]
+    ],
+    "lines": [
+      {
+        "number": 90,
+        "source": "    public abstract RequestCategory getCategory();"
+      },
+      {
+        "number": 91,
+        "source": "    public abstract boolean meetsCategoryCriteria(Student candidate, boolean fallback);"
+      }
+    ]
+  },
+  "abstractMethods": {
+    "path": "backend/src/model/HelpRequest.java",
+    "ranges": [
+      [
+        86,
+        91
+      ]
+    ],
+    "lines": [
+      {
+        "number": 86,
+        "source": "    public final boolean meetsCategoryCriteria(Student candidate) {"
+      },
+      {
+        "number": 87,
+        "source": "        return meetsCategoryCriteria(candidate, false);"
+      },
+      {
+        "number": 88,
+        "source": "    }"
+      },
+      {
+        "number": 89,
+        "source": ""
+      },
+      {
+        "number": 90,
+        "source": "    public abstract RequestCategory getCategory();"
+      },
+      {
+        "number": 91,
+        "source": "    public abstract boolean meetsCategoryCriteria(Student candidate, boolean fallback);"
+      }
+    ]
+  },
+  "dispatch": {
+    "path": "backend/src/service/MatchingEngine.java",
+    "ranges": [
+      [
+        68,
+        73
+      ]
+    ],
+    "lines": [
+      {
+        "number": 68,
+        "source": "    public boolean eligible(HelpRequest request, Student student, MatchResult.Tier tier) {"
+      },
+      {
+        "number": 69,
+        "source": "        CapabilityProfile profile = student.getCapabilityProfile();"
+      },
+      {
+        "number": 70,
+        "source": "        return !student.getStudentId().equals(request.getRequesterId()) && student.isAvailable()"
+      },
+      {
+        "number": 71,
+        "source": "                && student.getCredential() != null && profile.isConfirmed()"
+      },
+      {
+        "number": 72,
+        "source": "                && request.meetsCategoryCriteria(student, tier == MatchResult.Tier.FALLBACK);"
+      },
+      {
+        "number": 73,
+        "source": "    }"
+      }
+    ]
+  },
+  "technical": {
+    "path": "backend/src/model/TechnicalRequest.java",
+    "ranges": [
+      [
+        15,
+        21
+      ]
+    ],
+    "lines": [
+      {
+        "number": 15,
+        "source": "    @Override"
+      },
+      {
+        "number": 16,
+        "source": "    public boolean meetsCategoryCriteria(Student candidate, boolean fallback) {"
+      },
+      {
+        "number": 17,
+        "source": "        CapabilityProfile profile = candidate.getCapabilityProfile();"
+      },
+      {
+        "number": 18,
+        "source": "        int minimum = fallback ? MatchingPolicy.TECHNICAL_FALLBACK_MIN : MatchingPolicy.TECHNICAL_PRIMARY_MIN;"
+      },
+      {
+        "number": 19,
+        "source": "        return profile.getTechnicalScore() >= minimum && profile.getAcademicScore() >= MatchingPolicy.SECONDARY_MIN"
+      },
+      {
+        "number": 20,
+        "source": "                && relevantSkills(profile.getSkillTags(), false);"
+      },
+      {
+        "number": 21,
+        "source": "    }"
+      }
+    ]
+  },
+  "academic": {
+    "path": "backend/src/model/AcademicRequest.java",
+    "ranges": [
+      [
+        15,
+        22
+      ]
+    ],
+    "lines": [
+      {
+        "number": 15,
+        "source": "    @Override"
+      },
+      {
+        "number": 16,
+        "source": "    public boolean meetsCategoryCriteria(Student candidate, boolean fallback) {"
+      },
+      {
+        "number": 17,
+        "source": "        CapabilityProfile profile = candidate.getCapabilityProfile();"
+      },
+      {
+        "number": 18,
+        "source": "        int minimum = fallback ? MatchingPolicy.ACADEMIC_FALLBACK_MIN : MatchingPolicy.ACADEMIC_PRIMARY_MIN;"
+      },
+      {
+        "number": 19,
+        "source": "        return profile.getAcademicScore() >= minimum"
+      },
+      {
+        "number": 20,
+        "source": "                && (!getForm().computingRelated() || profile.getTechnicalScore() >= MatchingPolicy.SECONDARY_MIN)"
+      },
+      {
+        "number": 21,
+        "source": "                && relevantSkills(profile.getSkillTags(), false);"
+      },
+      {
+        "number": 22,
+        "source": "    }"
+      }
+    ]
+  },
+  "companion": {
+    "path": "backend/src/model/CompanionRequest.java",
+    "ranges": [
+      [
+        27,
+        36
+      ]
+    ],
+    "lines": [
+      {
+        "number": 27,
+        "source": "    @Override"
+      },
+      {
+        "number": 28,
+        "source": "    public boolean meetsCategoryCriteria(Student candidate, boolean fallback) {"
+      },
+      {
+        "number": 29,
+        "source": "        if (fallback) return false;"
+      },
+      {
+        "number": 30,
+        "source": "        CollaborationPreferences preferences = candidate.getCollaborationPreferences();"
+      },
+      {
+        "number": 31,
+        "source": "        if (type == CompanionType.RIDE_SHARING) return ride.compatibleWith(preferences.ride());"
+      },
+      {
+        "number": 32,
+        "source": "        CapabilityProfile profile = candidate.getCapabilityProfile();"
+      },
+      {
+        "number": 33,
+        "source": "        return profile.getCompanionScore() >= MatchingPolicy.COMPANION_PRIMARY_MIN"
+      },
+      {
+        "number": 34,
+        "source": "                && hackathon.compatibleWith(preferences.hackathon())"
+      },
+      {
+        "number": 35,
+        "source": "                && relevantSkills(profile.getSkillTags(), !hackathon.role().isEmpty());"
+      },
+      {
+        "number": 36,
+        "source": "    }"
+      }
+    ]
+  },
+  "studentArray": {
+    "path": "backend/src/repository/StudentRepository.java",
+    "ranges": [
+      [
+        12,
+        20
+      ]
+    ],
+    "lines": [
+      {
+        "number": 12,
+        "source": "    private final Student[] students;"
+      },
+      {
+        "number": 13,
+        "source": "    private int count;"
+      },
+      {
+        "number": 14,
+        "source": ""
+      },
+      {
+        "number": 15,
+        "source": "    public StudentRepository(int capacity) throws InvalidInputException {"
+      },
+      {
+        "number": 16,
+        "source": "        if (capacity < 1) {"
+      },
+      {
+        "number": 17,
+        "source": "            throw new InvalidInputException(\"Student repository capacity must be positive.\");"
+      },
+      {
+        "number": 18,
+        "source": "        }"
+      },
+      {
+        "number": 19,
+        "source": "        students = new Student[capacity];"
+      },
+      {
+        "number": 20,
+        "source": "    }"
+      }
+    ]
+  },
+  "studentInsert": {
+    "path": "backend/src/repository/StudentRepository.java",
+    "ranges": [
+      [
+        30,
+        35
+      ],
+      [
+        53,
+        55
+      ]
+    ],
+    "lines": [
+      {
+        "number": 30,
+        "source": "        if (count == students.length) {"
+      },
+      {
+        "number": 31,
+        "source": "            throw new RepositoryFullException(\"The student repository is full.\");"
+      },
+      {
+        "number": 32,
+        "source": "        }"
+      },
+      {
+        "number": 33,
+        "source": "        students[count] = student;"
+      },
+      {
+        "number": 34,
+        "source": "        count++;"
+      },
+      {
+        "number": 35,
+        "source": "    }"
+      },
+      {
+        "number": 53,
+        "source": "    public synchronized Student[] getAll() {"
+      },
+      {
+        "number": 54,
+        "source": "        return Arrays.copyOf(students, count);"
+      },
+      {
+        "number": 55,
+        "source": "    }"
+      }
+    ]
+  },
+  "studentIterate": {
+    "path": "backend/src/repository/StudentRepository.java",
+    "ranges": [
+      [
+        81,
+        86
+      ]
+    ],
+    "lines": [
+      {
+        "number": 81,
+        "source": "    private int indexById(String studentId) {"
+      },
+      {
+        "number": 82,
+        "source": "        for (int index = 0; index < count; index++) {"
+      },
+      {
+        "number": 83,
+        "source": "            if (students[index].getStudentId().equals(studentId)) return index;"
+      },
+      {
+        "number": 84,
+        "source": "        }"
+      },
+      {
+        "number": 85,
+        "source": "        return -1;"
+      },
+      {
+        "number": 86,
+        "source": "    }"
+      }
+    ]
+  },
+  "requestArray": {
+    "path": "backend/src/repository/RequestRepository.java",
+    "ranges": [
+      [
+        18,
+        25
+      ],
+      [
+        65,
+        69
+      ]
+    ],
+    "lines": [
+      {
+        "number": 18,
+        "source": "    private final HelpRequest[] requests;"
+      },
+      {
+        "number": 19,
+        "source": "    private final CommittedRequest[] committed;"
+      },
+      {
+        "number": 20,
+        "source": "    private int count;"
+      },
+      {
+        "number": 21,
+        "source": ""
+      },
+      {
+        "number": 22,
+        "source": "    public RequestRepository(int capacity) throws InvalidInputException {"
+      },
+      {
+        "number": 23,
+        "source": "        if (capacity < 1) throw new InvalidInputException(\"Request repository capacity must be positive.\");"
+      },
+      {
+        "number": 24,
+        "source": "        requests = new HelpRequest[capacity];"
+      },
+      {
+        "number": 25,
+        "source": "        committed = new CommittedRequest[capacity];"
+      },
+      {
+        "number": 65,
+        "source": "        }"
+      },
+      {
+        "number": 66,
+        "source": "        validateLifecycle(record, -1);"
+      },
+      {
+        "number": 67,
+        "source": "        requests[count] = request;"
+      },
+      {
+        "number": 68,
+        "source": "        committed[count++] = record;"
+      },
+      {
+        "number": 69,
+        "source": "    }"
+      }
+    ]
+  },
+  "sessionArray": {
+    "path": "backend/src/repository/SessionRepository.java",
+    "ranges": [
+      [
+        14,
+        15
+      ],
+      [
+        71,
+        75
+      ]
+    ],
+    "lines": [
+      {
+        "number": 14,
+        "source": "    private final UserSession[] sessions;"
+      },
+      {
+        "number": 15,
+        "source": "    private int sessionCount;"
+      },
+      {
+        "number": 71,
+        "source": "    private void removeAt(int index) {"
+      },
+      {
+        "number": 72,
+        "source": "        sessionCount--;"
+      },
+      {
+        "number": 73,
+        "source": "        sessions[index] = sessions[sessionCount];"
+      },
+      {
+        "number": 74,
+        "source": "        sessions[sessionCount] = null;"
+      },
+      {
+        "number": 75,
+        "source": "    }"
+      }
+    ]
+  },
+  "throwInput": {
+    "path": "backend/src/model/Student.java",
+    "ranges": [
+      [
+        39,
+        41
+      ]
+    ],
+    "lines": [
+      {
+        "number": 39,
+        "source": "        if (yearOfStudy < 1) {"
+      },
+      {
+        "number": 40,
+        "source": "            throw new InvalidInputException(\"Year of study must be at least 1.\");"
+      },
+      {
+        "number": 41,
+        "source": "        }"
+      }
+    ]
+  },
+  "catchInput": {
+    "path": "backend/src/controller/ApiController.java",
+    "ranges": [
+      [
+        59,
+        69
+      ]
+    ],
+    "lines": [
+      {
+        "number": 59,
+        "source": "            } catch (AuthenticationException exception) {"
+      },
+      {
+        "number": 60,
+        "source": "                exchange.getResponseHeaders().set(\"WWW-Authenticate\", \"Bearer realm=\\\"Retriever\\\"\");"
+      },
+      {
+        "number": 61,
+        "source": "                response = error(401, exception.getMessage());"
+      },
+      {
+        "number": 62,
+        "source": "            } catch (InvalidInputException exception) {"
+      },
+      {
+        "number": 63,
+        "source": "                response = error(400, exception.getMessage());"
+      },
+      {
+        "number": 64,
+        "source": "            } catch (DuplicateRecordException exception) {"
+      },
+      {
+        "number": 65,
+        "source": "                response = error(409, exception.getMessage());"
+      },
+      {
+        "number": 66,
+        "source": "            } catch (LifecycleException exception) {"
+      },
+      {
+        "number": 67,
+        "source": "                response = error(exception.kind() == LifecycleException.Kind.EXPIRED ? 410 : 409, exception.getMessage());"
+      },
+      {
+        "number": 68,
+        "source": "            } catch (RecordNotFoundException exception) {"
+      },
+      {
+        "number": 69,
+        "source": "                response = error(404, exception.getMessage());"
+      }
+    ]
+  },
+  "snapshot": {
+    "path": "backend/src/repository/SnapshotFile.java",
+    "ranges": [
+      [
+        24,
+        26
+      ],
+      [
+        48,
+        57
+      ]
+    ],
+    "lines": [
+      {
+        "number": 24,
+        "source": "    BufferedReader read() throws IOException {"
+      },
+      {
+        "number": 25,
+        "source": "        return Files.newBufferedReader(file, StandardCharsets.UTF_8);"
+      },
+      {
+        "number": 26,
+        "source": "    }"
+      },
+      {
+        "number": 48,
+        "source": "    void replace(WriteSnapshot update) throws DataPersistenceException {"
+      },
+      {
+        "number": 49,
+        "source": "        Path temporary = null;"
+      },
+      {
+        "number": 50,
+        "source": "        try {"
+      },
+      {
+        "number": 51,
+        "source": "            Files.createDirectories(file.getParent());"
+      },
+      {
+        "number": 52,
+        "source": "            temporary = Files.createTempFile(file.getParent(), \"retriever-snapshot-\", \".tmp\");"
+      },
+      {
+        "number": 53,
+        "source": "            try (BufferedWriter writer = Files.newBufferedWriter(temporary, StandardCharsets.UTF_8)) {"
+      },
+      {
+        "number": 54,
+        "source": "                update.write(writer);"
+      },
+      {
+        "number": 55,
+        "source": "            }"
+      },
+      {
+        "number": 56,
+        "source": "            Files.move(temporary, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);"
+      },
+      {
+        "number": 57,
+        "source": "        } catch (IOException failure) {"
+      }
+    ]
+  },
+  "load": {
+    "path": "backend/src/Main.java",
+    "ranges": [
+      [
+        45,
+        56
+      ]
+    ],
+    "lines": [
+      {
+        "number": 45,
+        "source": "            Path studentPath = Path.of(studentFile).toAbsolutePath().normalize();"
+      },
+      {
+        "number": 46,
+        "source": "            StudentFileStore store = new StudentFileStore(studentPath);"
+      },
+      {
+        "number": 47,
+        "source": "            try (FileChannel ownership = store.acquireOwnership()) {"
+      },
+      {
+        "number": 48,
+        "source": "                AccountService accounts = new AccountService(store, STUDENT_CAPACITY, pattern);"
+      },
+      {
+        "number": 49,
+        "source": "                if (seed) DemoSeeder.seed(accounts);"
+      },
+      {
+        "number": 50,
+        "source": "                else {"
+      },
+      {
+        "number": 51,
+        "source": "                    Path requestPath = Path.of(System.getenv().getOrDefault(\"RETRIEVER_REQUEST_FILE\","
+      },
+      {
+        "number": 52,
+        "source": "                            studentPath.resolveSibling(\"requests.txt\").toString())).toAbsolutePath().normalize();"
+      },
+      {
+        "number": 53,
+        "source": "                    if (requestPath.equals(studentPath)) throw new IllegalArgumentException(\"Use separate student and request snapshots.\");"
+      },
+      {
+        "number": 54,
+        "source": "                    RequestFileStore requestStore = new RequestFileStore(requestPath);"
+      },
+      {
+        "number": 55,
+        "source": "                    try (FileChannel requestOwnership = requestStore.acquireOwnership()) {"
+      },
+      {
+        "number": 56,
+        "source": "                        serve(accounts, requestStore);"
+      }
+    ]
+  },
+  "policy": {
+    "path": "backend/src/model/MatchingPolicy.java",
+    "ranges": [
+      [
+        7,
+        13
+      ]
+    ],
+    "lines": [
+      {
+        "number": 7,
+        "source": "    public static final int MAX_MATCHES = 3;"
+      },
+      {
+        "number": 8,
+        "source": "    public static final int TECHNICAL_PRIMARY_MIN = 80;"
+      },
+      {
+        "number": 9,
+        "source": "    public static final int TECHNICAL_FALLBACK_MIN = 70;"
+      },
+      {
+        "number": 10,
+        "source": "    public static final int ACADEMIC_PRIMARY_MIN = 80;"
+      },
+      {
+        "number": 11,
+        "source": "    public static final int ACADEMIC_FALLBACK_MIN = 70;"
+      },
+      {
+        "number": 12,
+        "source": "    public static final int SECONDARY_MIN = 40;"
+      },
+      {
+        "number": 13,
+        "source": "    public static final int COMPANION_PRIMARY_MIN = 60;"
+      }
+    ]
+  },
+  "relevantSkills": {
+    "path": "backend/src/model/HelpRequest.java",
+    "ranges": [
+      [
+        93,
+        97
+      ]
+    ],
+    "lines": [
+      {
+        "number": 93,
+        "source": "    protected boolean relevantSkills(String[] candidateSkills, boolean otherRelevantEvidence) {"
+      },
+      {
+        "number": 94,
+        "source": "        for (String tag : essentialSkills) {"
+      },
+      {
+        "number": 95,
+        "source": "            if (!SkillTags.contains(candidateSkills, tag)) return false;"
+      },
+      {
+        "number": 96,
+        "source": "        }"
+      },
+      {
+        "number": 97,
+        "source": "        if (essentialSkills.length > 0 || otherRelevantEvidence) return true;"
+      }
+    ]
+  },
+  "tiers": {
+    "path": "backend/src/service/MatchingEngine.java",
+    "ranges": [
+      [
+        53,
+        57
+      ],
+      [
+        60,
+        65
+      ]
+    ],
+    "lines": [
+      {
+        "number": 53,
+        "source": "            if (eligible(request, candidate, MatchResult.Tier.PRIMARY)) {"
+      },
+      {
+        "number": 54,
+        "source": "                primary[primaryCount++] = candidate;"
+      },
+      {
+        "number": 55,
+        "source": "            } else if (eligible(request, candidate, MatchResult.Tier.FALLBACK)) {"
+      },
+      {
+        "number": 56,
+        "source": "                fallback[fallbackCount++] = candidate;"
+      },
+      {
+        "number": 57,
+        "source": "            }"
+      },
+      {
+        "number": 60,
+        "source": "        String[] ids = new String[limit];"
+      },
+      {
+        "number": 61,
+        "source": "        MatchResult.Tier[] tiers = new MatchResult.Tier[limit];"
+      },
+      {
+        "number": 62,
+        "source": "        Instant since = now.minus(historyWindow);"
+      },
+      {
+        "number": 63,
+        "source": "        int picked = select(primary, primaryCount, MatchResult.Tier.PRIMARY, since, now, history, ids, tiers, 0);"
+      },
+      {
+        "number": 64,
+        "source": "        picked = select(fallback, fallbackCount, MatchResult.Tier.FALLBACK, since, now, history, ids, tiers, picked);"
+      },
+      {
+        "number": 65,
+        "source": "        return new Selection(considered, primaryCount, fallbackCount, Arrays.copyOf(ids, picked), Arrays.copyOf(tiers, picked));"
+      }
+    ]
+  },
+  "ties": {
+    "path": "backend/src/service/MatchingEngine.java",
+    "ranges": [
+      [
+        78,
+        81
+      ],
+      [
+        85,
+        98
+      ]
+    ],
+    "lines": [
+      {
+        "number": 78,
+        "source": "        int[] recent = new int[count];"
+      },
+      {
+        "number": 79,
+        "source": "        for (int i = 0; i < count; i++) {"
+      },
+      {
+        "number": 80,
+        "source": "            recent[i] = recentSelections(candidates[i].getStudentId(), history, since, now);"
+      },
+      {
+        "number": 81,
+        "source": "        }"
+      },
+      {
+        "number": 85,
+        "source": "        while (picked < selected.length) {"
+      },
+      {
+        "number": 86,
+        "source": "            int next = Integer.MAX_VALUE;"
+      },
+      {
+        "number": 87,
+        "source": "            for (int load : recent) {"
+      },
+      {
+        "number": 88,
+        "source": "                if (load > last && load < next) next = load;"
+      },
+      {
+        "number": 89,
+        "source": "            }"
+      },
+      {
+        "number": 90,
+        "source": "            if (next == Integer.MAX_VALUE) break;"
+      },
+      {
+        "number": 91,
+        "source": "            int tiedCount = 0;"
+      },
+      {
+        "number": 92,
+        "source": "            for (int i = 0; i < count; i++) {"
+      },
+      {
+        "number": 93,
+        "source": "                if (recent[i] == next) tied[tiedCount++] = candidates[i];"
+      },
+      {
+        "number": 94,
+        "source": "            }"
+      },
+      {
+        "number": 95,
+        "source": "            fisherYates(tied, tiedCount, random);"
+      },
+      {
+        "number": 96,
+        "source": "            for (int i = 0; i < tiedCount && picked < selected.length; i++) {"
+      },
+      {
+        "number": 97,
+        "source": "                selected[picked] = tied[i].getStudentId();"
+      },
+      {
+        "number": 98,
+        "source": "                tiers[picked++] = tier;"
+      }
+    ]
+  },
+  "shuffle": {
+    "path": "backend/src/service/MatchingEngine.java",
+    "ranges": [
+      [
+        125,
+        132
+      ]
+    ],
+    "lines": [
+      {
+        "number": 125,
+        "source": "    public static void fisherYates(Student[] candidates, int count, RandomGenerator random) {"
+      },
+      {
+        "number": 126,
+        "source": "        for (int i = count - 1; i > 0; i--) {"
+      },
+      {
+        "number": 127,
+        "source": "            int j = random.nextInt(i + 1);"
+      },
+      {
+        "number": 128,
+        "source": "            Student temporary = candidates[i];"
+      },
+      {
+        "number": 129,
+        "source": "            candidates[i] = candidates[j];"
+      },
+      {
+        "number": 130,
+        "source": "            candidates[j] = temporary;"
+      },
+      {
+        "number": 131,
+        "source": "        }"
+      },
+      {
+        "number": 132,
+        "source": "    }"
+      }
+    ]
+  },
+  "pick": {
+    "path": "backend/src/service/MatchingEngine.java",
+    "ranges": [
+      [
+        95,
+        99
+      ]
+    ],
+    "lines": [
+      {
+        "number": 95,
+        "source": "            fisherYates(tied, tiedCount, random);"
+      },
+      {
+        "number": 96,
+        "source": "            for (int i = 0; i < tiedCount && picked < selected.length; i++) {"
+      },
+      {
+        "number": 97,
+        "source": "                selected[picked] = tied[i].getStudentId();"
+      },
+      {
+        "number": 98,
+        "source": "                tiers[picked++] = tier;"
+      },
+      {
+        "number": 99,
+        "source": "            }"
+      }
+    ]
+  },
+  "provider": {
+    "path": "backend/src/service/ai/OpenAiProvider.java",
+    "ranges": [
+      [
+        58,
+        59
+      ],
+      [
+        61,
+        68
+      ],
+      [
+        87,
+        89
+      ]
+    ],
+    "lines": [
+      {
+        "number": 58,
+        "source": "    private String completion(String body) throws AiException {"
+      },
+      {
+        "number": 59,
+        "source": "        HttpRequest request = HttpRequest.newBuilder(configuration.endpoint()).timeout(timeout)"
+      },
+      {
+        "number": 61,
+        "source": "                .header(\"Content-Type\", \"application/json\")"
+      },
+      {
+        "number": 62,
+        "source": "                .header(\"Accept\", \"application/json\")"
+      },
+      {
+        "number": 63,
+        "source": "                .POST(HttpRequest.BodyPublishers.ofString(body))"
+      },
+      {
+        "number": 64,
+        "source": "                .build();"
+      },
+      {
+        "number": 65,
+        "source": "        CompletableFuture<HttpResponse<byte[]>> pending = client.sendAsync(request, ignored -> new BoundedBody());"
+      },
+      {
+        "number": 66,
+        "source": "        HttpResponse<byte[]> response;"
+      },
+      {
+        "number": 67,
+        "source": "        try {"
+      },
+      {
+        "number": 68,
+        "source": "            response = pending.get(timeout.toMillis(), TimeUnit.MILLISECONDS);"
+      },
+      {
+        "number": 87,
+        "source": "        if (status == 408 || status == 504) throw timedOut();"
+      },
+      {
+        "number": 88,
+        "source": "        if (status < 200 || status >= 300) throw unavailable();"
+      },
+      {
+        "number": 89,
+        "source": "        return readCompletion(response.body());"
+      }
+    ]
+  },
+  "prompts": {
+    "path": "backend/src/service/ai/OpenAiProvider.java",
+    "ranges": [
+      [
+        43,
+        56
+      ]
+    ],
+    "lines": [
+      {
+        "number": 43,
+        "source": "    @Override"
+      },
+      {
+        "number": 44,
+        "source": "    public String analyze(String description) throws AiException {"
+      },
+      {
+        "number": 45,
+        "source": "        return completion(ProfilePrompt.requestBody(configuration, description));"
+      },
+      {
+        "number": 46,
+        "source": "    }"
+      },
+      {
+        "number": 47,
+        "source": ""
+      },
+      {
+        "number": 48,
+        "source": "    @Override"
+      },
+      {
+        "number": 49,
+        "source": "    public String classifyRequest(String description) throws AiException {"
+      },
+      {
+        "number": 50,
+        "source": "        return completion(RequestPrompt.requestBody(configuration, description));"
+      },
+      {
+        "number": 51,
+        "source": "    }"
+      },
+      {
+        "number": 52,
+        "source": ""
+      },
+      {
+        "number": 53,
+        "source": "    @Override"
+      },
+      {
+        "number": 54,
+        "source": "    public String summarize(String question, String[] responses) throws AiException {"
+      },
+      {
+        "number": 55,
+        "source": "        return completion(SummaryPrompt.requestBody(configuration, question, responses));"
+      },
+      {
+        "number": 56,
+        "source": "    }"
+      }
+    ]
+  },
+  "aiValidate": {
+    "path": "backend/src/service/OnboardingService.java",
+    "ranges": [
+      [
+        70,
+        76
+      ]
+    ],
+    "lines": [
+      {
+        "number": 70,
+        "source": "        }"
+      },
+      {
+        "number": 71,
+        "source": ""
+      },
+      {
+        "number": 72,
+        "source": "        try {"
+      },
+      {
+        "number": 73,
+        "source": "            CapabilityProfile profile = AiProfileOutput.parse(provider.analyze(text));"
+      },
+      {
+        "number": 74,
+        "source": "            synchronized (this) {"
+      },
+      {
+        "number": 75,
+        "source": "                if (draft.generation != generation) {"
+      },
+      {
+        "number": 76,
+        "source": "                    throw new ProfileProposalException(ProfileProposalException.Kind.SUPERSEDED,"
+      }
+    ]
+  },
+  "frontend": {
+    "path": "frontend/src/services/api.ts",
+    "ranges": [
+      [
+        84,
+        96
+      ],
+      [
+        98,
+        101
+      ]
+    ],
+    "lines": [
+      {
+        "number": 84,
+        "source": "  const headers = new Headers({ Accept: 'application/json' });"
+      },
+      {
+        "number": 85,
+        "source": "  if (options.token) headers.set('Authorization', `Bearer ${options.token}`);"
+      },
+      {
+        "number": 86,
+        "source": "  if (options.body) headers.set('Content-Type', 'application/json');"
+      },
+      {
+        "number": 87,
+        "source": ""
+      },
+      {
+        "number": 88,
+        "source": "  let response: Response;"
+      },
+      {
+        "number": 89,
+        "source": "  try {"
+      },
+      {
+        "number": 90,
+        "source": "    response = await fetch(`/api/${path}`, {"
+      },
+      {
+        "number": 91,
+        "source": "      method: options.method,"
+      },
+      {
+        "number": 92,
+        "source": "      headers,"
+      },
+      {
+        "number": 93,
+        "source": "      body: options.body ? JSON.stringify(options.body) : undefined,"
+      },
+      {
+        "number": 94,
+        "source": "      signal: options.signal ?? AbortSignal.timeout(10000),"
+      },
+      {
+        "number": 95,
+        "source": "    });"
+      },
+      {
+        "number": 96,
+        "source": "  } catch {"
+      },
+      {
+        "number": 98,
+        "source": "  }"
+      },
+      {
+        "number": 99,
+        "source": "  let data: unknown;"
+      },
+      {
+        "number": 100,
+        "source": "  try {"
+      },
+      {
+        "number": 101,
+        "source": "    data = await response.json();"
+      }
+    ]
+  },
+  "endpoint": {
+    "path": "backend/src/controller/RequestController.java",
+    "ranges": [
+      [
+        65,
+        66
+      ],
+      [
+        71,
+        76
+      ]
+    ],
+    "lines": [
+      {
+        "number": 65,
+        "source": "            case \"/api/requests\" -> {"
+      },
+      {
+        "number": 66,
+        "source": "                if (method.equals(\"GET\")) {"
+      },
+      {
+        "number": 71,
+        "source": "                Json.Fields body = Json.parseDocument(AccountController.bodyText(exchange, MAX_SUBMISSION_BYTES));"
+      },
+      {
+        "number": 72,
+        "source": "                body.allow(\"submissionId\", \"draftId\", \"details\");"
+      },
+      {
+        "number": 73,
+        "source": "                RequestService.Commit result = requests.submit(owner, body.text(\"submissionId\"),"
+      },
+      {
+        "number": 74,
+        "source": "                        body.has(\"draftId\") ? body.text(\"draftId\") : \"\", RequestJson.readForm(body.object(\"details\")));"
+      },
+      {
+        "number": 75,
+        "source": "                return new ApiController.Response(result.created() ? 201 : 200, details(result.record()));"
+      },
+      {
+        "number": 76,
+        "source": "            }"
+      }
+    ]
+  },
+  "guiUpdate": {
+    "path": "frontend/src/pages/FindHelpPage.tsx",
+    "ranges": [
+      [
+        73,
+        83
+      ]
+    ],
+    "lines": [
+      {
+        "number": 73,
+        "source": "  async function submit(event: FormEvent<HTMLFormElement>) {"
+      },
+      {
+        "number": 74,
+        "source": "    event.preventDefault();"
+      },
+      {
+        "number": 75,
+        "source": "    if (!details) return;"
+      },
+      {
+        "number": 76,
+        "source": "    setBusy('Finding eligible students…');"
+      },
+      {
+        "number": 77,
+        "source": "    setError('');"
+      },
+      {
+        "number": 78,
+        "source": "    try {"
+      },
+      {
+        "number": 79,
+        "source": "      const result = await authorized((token) => matchingApi.submit(token, submissionId, draftId, details));"
+      },
+      {
+        "number": 80,
+        "source": "      onSaved(result.id, result.companionType);"
+      },
+      {
+        "number": 81,
+        "source": "    } catch (failure) {"
+      },
+      {
+        "number": 82,
+        "source": "      setError(errorMessage(failure));"
+      },
+      {
+        "number": 83,
+        "source": "    } finally {"
+      }
+    ]
+  },
+  "featureClient": {
+    "path": "frontend/src/services/matching.ts",
+    "ranges": [
+      [
+        90,
+        91
+      ]
+    ],
+    "lines": [
+      {
+        "number": 90,
+        "source": "  submit: (token: string, submissionId: string, draftId: string, details: RequestDetails) =>"
+      },
+      {
+        "number": 91,
+        "source": "    request<SavedRequest>('requests', { method: 'POST', token, body: { submissionId, draftId, details } }),"
+      }
+    ]
+  },
+  "featureStudent": {
+    "path": "backend/src/model/Student.java",
+    "ranges": [
+      [
+        9,
+        13
+      ],
+      [
+        39,
+        41
+      ],
+      [
+        65,
+        69
+      ]
+    ],
+    "lines": [
+      {
+        "number": 9,
+        "source": "    private final String fullName;"
+      },
+      {
+        "number": 10,
+        "source": "    private final int yearOfStudy;"
+      },
+      {
+        "number": 11,
+        "source": "    private final String programme;"
+      },
+      {
+        "number": 12,
+        "source": "    private final CapabilityProfile capabilityProfile;"
+      },
+      {
+        "number": 13,
+        "source": "    private final boolean available;"
+      },
+      {
+        "number": 39,
+        "source": "        if (yearOfStudy < 1) {"
+      },
+      {
+        "number": 40,
+        "source": "            throw new InvalidInputException(\"Year of study must be at least 1.\");"
+      },
+      {
+        "number": 41,
+        "source": "        }"
+      },
+      {
+        "number": 65,
+        "source": "    public Student withDetails(String fullName, String programme, int yearOfStudy, boolean available)"
+      },
+      {
+        "number": 66,
+        "source": "            throws InvalidInputException {"
+      },
+      {
+        "number": 67,
+        "source": "        return new Student(studentId, matricNumber, fullName, yearOfStudy, programme, capabilityProfile, available,"
+      },
+      {
+        "number": 68,
+        "source": "                credential, demo, collaborationPreferences);"
+      },
+      {
+        "number": 69,
+        "source": "    }"
+      }
+    ]
+  },
+  "featureProfile": {
+    "path": "backend/src/model/CapabilityProfile.java",
+    "ranges": [
+      [
+        45,
+        50
+      ],
+      [
+        94,
+        98
+      ]
+    ],
+    "lines": [
+      {
+        "number": 45,
+        "source": "        this.technicalScore = validateScore(technicalScore, \"Technical score\");"
+      },
+      {
+        "number": 46,
+        "source": "        this.academicScore = validateScore(academicScore, \"Academic score\");"
+      },
+      {
+        "number": 47,
+        "source": "        this.companionScore = validateScore(companionScore, \"Companion score\");"
+      },
+      {
+        "number": 48,
+        "source": "        if (skillTags == null || skillTags.length > MAX_SKILLS) {"
+      },
+      {
+        "number": 49,
+        "source": "            throw new InvalidInputException(\"Provide an array with at most \" + MAX_SKILLS + \" skill tags.\");"
+      },
+      {
+        "number": 50,
+        "source": "        }"
+      },
+      {
+        "number": 94,
+        "source": "    private static int validateScore(int score, String field) throws InvalidInputException {"
+      },
+      {
+        "number": 95,
+        "source": "        if (score < 0 || score > 100) {"
+      },
+      {
+        "number": 96,
+        "source": "            throw new InvalidInputException(field + \" must be between 0 and 100.\");"
+      },
+      {
+        "number": 97,
+        "source": "        }"
+      },
+      {
+        "number": 98,
+        "source": "        return score;"
+      }
+    ]
+  },
+  "featureStudentArray": {
+    "path": "backend/src/repository/StudentRepository.java",
+    "ranges": [
+      [
+        12,
+        13
+      ]
+    ],
+    "lines": [
+      {
+        "number": 12,
+        "source": "    private final Student[] students;"
+      },
+      {
+        "number": 13,
+        "source": "    private int count;"
+      }
+    ]
+  },
+  "featureRequestArray": {
+    "path": "backend/src/repository/RequestRepository.java",
+    "ranges": [
+      [
+        18,
+        20
+      ]
+    ],
+    "lines": [
+      {
+        "number": 18,
+        "source": "    private final HelpRequest[] requests;"
+      },
+      {
+        "number": 19,
+        "source": "    private final CommittedRequest[] committed;"
+      },
+      {
+        "number": 20,
+        "source": "    private int count;"
+      }
+    ]
+  },
+  "featureApi": {
+    "path": "backend/src/controller/RequestController.java",
+    "ranges": [
+      [
+        72,
+        76
+      ]
+    ],
+    "lines": [
+      {
+        "number": 72,
+        "source": "                body.allow(\"submissionId\", \"draftId\", \"details\");"
+      },
+      {
+        "number": 73,
+        "source": "                RequestService.Commit result = requests.submit(owner, body.text(\"submissionId\"),"
+      },
+      {
+        "number": 74,
+        "source": "                        body.has(\"draftId\") ? body.text(\"draftId\") : \"\", RequestJson.readForm(body.object(\"details\")));"
+      },
+      {
+        "number": 75,
+        "source": "                return new ApiController.Response(result.created() ? 201 : 200, details(result.record()));"
+      },
+      {
+        "number": 76,
+        "source": "            }"
+      }
+    ]
+  },
+  "featureCategoryDispatch": {
+    "path": "backend/src/service/MatchingEngine.java",
+    "ranges": [
+      [
+        72,
+        73
+      ]
+    ],
+    "lines": [
+      {
+        "number": 72,
+        "source": "                && request.meetsCategoryCriteria(student, tier == MatchResult.Tier.FALLBACK);"
+      },
+      {
+        "number": 73,
+        "source": "    }"
+      }
+    ]
+  },
+  "featureAcademicRule": {
+    "path": "backend/src/model/AcademicRequest.java",
+    "ranges": [
+      [
+        18,
+        21
+      ]
+    ],
+    "lines": [
+      {
+        "number": 18,
+        "source": "        int minimum = fallback ? MatchingPolicy.ACADEMIC_FALLBACK_MIN : MatchingPolicy.ACADEMIC_PRIMARY_MIN;"
+      },
+      {
+        "number": 19,
+        "source": "        return profile.getAcademicScore() >= minimum"
+      },
+      {
+        "number": 20,
+        "source": "                && (!getForm().computingRelated() || profile.getTechnicalScore() >= MatchingPolicy.SECONDARY_MIN)"
+      },
+      {
+        "number": 21,
+        "source": "                && relevantSkills(profile.getSkillTags(), false);"
+      }
+    ]
+  },
+  "featureCommit": {
+    "path": "backend/src/service/RequestService.java",
+    "ranges": [
+      [
+        74,
+        77
+      ]
+    ],
+    "lines": [
+      {
+        "number": 74,
+        "source": "            RequestRepository proposed = requests.copy();"
+      },
+      {
+        "number": 75,
+        "source": "            proposed.add(record);"
+      },
+      {
+        "number": 76,
+        "source": "            store.save(proposed);"
+      },
+      {
+        "number": 77,
+        "source": "            requests = proposed;"
+      }
+    ]
+  },
+  "featureSnapshot": {
+    "path": "backend/src/repository/SnapshotFile.java",
+    "ranges": [
+      [
+        25,
+        25
+      ],
+      [
+        53,
+        54
+      ],
+      [
+        56,
+        56
+      ]
+    ],
+    "lines": [
+      {
+        "number": 25,
+        "source": "        return Files.newBufferedReader(file, StandardCharsets.UTF_8);"
+      },
+      {
+        "number": 53,
+        "source": "            try (BufferedWriter writer = Files.newBufferedWriter(temporary, StandardCharsets.UTF_8)) {"
+      },
+      {
+        "number": 54,
+        "source": "                update.write(writer);"
+      },
+      {
+        "number": 56,
+        "source": "            Files.move(temporary, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);"
+      }
+    ]
+  },
+  "featureRequestValidation": {
+    "path": "backend/src/model/RequestForm.java",
+    "ranges": [
+      [
+        12,
+        16
+      ]
+    ],
+    "lines": [
+      {
+        "number": 12,
+        "source": "    public RequestForm validate(boolean complete) throws InvalidInputException {"
+      },
+      {
+        "number": 13,
+        "source": "        if (category == null) throw new InvalidInputException(\"Choose a valid request category.\");"
+      },
+      {
+        "number": 14,
+        "source": "        String name = text(title, 100, \"Title\", true, false);"
+      },
+      {
+        "number": 15,
+        "source": "        String detail = checkDescription(description);"
+      },
+      {
+        "number": 16,
+        "source": "        String essential = String.join(\"\\n\", SkillTags.parse(essentialSkills));"
+      }
+    ]
+  },
+  "proofRequestService": {
+    "path": "backend/src/service/RequestService.java",
+    "ranges": [
+      [
+        55,
+        55
+      ],
+      [
+        67,
+        67
+      ],
+      [
+        69,
+        69
+      ],
+      [
+        71,
+        73
+      ],
+      [
+        76,
+        77
+      ]
+    ],
+    "lines": [
+      {
+        "number": 55,
+        "source": "        RequestForm checked = form.validate(true);"
+      },
+      {
+        "number": 67,
+        "source": "        HelpRequest request = HelpRequest.create(UUID.randomUUID().toString(), owner, checked, source, now);"
+      },
+      {
+        "number": 69,
+        "source": "            MatchResult result = matching.match(request, lifecycle.availableCandidates(now), requests.getCommitted(), now);"
+      },
+      {
+        "number": 71,
+        "source": "            RequestLifecycle state = RequestLifecycle.UNACTIVATED.append(lifecycle.createInvitations(request,"
+      },
+      {
+        "number": 72,
+        "source": "                    result.getSelectedIds(), result.getSelectedTiers(), now));"
+      },
+      {
+        "number": 73,
+        "source": "            CommittedRequest record = new CommittedRequest(request, result, key, state);"
+      },
+      {
+        "number": 76,
+        "source": "            store.save(proposed);"
+      },
+      {
+        "number": 77,
+        "source": "            requests = proposed;"
+      }
+    ]
+  },
+  "naturalSummaryValidation": {
+    "path": "backend/src/service/RequestSummaryService.java",
+    "ranges": [
+      [
+        104,
+        104
+      ],
+      [
+        109,
+        109
+      ]
+    ],
+    "lines": [
+      {
+        "number": 104,
+        "source": "            String[] refs = RequestJson.strings(fields.array(\"sourceResponseIds\"));"
+      },
+      {
+        "number": 109,
+        "source": "                if (index < 0 || index >= expected || seen[index]) throw new InvalidInputException(\"Invalid summary reference.\");"
+      }
+    ]
+  },
+  "naturalRestart": {
+    "path": "backend/src/service/RequestService.java",
+    "ranges": [
+      [
+        47,
+        47
+      ]
+    ],
+    "lines": [
+      {
+        "number": 47,
+        "source": "        requests = store.load(capacity);"
+      }
+    ]
+  },
+  "tailInvalid": {
+    "path": "backend/src/service/AccountService.java",
+    "ranges": [
+      [
+        39,
+        39
+      ]
+    ],
+    "lines": [
+      {
+        "number": 39,
+        "source": "            throw new InvalidInputException(\"Passwords must match.\");"
+      }
+    ]
+  },
+  "tailAuth": {
+    "path": "backend/src/service/AccountService.java",
+    "ranges": [
+      [
+        99,
+        99
+      ]
+    ],
+    "lines": [
+      {
+        "number": 99,
+        "source": "        if (!passwords.verify(password, credential)) throw invalidCredentials();"
+      }
+    ]
+  },
+  "tailDuplicate": {
+    "path": "backend/src/service/AccountService.java",
+    "ranges": [
+      [
+        79,
+        79
+      ]
+    ],
+    "lines": [
+      {
+        "number": 79,
+        "source": "                throw new DuplicateRecordException(\"An account with that matric number already exists.\");"
+      }
+    ]
+  },
+  "tailMissing": {
+    "path": "backend/src/repository/RequestRepository.java",
+    "ranges": [
+      [
+        124,
+        124
+      ]
+    ],
+    "lines": [
+      {
+        "number": 124,
+        "source": "            throw new RecordNotFoundException(\"Request not found.\");"
+      }
+    ]
+  },
+  "tailFull": {
+    "path": "backend/src/repository/StudentRepository.java",
+    "ranges": [
+      [
+        31,
+        31
+      ]
+    ],
+    "lines": [
+      {
+        "number": 31,
+        "source": "            throw new RepositoryFullException(\"The student repository is full.\");"
+      }
+    ]
+  },
+  "tailDisk": {
+    "path": "backend/src/repository/SnapshotFile.java",
+    "ranges": [
+      [
+        65,
+        65
+      ]
+    ],
+    "lines": [
+      {
+        "number": 65,
+        "source": "            throw new DataPersistenceException(\"Could not save the snapshot file.\", failure);"
+      }
+    ]
+  },
+  "tailExpired": {
+    "path": "backend/src/model/Invitation.java",
+    "ranges": [
+      [
+        30,
+        30
+      ]
+    ],
+    "lines": [
+      {
+        "number": 30,
+        "source": "            throw new LifecycleException(LifecycleException.Kind.EXPIRED, \"This invitation has expired.\");"
+      }
+    ]
+  },
+  "tailProposal": {
+    "path": "backend/src/service/OnboardingService.java",
+    "ranges": [
+      [
+        118,
+        119
+      ]
+    ],
+    "lines": [
+      {
+        "number": 118,
+        "source": "            throw new ProfileProposalException(ProfileProposalException.Kind.NOT_FOUND,"
+      },
+      {
+        "number": 119,
+        "source": "                    \"This proposal is no longer available. Generate a new one.\");"
+      }
+    ]
+  },
+  "tailAi": {
+    "path": "backend/src/service/ai/OpenAiProvider.java",
+    "ranges": [
+      [
+        102,
+        102
+      ]
+    ],
+    "lines": [
+      {
+        "number": 102,
+        "source": "            throw AiProfileOutput.invalid();"
+      }
+    ]
+  },
+  "storyAiInvalid": {
+    "path": "backend/src/service/ai/AiProfileOutput.java",
+    "ranges": [
+      [
+        35,
+        36
+      ],
+      [
+        40,
+        41
+      ]
+    ],
+    "lines": [
+      {
+        "number": 35,
+        "source": "        } catch (InvalidInputException exception) {"
+      },
+      {
+        "number": 36,
+        "source": "            throw invalid();"
+      },
+      {
+        "number": 40,
+        "source": "    static AiException invalid() {"
+      },
+      {
+        "number": 41,
+        "source": "        return new AiException(AiException.Kind.INVALID_RESPONSE, \"AI returned an invalid profile. Try again or use manual onboarding.\");"
+      }
+    ]
+  },
+  "tailBody": {
+    "path": "backend/src/controller/AccountController.java",
+    "ranges": [
+      [
+        110,
+        110
+      ]
+    ],
+    "lines": [
+      {
+        "number": 110,
+        "source": "        if (bytes.length > maxBytes) throw new RequestBodyException(413, \"Request body is too large.\");"
+      }
+    ]
+  },
+  "tailLarge": {
+    "path": "backend/src/service/ai/OpenAiProvider.java",
+    "ranges": [
+      [
+        132,
+        132
+      ]
+    ],
+    "lines": [
+      {
+        "number": 132,
+        "source": "                    body.completeExceptionally(new ResponseTooLargeException());"
+      }
+    ]
+  },
+  "tailConvert": {
+    "path": "backend/src/service/ai/OpenAiProvider.java",
+    "ranges": [
+      [
+        76,
+        79
+      ]
+    ],
+    "lines": [
+      {
+        "number": 76,
+        "source": "        } catch (ExecutionException exception) {"
+      },
+      {
+        "number": 77,
+        "source": "            Throwable cause = exception.getCause();"
+      },
+      {
+        "number": 78,
+        "source": "            if (cause instanceof HttpTimeoutException) throw timedOut();"
+      },
+      {
+        "number": 79,
+        "source": "            if (cause instanceof ResponseTooLargeException) throw AiProfileOutput.invalid();"
+      }
+    ]
+  },
+  "tailCatchInvalid": {
+    "path": "backend/src/controller/ApiController.java",
+    "ranges": [
+      [
+        62,
+        63
+      ]
+    ],
+    "lines": [
+      {
+        "number": 62,
+        "source": "            } catch (InvalidInputException exception) {"
+      },
+      {
+        "number": 63,
+        "source": "                response = error(400, exception.getMessage());"
+      }
+    ]
+  },
+  "tailCatchAuth": {
+    "path": "backend/src/controller/ApiController.java",
+    "ranges": [
+      [
+        59,
+        61
+      ]
+    ],
+    "lines": [
+      {
+        "number": 59,
+        "source": "            } catch (AuthenticationException exception) {"
+      },
+      {
+        "number": 60,
+        "source": "                exchange.getResponseHeaders().set(\"WWW-Authenticate\", \"Bearer realm=\\\"Retriever\\\"\");"
+      },
+      {
+        "number": 61,
+        "source": "                response = error(401, exception.getMessage());"
+      }
+    ]
+  },
+  "tailCatchDuplicate": {
+    "path": "backend/src/controller/ApiController.java",
+    "ranges": [
+      [
+        64,
+        65
+      ]
+    ],
+    "lines": [
+      {
+        "number": 64,
+        "source": "            } catch (DuplicateRecordException exception) {"
+      },
+      {
+        "number": 65,
+        "source": "                response = error(409, exception.getMessage());"
+      }
+    ]
+  },
+  "tailCatchMissing": {
+    "path": "backend/src/controller/ApiController.java",
+    "ranges": [
+      [
+        68,
+        69
+      ]
+    ],
+    "lines": [
+      {
+        "number": 68,
+        "source": "            } catch (RecordNotFoundException exception) {"
+      },
+      {
+        "number": 69,
+        "source": "                response = error(404, exception.getMessage());"
+      }
+    ]
+  },
+  "tailCatchFull": {
+    "path": "backend/src/controller/ApiController.java",
+    "ranges": [
+      [
+        70,
+        71
+      ]
+    ],
+    "lines": [
+      {
+        "number": 70,
+        "source": "            } catch (RepositoryFullException exception) {"
+      },
+      {
+        "number": 71,
+        "source": "                response = error(503, exception.getMessage());"
+      }
+    ]
+  },
+  "tailCatchDisk": {
+    "path": "backend/src/controller/ApiController.java",
+    "ranges": [
+      [
+        89,
+        91
+      ]
+    ],
+    "lines": [
+      {
+        "number": 89,
+        "source": "            } catch (DataPersistenceException exception) {"
+      },
+      {
+        "number": 90,
+        "source": "                LOGGER.log(System.Logger.Level.ERROR, \"A snapshot could not be saved.\");"
+      },
+      {
+        "number": 91,
+        "source": "                response = error(500, \"Could not save changes. Try again.\");"
+      }
+    ]
+  },
+  "tailCatchExpired": {
+    "path": "backend/src/controller/ApiController.java",
+    "ranges": [
+      [
+        66,
+        67
+      ]
+    ],
+    "lines": [
+      {
+        "number": 66,
+        "source": "            } catch (LifecycleException exception) {"
+      },
+      {
+        "number": 67,
+        "source": "                response = error(exception.kind() == LifecycleException.Kind.EXPIRED ? 410 : 409, exception.getMessage());"
+      }
+    ]
+  },
+  "tailCatchProposal": {
+    "path": "backend/src/controller/ApiController.java",
+    "ranges": [
+      [
+        80,
+        84
+      ]
+    ],
+    "lines": [
+      {
+        "number": 80,
+        "source": "            } catch (ProfileProposalException exception) {"
+      },
+      {
+        "number": 81,
+        "source": "                int status = switch (exception.getKind()) {"
+      },
+      {
+        "number": 82,
+        "source": "                    case NOT_FOUND -> 404;"
+      },
+      {
+        "number": 83,
+        "source": "                    case EXPIRED -> 410;"
+      },
+      {
+        "number": 84,
+        "source": "                    case SUPERSEDED -> 409;"
+      }
+    ]
+  },
+  "tailCatchAi": {
+    "path": "backend/src/controller/ApiController.java",
+    "ranges": [
+      [
+        72,
+        76
+      ]
+    ],
+    "lines": [
+      {
+        "number": 72,
+        "source": "            } catch (AiException exception) {"
+      },
+      {
+        "number": 73,
+        "source": "                int status = switch (exception.getKind()) {"
+      },
+      {
+        "number": 74,
+        "source": "                    case UNAVAILABLE -> 503;"
+      },
+      {
+        "number": 75,
+        "source": "                    case TIMEOUT -> 504;"
+      },
+      {
+        "number": 76,
+        "source": "                    case INVALID_RESPONSE -> 502;"
+      }
+    ]
+  },
+  "tailCatchBody": {
+    "path": "backend/src/controller/ApiController.java",
+    "ranges": [
+      [
+        87,
+        88
+      ]
+    ],
+    "lines": [
+      {
+        "number": 87,
+        "source": "            } catch (AccountController.RequestBodyException exception) {"
+      },
+      {
+        "number": 88,
+        "source": "                response = error(exception.status, exception.getMessage());"
+      }
+    ]
+  }
+}

@@ -1,0 +1,615 @@
+[
+  {
+    "id": "E01",
+    "title": "But what if something goes wrong?",
+    "deck": "",
+    "chapter": "07",
+    "startFrame": 0,
+    "duration": 3.2666666666666666,
+    "adjust": [
+      0,
+      20
+    ],
+    "speaker": "[Error handling presenter]",
+    "ai": "voiceover/ai/chapter-story/E01.wav",
+    "human": "voiceover/human/E01.wav",
+    "visualCues": [
+      0
+    ],
+    "subtitles": [
+      [
+        0.16666666666666666,
+        "But what if something goes wrong?"
+      ]
+    ],
+    "effects": [],
+    "beats": [
+      {
+        "text": "But what if something goes wrong?",
+        "rate": 102,
+        "words": 6,
+        "audioSeconds": 2.751882,
+        "cue": 0.16666666666666666,
+        "start": 0.16666666666666666,
+        "end": 2.9185486666666667,
+        "hold": 0,
+        "evidence": {
+          "label": "Error-handling question",
+          "from": 0,
+          "to": 3.2666666666666666
+        }
+      }
+    ],
+    "question": {
+      "endFrame": 98,
+      "spokenStartFrame": 5,
+      "spokenEndFrame": 88,
+      "holdFrames": 10
+    }
+  },
+  {
+    "id": "E02",
+    "title": "Every custom exception",
+    "deck": "",
+    "chapter": "07",
+    "startFrame": 98,
+    "duration": 50.333333333333336,
+    "adjust": [
+      0,
+      20
+    ],
+    "speaker": "[Error handling presenter]",
+    "ai": "voiceover/ai/chapter-story/E02.wav",
+    "human": "voiceover/human/E02.wav",
+    "visualCues": [
+      0,
+      4.233333333333333,
+      8.866666666666667,
+      13.466666666666667,
+      18.066666666666666,
+      22.666666666666668,
+      26.866666666666667,
+      30.933333333333334,
+      36.5,
+      41.1,
+      45.733333333333334
+    ],
+    "subtitles": [
+      [
+        0.8,
+        "We start by validating user input,"
+      ],
+      [
+        4.966666666666667,
+        "rejecting incorrect credentials"
+      ],
+      [
+        9.6,
+        "and preventing duplicate accounts."
+      ],
+      [
+        13.766666666666667,
+        "To protect student privacy, Java also rejects unauthorised access."
+      ],
+      [
+        23.266666666666666,
+        "When storage reaches its limit,"
+      ],
+      [
+        27.5,
+        "saving fails,"
+      ],
+      [
+        31,
+        "or invitations expire, our custom exceptions handle these situations safely."
+      ],
+      [
+        37.03333333333333,
+        "We also handle invalid AI outputs"
+      ],
+      [
+        43.733333333333334,
+        "and oversized requests"
+      ],
+      [
+        45.833333333333336,
+        "or responses."
+      ]
+    ],
+    "effects": [
+      [
+        0.16666666666666666,
+        "count"
+      ],
+      [
+        13.633333333333333,
+        "count"
+      ],
+      [
+        22.833333333333332,
+        "count"
+      ],
+      [
+        36.666666666666664,
+        "count"
+      ]
+    ],
+    "beats": [
+      {
+        "text": "We start by validating user input,",
+        "rate": 110,
+        "words": 6,
+        "audioSeconds": 2.450884,
+        "cue": 0.8,
+        "start": 0.8,
+        "end": 3.250884,
+        "hold": 0,
+        "evidence": {
+          "label": "Mismatched passwords and input validation",
+          "from": 0,
+          "to": 4.233333333333333
+        }
+      },
+      {
+        "text": "rejecting incorrect credentials",
+        "rate": 110,
+        "words": 3,
+        "audioSeconds": 2.289025,
+        "cue": 4.966666666666667,
+        "start": 4.966666666666667,
+        "end": 7.255691666666667,
+        "hold": 0,
+        "evidence": {
+          "label": "Credentials rejected",
+          "from": 4.233333333333333,
+          "to": 8.866666666666667
+        }
+      },
+      {
+        "text": "and preventing duplicate accounts.",
+        "rate": 110,
+        "words": 4,
+        "audioSeconds": 2.277823,
+        "cue": 9.6,
+        "start": 9.6,
+        "end": 11.877823,
+        "hold": 0,
+        "evidence": {
+          "label": "Duplicate account blocked",
+          "from": 8.866666666666667,
+          "to": 13.466666666666667
+        }
+      },
+      {
+        "text": "To protect student privacy, Java also rejects unauthorised access.",
+        "rate": 110,
+        "words": 9,
+        "audioSeconds": 5.084535,
+        "cue": 13.766666666666667,
+        "start": 13.766666666666667,
+        "end": 18.851201666666668,
+        "hold": 0,
+        "evidence": {
+          "label": "Request and profile proposal access control",
+          "from": 13.466666666666667,
+          "to": 22.666666666666668
+        }
+      },
+      {
+        "text": "When storage reaches its limit,",
+        "rate": 110,
+        "words": 5,
+        "audioSeconds": 1.998005,
+        "cue": 23.266666666666666,
+        "start": 23.266666666666666,
+        "end": 25.264671666666665,
+        "hold": 0,
+        "evidence": {
+          "label": "Repository capacity reached",
+          "from": 22.666666666666668,
+          "to": 26.866666666666667
+        }
+      },
+      {
+        "text": "saving fails,",
+        "rate": 110,
+        "words": 2,
+        "audioSeconds": 1.346259,
+        "cue": 27.5,
+        "start": 27.5,
+        "end": 28.846259,
+        "hold": 0,
+        "evidence": {
+          "label": "Snapshot write fails safely",
+          "from": 26.866666666666667,
+          "to": 30.933333333333334
+        }
+      },
+      {
+        "text": "or invitations expire, our custom exceptions handle these situations safely.",
+        "rate": 110,
+        "words": 10,
+        "audioSeconds": 5.273107,
+        "cue": 31,
+        "start": 31,
+        "end": 36.273107,
+        "hold": 0,
+        "evidence": {
+          "label": "Expired invitation rejected",
+          "from": 30.933333333333334,
+          "to": 36.5
+        }
+      },
+      {
+        "text": "We also handle invalid AI outputs",
+        "rate": 110,
+        "words": 6,
+        "audioSeconds": 2.671474,
+        "cue": 37.03333333333333,
+        "start": 37.03333333333333,
+        "end": 39.704807333333335,
+        "hold": 0,
+        "evidence": {
+          "label": "Invalid AI profile response",
+          "from": 36.5,
+          "to": 41.1
+        }
+      },
+      {
+        "text": "and oversized requests",
+        "rate": 110,
+        "words": 3,
+        "audioSeconds": 1.790159,
+        "cue": 43.733333333333334,
+        "start": 43.733333333333334,
+        "end": 45.52349233333334,
+        "hold": 0,
+        "evidence": {
+          "label": "Oversized API request rejected",
+          "from": 41.1,
+          "to": 45.733333333333334
+        }
+      },
+      {
+        "text": "or responses.",
+        "rate": 110,
+        "words": 2,
+        "audioSeconds": 1.187302,
+        "cue": 45.833333333333336,
+        "start": 45.833333333333336,
+        "end": 47.02063533333334,
+        "hold": 0,
+        "evidence": {
+          "label": "Oversized provider response converted",
+          "from": 45.733333333333334,
+          "to": 50.333333333333336
+        }
+      }
+    ]
+  },
+  {
+    "id": "E03",
+    "title": "Handled. Not crashed.",
+    "deck": "",
+    "chapter": "07",
+    "startFrame": 1608,
+    "duration": 1.4,
+    "adjust": [
+      0,
+      20
+    ],
+    "speaker": "[Error handling presenter]",
+    "ai": "",
+    "human": "voiceover/human/E03.wav",
+    "visualCues": [
+      0
+    ],
+    "subtitles": [],
+    "effects": [],
+    "beats": []
+  },
+  {
+    "id": "R00",
+    "title": "Restart. Not reset.",
+    "deck": "",
+    "chapter": "08",
+    "startFrame": 1650,
+    "duration": 4.8,
+    "adjust": [
+      0,
+      20
+    ],
+    "speaker": "[Persistence presenter]",
+    "ai": "voiceover/ai/chapter-story/R00.wav",
+    "human": "voiceover/human/R00.wav",
+    "visualCues": [
+      0
+    ],
+    "subtitles": [
+      [
+        0.2,
+        "Our data needs to survive even when UMate is closed."
+      ]
+    ],
+    "effects": [],
+    "beats": [
+      {
+        "text": "Our data needs to survive even when UMate is closed.",
+        "rate": 102,
+        "words": 10,
+        "audioSeconds": 4.192426,
+        "cue": 0.2,
+        "start": 0.2,
+        "end": 4.392426,
+        "hold": 0,
+        "evidence": {
+          "label": "Full-screen restart statement",
+          "from": 0,
+          "to": 4.8
+        }
+      }
+    ],
+    "question": {
+      "endFrame": 144,
+      "spokenStartFrame": 6,
+      "spokenEndFrame": 132,
+      "holdFrames": 12
+    }
+  },
+  {
+    "id": "R01",
+    "title": "Real actions. Real records.",
+    "deck": "",
+    "chapter": "08",
+    "startFrame": 1794,
+    "duration": 5.9,
+    "adjust": [
+      0,
+      20
+    ],
+    "speaker": "[Persistence presenter]",
+    "ai": "voiceover/ai/chapter-story/R01.wav",
+    "human": "voiceover/human/R01.wav",
+    "visualCues": [
+      0,
+      2,
+      3.9
+    ],
+    "subtitles": [
+      [
+        0.23333333333333334,
+        "Java stores student records and requests in local TXT files."
+      ]
+    ],
+    "effects": [
+      [
+        2.1666666666666665,
+        "insert"
+      ],
+      [
+        4.166666666666667,
+        "save"
+      ]
+    ],
+    "beats": [
+      {
+        "text": "Java stores student records and requests in local TXT files.",
+        "rate": 110,
+        "words": 10,
+        "audioSeconds": 4.522222,
+        "cue": 0.23333333333333334,
+        "start": 0.23333333333333334,
+        "end": 4.755555333333334,
+        "hold": 0,
+        "evidence": {
+          "label": "Recorded student and request TXT creation and inspection",
+          "from": 0,
+          "to": 5.9
+        }
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "title": "Persistence in practice.",
+    "deck": "",
+    "chapter": "08",
+    "startFrame": 1971,
+    "duration": 15.8,
+    "adjust": [
+      0,
+      20
+    ],
+    "speaker": "[Persistence presenter]",
+    "ai": "voiceover/ai/chapter-story/R02.wav",
+    "human": "voiceover/human/R02.wav",
+    "visualCues": [
+      0,
+      1.6,
+      5.966666666666667,
+      8.266666666666667
+    ],
+    "subtitles": [
+      [
+        1.7333333333333334,
+        "To prove that persistence works, we restarted the backend."
+      ],
+      [
+        8.4,
+        "The original request, all three replies, and the saved AI summary are still available."
+      ]
+    ],
+    "effects": [
+      [
+        1.6666666666666667,
+        "send"
+      ],
+      [
+        8.3,
+        "save"
+      ]
+    ],
+    "beats": [
+      {
+        "text": "To prove that persistence works, we restarted the backend.",
+        "rate": 110,
+        "words": 9,
+        "audioSeconds": 4.028571,
+        "cue": 1.7333333333333334,
+        "start": 1.7333333333333334,
+        "end": 5.761904333333334,
+        "hold": 0,
+        "evidence": {
+          "label": "Recorded JVM stop and restart",
+          "from": 1.6,
+          "to": 5.966666666666667
+        }
+      },
+      {
+        "text": "The original request, all three replies, and the saved AI summary are still available.",
+        "rate": 102,
+        "words": 14,
+        "audioSeconds": 6.44127,
+        "cue": 8.4,
+        "start": 8.4,
+        "end": 14.841270000000002,
+        "hold": 0,
+        "evidence": {
+          "label": "Restored request, three replies and AI summary",
+          "from": 8.266666666666667,
+          "to": 15.8
+        }
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "title": "Built. Tested. Verified.",
+    "deck": "",
+    "chapter": "08",
+    "startFrame": 2445,
+    "duration": 3.5,
+    "adjust": [
+      0,
+      20
+    ],
+    "speaker": "[Persistence presenter]",
+    "ai": "",
+    "human": "voiceover/human/R03.wav",
+    "visualCues": [
+      0
+    ],
+    "subtitles": [],
+    "effects": [],
+    "beats": []
+  },
+  {
+    "id": "F01",
+    "title": "One answer. More possibilities.",
+    "deck": "",
+    "chapter": "09",
+    "startFrame": 2550,
+    "duration": 6.7,
+    "adjust": [
+      0,
+      20
+    ],
+    "speaker": "[Closing presenter]",
+    "ai": "voiceover/ai/chapter-story/F01.wav",
+    "human": "voiceover/human/F01.wav",
+    "visualCues": [
+      0,
+      2.5
+    ],
+    "subtitles": [
+      [
+        0.3333333333333333,
+        "This is just the beginning."
+      ],
+      [
+        2.6333333333333333,
+        "We want campus knowledge to reach more students."
+      ]
+    ],
+    "effects": [
+      [
+        2.7,
+        "swap"
+      ]
+    ],
+    "beats": [
+      {
+        "text": "This is just the beginning.",
+        "rate": 75,
+        "words": 5,
+        "audioSeconds": 1.804263,
+        "cue": 0.3333333333333333,
+        "start": 0.3333333333333333,
+        "end": 2.137596333333333,
+        "hold": 0,
+        "evidence": {
+          "label": "Future headline",
+          "from": 0,
+          "to": 2.5
+        }
+      },
+      {
+        "text": "We want campus knowledge to reach more students.",
+        "rate": 75,
+        "words": 8,
+        "audioSeconds": 3.481995,
+        "cue": 2.6333333333333333,
+        "start": 2.6333333333333333,
+        "end": 6.115328333333333,
+        "hold": 0,
+        "evidence": {
+          "label": "Proposed directions",
+          "from": 2.5,
+          "to": 6.7
+        }
+      }
+    ]
+  },
+  {
+    "id": "F02",
+    "title": "UMate. Find the right people.",
+    "deck": "",
+    "chapter": "09",
+    "startFrame": 2751,
+    "duration": 3.3,
+    "adjust": [
+      0,
+      20
+    ],
+    "speaker": "[Closing presenter]",
+    "ai": "voiceover/ai/chapter-story/F02.wav",
+    "human": "voiceover/human/F02.wav",
+    "visualCues": [
+      0
+    ],
+    "subtitles": [
+      [
+        0.23333333333333334,
+        "UMate. Find the right people."
+      ]
+    ],
+    "effects": [],
+    "beats": [
+      {
+        "text": "UMate. Find the right people.",
+        "rate": 110,
+        "words": 5,
+        "audioSeconds": 2.184082,
+        "cue": 0.23333333333333334,
+        "start": 0.23333333333333334,
+        "end": 2.4174153333333335,
+        "hold": 0,
+        "evidence": {
+          "label": "Original wordmark and mascot",
+          "from": 0,
+          "to": 3.3
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,224 @@
+[
+  {
+    "id": "Q01",
+    "title": "Imagine you need help",
+    "deck": "",
+    "chapter": "02",
+    "startFrame": 0,
+    "duration": 6.666666666666667,
+    "adjust": [
+      0,
+      0
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/question-problem/Q01.wav",
+    "human": "voiceover/human/Q01.wav",
+    "visualCues": [
+      0,
+      0.26666666666666666,
+      1.1333333333333333,
+      1.7666666666666666
+    ],
+    "beats": [
+      {
+        "text": "Imagine you need help with a coding assignment, but you don't know who to ask.",
+        "rate": 89,
+        "start": 0.26666666666666666,
+        "cue": 0.26666666666666666,
+        "end": 5.643310666666666,
+        "audioSeconds": 5.376644,
+        "words": 15,
+        "hold": 0
+      }
+    ],
+    "subtitles": [
+      [
+        0.26666666666666666,
+        "Imagine you need help with a coding assignment, but you don't know who to ask."
+      ]
+    ],
+    "effects": [
+      [
+        0.32,
+        "send"
+      ]
+    ]
+  },
+  {
+    "id": "Q02",
+    "title": "Where do you ask?",
+    "deck": "",
+    "chapter": "02",
+    "startFrame": 200,
+    "duration": 5.633333333333334,
+    "adjust": [
+      0,
+      0
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/question-problem/Q02.wav",
+    "human": "voiceover/human/Q02.wav",
+    "visualCues": [
+      0,
+      0.26666666666666666,
+      2.033333333333333,
+      3.6666666666666665
+    ],
+    "beats": [
+      {
+        "text": "A senior you know?",
+        "rate": 97,
+        "start": 0.26666666666666666,
+        "cue": 0.26666666666666666,
+        "end": 1.4753286666666665,
+        "audioSeconds": 1.208662,
+        "words": 4,
+        "hold": 0
+      },
+      {
+        "text": "A group chat?",
+        "rate": 97,
+        "start": 2.033333333333333,
+        "cue": 2.033333333333333,
+        "end": 3.1258953333333332,
+        "audioSeconds": 1.092562,
+        "words": 3,
+        "hold": 0
+      },
+      {
+        "text": "An online forum?",
+        "rate": 97,
+        "start": 3.6666666666666665,
+        "cue": 3.6666666666666665,
+        "end": 5.014648666666666,
+        "audioSeconds": 1.347982,
+        "words": 3,
+        "hold": 0
+      }
+    ],
+    "subtitles": [
+      [
+        0.26666666666666666,
+        "A senior you know?"
+      ],
+      [
+        2.033333333333333,
+        "A group chat?"
+      ],
+      [
+        3.6666666666666665,
+        "An online forum?"
+      ]
+    ],
+    "effects": [
+      [
+        0.26666666666666666,
+        "select"
+      ],
+      [
+        2.033333333333333,
+        "select"
+      ],
+      [
+        3.6666666666666665,
+        "select"
+      ]
+    ]
+  },
+  {
+    "id": "Q03",
+    "title": "Too many platforms",
+    "deck": "",
+    "chapter": "02",
+    "startFrame": 369,
+    "duration": 5.666666666666667,
+    "adjust": [
+      0,
+      0
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/question-problem/Q03.wav",
+    "human": "voiceover/human/Q03.wav",
+    "visualCues": [
+      0,
+      0.6666666666666666,
+      1.4666666666666666,
+      2.1666666666666665,
+      3.1666666666666665
+    ],
+    "beats": [
+      {
+        "text": "You keep switching between platforms, hoping someone has the answer.",
+        "rate": 106,
+        "start": 0.2,
+        "cue": 0.2,
+        "end": 5.260862,
+        "audioSeconds": 5.060862,
+        "words": 10,
+        "hold": 0
+      }
+    ],
+    "subtitles": [
+      [
+        0.2,
+        "You keep switching between platforms, hoping someone has the answer."
+      ]
+    ],
+    "effects": [
+      [
+        0.72,
+        "swap"
+      ],
+      [
+        1.9,
+        "insert"
+      ]
+    ]
+  },
+  {
+    "id": "Q04",
+    "title": "The big question",
+    "deck": "",
+    "chapter": "02",
+    "startFrame": 539,
+    "duration": 7.6,
+    "adjust": [
+      0,
+      0
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/question-problem/Q04.wav",
+    "human": "voiceover/human/Q04.wav",
+    "visualCues": [
+      0,
+      0.26666666666666666,
+      1.2666666666666666,
+      2.3,
+      2.933333333333333
+    ],
+    "beats": [
+      {
+        "text": "But what if the right person is already on campus, and you just don't know who they are?",
+        "rate": 90,
+        "start": 0.26666666666666666,
+        "cue": 0.26666666666666666,
+        "end": 6.292562666666667,
+        "audioSeconds": 6.025896,
+        "words": 18,
+        "hold": 0
+      }
+    ],
+    "subtitles": [
+      [
+        0.26666666666666666,
+        "But what if the right person is already on campus, and you just don't know who they are?"
+      ]
+    ],
+    "effects": [
+      [
+        0.07,
+        "select"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,253 @@
+[
+  {
+    "id": "S01",
+    "title": "Same campus, different connections",
+    "deck": "",
+    "chapter": "04",
+    "startFrame": 0,
+    "duration": 4.166666666666667,
+    "adjust": [
+      0,
+      12
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/social-impact/S01.wav",
+    "human": "voiceover/human/S01.wav",
+    "visualCues": [
+      0,
+      0.75,
+      1.65
+    ],
+    "effects": [],
+    "subtitles": [
+      [
+        0.1,
+        "Not every student has the same connections on campus."
+      ]
+    ],
+    "beats": [
+      {
+        "text": "Not every student has the same connections on campus.",
+        "rate": 104,
+        "start": 0.1,
+        "cue": 0.1,
+        "end": 3.978594,
+        "audioSeconds": 3.878594,
+        "words": 9,
+        "hold": 0.18807266666666678
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "title": "Connecting the campus",
+    "deck": "",
+    "chapter": "04",
+    "startFrame": 125,
+    "duration": 6.133333333333334,
+    "adjust": [
+      0,
+      12
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/social-impact/S02.wav",
+    "human": "voiceover/human/S02.wav",
+    "visualCues": [
+      0,
+      0.22,
+      1.15,
+      2.15,
+      4.2
+    ],
+    "effects": [
+      [
+        0.62,
+        "select"
+      ],
+      [
+        2.15,
+        "insert"
+      ]
+    ],
+    "subtitles": [
+      [
+        0.1,
+        "UMate helps students discover relevant peers beyond their existing social circles."
+      ]
+    ],
+    "beats": [
+      {
+        "text": "UMate helps students discover relevant peers beyond their existing social circles.",
+        "rate": 103,
+        "start": 0.1,
+        "cue": 0.1,
+        "end": 5.996824999999999,
+        "audioSeconds": 5.896825,
+        "words": 11,
+        "hold": 0.13650833333333434
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "title": "All 17 Sustainable Development Goals",
+    "deck": "",
+    "chapter": "04",
+    "startFrame": 309,
+    "duration": 2.1,
+    "adjust": [
+      0,
+      12
+    ],
+    "speaker": "",
+    "ai": "",
+    "human": "",
+    "visualCues": [
+      0
+    ],
+    "effects": [],
+    "subtitles": [],
+    "beats": []
+  },
+  {
+    "id": "S06",
+    "title": "Camera focus and SDG 4 — Quality Education",
+    "deck": "",
+    "chapter": "04",
+    "startFrame": 372,
+    "duration": 7.466666666666667,
+    "adjust": [
+      0,
+      12
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/social-impact/S06.wav",
+    "human": "voiceover/human/S06.wav",
+    "visualCues": [
+      0,
+      0.78,
+      1.37,
+      1.5666666666666667
+    ],
+    "effects": [
+      [
+        0.09,
+        "send"
+      ]
+    ],
+    "subtitles": [
+      [
+        0.13333333333333333,
+        "By making peer learning more accessible, we aim to support SDG 4, Quality Education."
+      ]
+    ],
+    "beats": [
+      {
+        "text": "By making peer learning more accessible, we aim to support SDG 4, Quality Education.",
+        "rate": 103,
+        "start": 0.13333333333333333,
+        "cue": 0.13333333333333333,
+        "end": 7.308526333333334,
+        "audioSeconds": 7.175193,
+        "words": 14,
+        "hold": 0.15814033333333288
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "title": "SDG 10 — Reduced Inequalities",
+    "deck": "",
+    "chapter": "04",
+    "startFrame": 596,
+    "duration": 8.4,
+    "adjust": [
+      0,
+      12
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/social-impact/S07.wav",
+    "human": "voiceover/human/S07.wav",
+    "visualCues": [
+      0,
+      0.29
+    ],
+    "effects": [],
+    "subtitles": [
+      [
+        0.1,
+        "And by reducing barriers to student support, we aim to contribute to SDG 10, Reduced Inequalities."
+      ]
+    ],
+    "beats": [
+      {
+        "text": "And by reducing barriers to student support, we aim to contribute to SDG 10, Reduced Inequalities.",
+        "rate": 103,
+        "start": 0.1,
+        "cue": 0.1,
+        "end": 8.239818999999999,
+        "audioSeconds": 8.139819,
+        "words": 16,
+        "hold": 0.16018100000000146
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "title": "Better connections. More opportunities.",
+    "deck": "",
+    "chapter": "04",
+    "startFrame": 848,
+    "duration": 4.033333333333333,
+    "adjust": [
+      0,
+      12
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/social-impact/S08.wav",
+    "human": "voiceover/human/S08.wav",
+    "visualCues": [
+      0,
+      0.13333333333333333,
+      1.7333333333333334
+    ],
+    "effects": [
+      [
+        0.05,
+        "swap"
+      ]
+    ],
+    "subtitles": [
+      [
+        0.13333333333333333,
+        "Better connections."
+      ],
+      [
+        1.7333333333333334,
+        "More opportunities."
+      ]
+    ],
+    "beats": [
+      {
+        "text": "Better connections.",
+        "rate": 101,
+        "start": 0.13333333333333333,
+        "cue": 0.13333333333333333,
+        "end": 1.5733783333333333,
+        "audioSeconds": 1.440045,
+        "words": 2,
+        "hold": 0.15995500000000007
+      },
+      {
+        "text": "More opportunities.",
+        "rate": 101,
+        "start": 1.7333333333333334,
+        "cue": 1.7333333333333334,
+        "end": 3.3941953333333332,
+        "audioSeconds": 1.660862,
+        "words": 2,
+        "hold": 0.639138
+      }
+    ]
+  }
+]

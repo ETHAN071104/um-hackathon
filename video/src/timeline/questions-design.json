@@ -1,0 +1,245 @@
+{
+  "T01": {
+    "question": "How does UMate process a student's request?",
+    "background": "brand-dark",
+    "foreground": "bg",
+    "voiceRate": 114,
+    "lines": [
+      {
+        "text": "How does",
+        "x": 124,
+        "y": 144,
+        "size": 108,
+        "weight": 740,
+        "enter": "right"
+      },
+      {
+        "text": "UMate",
+        "x": 124,
+        "y": 250,
+        "size": 252,
+        "weight": 805,
+        "enter": "up"
+      },
+      {
+        "text": "process a student's",
+        "x": 124,
+        "y": 500,
+        "size": 116,
+        "weight": 805,
+        "enter": "up"
+      },
+      {
+        "text": "request?",
+        "x": 124,
+        "y": 617,
+        "size": 185,
+        "weight": 805,
+        "enter": "up"
+      }
+    ]
+  },
+  "T02": {
+    "question": "How do we manage student data without ArrayList?",
+    "background": "ink",
+    "foreground": "bg",
+    "voiceRate": 114,
+    "answer": "Fixed arrays hold our records. Java keeps student fields private and validates scores.",
+    "lines": [
+      {
+        "text": "How do we manage",
+        "x": 124,
+        "y": 148,
+        "size": 105,
+        "weight": 740,
+        "enter": "right"
+      },
+      {
+        "text": "student data",
+        "x": 124,
+        "y": 273,
+        "size": 190,
+        "weight": 805,
+        "enter": "up"
+      },
+      {
+        "text": "without",
+        "x": 124,
+        "y": 486,
+        "size": 106,
+        "weight": 805,
+        "enter": "up"
+      },
+      {
+        "text": "ArrayList?",
+        "x": 124,
+        "y": 599,
+        "size": 222,
+        "weight": 805,
+        "enter": "up"
+      }
+    ]
+  },
+  "T03": {
+    "question": "How do we support different requests using one system?",
+    "background": "mint",
+    "foreground": "mint-deep",
+    "voiceRate": 116,
+    "lines": [
+      {
+        "text": "How do we support",
+        "x": 124,
+        "y": 145,
+        "size": 103,
+        "weight": 740,
+        "enter": "right"
+      },
+      {
+        "text": "different",
+        "x": 124,
+        "y": 269,
+        "size": 184,
+        "weight": 805,
+        "enter": "up"
+      },
+      {
+        "text": "requests",
+        "x": 124,
+        "y": 451,
+        "size": 207,
+        "weight": 805,
+        "enter": "up"
+      },
+      {
+        "text": "using one system?",
+        "x": 124,
+        "y": 674,
+        "size": 121,
+        "weight": 805,
+        "enter": "up"
+      }
+    ]
+  },
+  "T04": {
+    "question": "How does UMate find the right people?",
+    "background": "bg",
+    "foreground": "brand-dark",
+    "voiceRate": 113,
+    "lines": [
+      {
+        "text": "How does UMate",
+        "x": 124,
+        "y": 139,
+        "size": 112,
+        "weight": 740,
+        "enter": "right"
+      },
+      {
+        "text": "find the",
+        "x": 124,
+        "y": 274,
+        "size": 115,
+        "weight": 805,
+        "enter": "up"
+      },
+      {
+        "text": "right",
+        "x": 124,
+        "y": 400,
+        "size": 237,
+        "weight": 805,
+        "enter": "up"
+      },
+      {
+        "text": "people?",
+        "x": 124,
+        "y": 631,
+        "size": 223,
+        "weight": 805,
+        "enter": "up"
+      }
+    ]
+  },
+  "T05": {
+    "question": "How do we integrate AI into UMate?",
+    "background": "brand-dark",
+    "foreground": "bg",
+    "voiceRate": 115,
+    "answer": "Java uses OpenRouter for profiles, request categories, and summaries.",
+    "lines": [
+      {
+        "text": "How do we",
+        "x": 124,
+        "y": 135,
+        "size": 109,
+        "weight": 740,
+        "enter": "right"
+      },
+      {
+        "text": "integrate",
+        "x": 124,
+        "y": 258,
+        "size": 202,
+        "weight": 805,
+        "enter": "up"
+      },
+      {
+        "text": "AI",
+        "x": 124,
+        "y": 454,
+        "size": 291,
+        "weight": 805,
+        "enter": "up"
+      },
+      {
+        "text": "into UMate?",
+        "x": 124,
+        "y": 739,
+        "size": 125,
+        "weight": 805,
+        "enter": "up"
+      }
+    ]
+  },
+  "T06": {
+    "question": "How do we keep UMate connected and reliable?",
+    "background": "ink",
+    "foreground": "bg",
+    "voiceRate": 114,
+    "answer": "React posts the reviewed form. Java returns its saved ID.",
+    "lines": [
+      {
+        "text": "How do we keep",
+        "x": 124,
+        "y": 144,
+        "size": 107,
+        "weight": 740,
+        "enter": "right"
+      },
+      {
+        "text": "UMate",
+        "x": 124,
+        "y": 269,
+        "size": 198,
+        "weight": 805,
+        "enter": "up"
+      },
+      {
+        "text": "connected",
+        "x": 124,
+        "y": 467,
+        "size": 198,
+        "weight": 805,
+        "enter": "up"
+      },
+      {
+        "text": "and reliable?",
+        "x": 124,
+        "y": 677,
+        "size": 147,
+        "weight": 805,
+        "enter": "up"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+out/*
+!out/.gitkeep
+.cache/
+public/voiceover/human/*.wav
+public/presenter/*.mp4
+public/team/*
+public/recordings/*.mp4
+
+public/recordings/*.wav

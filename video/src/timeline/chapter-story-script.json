@@ -1,0 +1,34 @@
+{
+  "E01": [
+    "But what if something goes wrong?"
+  ],
+  "E02": [
+    "We start by validating user input,",
+    "rejecting incorrect credentials",
+    "and preventing duplicate accounts.",
+    "To protect student privacy, Java also rejects unauthorised access.",
+    "When storage reaches its limit,",
+    "saving fails,",
+    "or invitations expire, our custom exceptions handle these situations safely.",
+    "We also handle invalid AI outputs",
+    "and oversized requests",
+    "or responses."
+  ],
+  "R00": [
+    "Our data needs to survive even when UMate is closed."
+  ],
+  "R01": [
+    "Java stores student records and requests in local TXT files."
+  ],
+  "R02": [
+    "To prove that persistence works, we restarted the backend.",
+    "The original request, all three replies, and the saved AI summary are still available."
+  ],
+  "F01": [
+    "This is just the beginning.",
+    "We want campus knowledge to reach more students."
+  ],
+  "F02": [
+    "UMate. Find the right people."
+  ]
+}

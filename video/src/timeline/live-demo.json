@@ -1,0 +1,404 @@
+[
+  {
+    "id": "D01",
+    "title": "Registration and student profile",
+    "deck": "",
+    "chapter": "05",
+    "startFrame": 0,
+    "duration": 27.4,
+    "adjust": [
+      0,
+      12
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/live-demo/D01.wav",
+    "human": "voiceover/human/D01.wav",
+    "visualCues": [
+      0,
+      1.6,
+      7.866666666666666,
+      11.833333333333334,
+      15.8,
+      20.533333333333335,
+      23.033333333333335
+    ],
+    "subtitles": [
+      [
+        0.8,
+        "Let me show you how it works."
+      ],
+      [
+        4.73156,
+        "I've created a student account, and I'll describe some of my experience here."
+      ],
+      [
+        11.96839,
+        "UMate uses AI to suggest my skills and scores."
+      ],
+      [
+        17.7944,
+        "I can review them, make changes, or fill them in manually."
+      ],
+      [
+        22.9338,
+        "I can also decide whether I'm available to help other students."
+      ]
+    ],
+    "beats": [
+      {
+        "text": "Let me show you how it works.",
+        "rate": 123,
+        "start": 0.8,
+        "cue": 0.8,
+        "end": 2.7964599999999997,
+        "audioSeconds": 1.9964599999999997,
+        "words": 7,
+        "hold": 1.9351000000000003
+      },
+      {
+        "text": "I've created a student account, and I'll describe some of my experience here.",
+        "rate": 123,
+        "start": 4.73156,
+        "cue": 4.73156,
+        "end": 9.822680000000002,
+        "audioSeconds": 5.091120000000001,
+        "words": 13,
+        "hold": 2.1457099999999976
+      },
+      {
+        "text": "UMate uses AI to suggest my skills and scores.",
+        "rate": 123,
+        "start": 11.96839,
+        "cue": 11.96839,
+        "end": 15.357300000000002,
+        "audioSeconds": 3.388910000000001,
+        "words": 9,
+        "hold": 2.4370999999999974
+      },
+      {
+        "text": "I can review them, make changes, or fill them in manually.",
+        "rate": 123,
+        "start": 17.7944,
+        "cue": 17.7944,
+        "end": 21.902300000000004,
+        "audioSeconds": 4.1079000000000025,
+        "words": 11,
+        "hold": 1.0314999999999976
+      },
+      {
+        "text": "I can also decide whether I'm available to help other students.",
+        "rate": 123,
+        "start": 22.9338,
+        "cue": 22.9338,
+        "end": 26.780952,
+        "audioSeconds": 3.8471519999999977,
+        "words": 11,
+        "hold": 0.6190479999999994
+      }
+    ],
+    "effects": []
+  },
+  {
+    "id": "D02",
+    "title": "Asking for help and matching",
+    "deck": "",
+    "chapter": "05",
+    "startFrame": 822,
+    "duration": 26.933333333333334,
+    "adjust": [
+      0,
+      12
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/live-demo/D02.wav",
+    "human": "voiceover/human/D02.wav",
+    "visualCues": [
+      0,
+      8.5,
+      10.2,
+      16.533333333333335,
+      20.966666666666665
+    ],
+    "subtitles": [
+      [
+        0.13333333333333333,
+        "Now, let's say I'm having trouble with a Java assignment."
+      ],
+      [
+        4.494463333333334,
+        "Instead of filling in everything myself, I can just describe the problem."
+      ],
+      [
+        10.452973333333333,
+        "UMate identifies the request as technical and suggests the relevant skills."
+      ],
+      [
+        16.483333333333334,
+        "I'll check the details and confirm the request."
+      ],
+      [
+        21.251933333333334,
+        "The system then looks for eligible students and sends out up to three invitations."
+      ]
+    ],
+    "beats": [
+      {
+        "text": "Now, let's say I'm having trouble with a Java assignment.",
+        "rate": 123,
+        "start": 0.13333333333333333,
+        "cue": 0.13333333333333333,
+        "end": 3.8600433333333335,
+        "audioSeconds": 3.72671,
+        "words": 10,
+        "hold": 0.6344200000000004
+      },
+      {
+        "text": "Instead of filling in everything myself, I can just describe the problem.",
+        "rate": 123,
+        "start": 4.494463333333334,
+        "cue": 4.494463333333334,
+        "end": 9.408303333333333,
+        "audioSeconds": 4.913839999999999,
+        "words": 12,
+        "hold": 1.04467
+      },
+      {
+        "text": "UMate identifies the request as technical and suggests the relevant skills.",
+        "rate": 123,
+        "start": 10.452973333333333,
+        "cue": 10.452973333333333,
+        "end": 15.238333333333333,
+        "audioSeconds": 4.785360000000001,
+        "words": 11,
+        "hold": 1.245000000000001
+      },
+      {
+        "text": "I'll check the details and confirm the request.",
+        "rate": 123,
+        "start": 16.483333333333334,
+        "cue": 16.483333333333334,
+        "end": 19.302633333333333,
+        "audioSeconds": 2.8193,
+        "words": 8,
+        "hold": 1.949300000000001
+      },
+      {
+        "text": "The system then looks for eligible students and sends out up to three invitations.",
+        "rate": 123,
+        "start": 21.251933333333334,
+        "cue": 21.251933333333334,
+        "end": 26.367528333333333,
+        "audioSeconds": 5.115594999999999,
+        "words": 14,
+        "hold": 0.565805000000001
+      }
+    ],
+    "effects": [
+      [
+        20.77,
+        "send"
+      ]
+    ]
+  },
+  {
+    "id": "D03",
+    "title": "Receiving help and Collective Wisdom",
+    "deck": "",
+    "chapter": "05",
+    "startFrame": 1630,
+    "duration": 33.766666666666666,
+    "adjust": [
+      0,
+      12
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/live-demo/D03.wav",
+    "human": "voiceover/human/D03.wav",
+    "visualCues": [
+      0,
+      5.966666666666667,
+      9.566666666666666,
+      11.666666666666666,
+      13.766666666666667,
+      18.666666666666668,
+      19.433333333333334,
+      28.166666666666668,
+      30.9
+    ],
+    "subtitles": [
+      [
+        0.13333333333333333,
+        "Let's see what happens on the other side."
+      ],
+      [
+        3.2088433333333333,
+        "The matched students receive an invitation."
+      ],
+      [
+        6.434423333333334,
+        "They can accept it and share their own suggestions."
+      ],
+      [
+        13.920503333333333,
+        "Back in my account, I can read their individual replies."
+      ],
+      [
+        18.988433333333333,
+        "If I want a quick overview, Collective Wisdom brings their suggestions together, while keeping references to the original responses."
+      ],
+      [
+        29.09473333333333,
+        "Once my problem is solved, I can close the request."
+      ]
+    ],
+    "beats": [
+      {
+        "text": "Let's see what happens on the other side.",
+        "rate": 123,
+        "start": 0.13333333333333333,
+        "cue": 0.13333333333333333,
+        "end": 2.558273333333333,
+        "audioSeconds": 2.42494,
+        "words": 8,
+        "hold": 0.6505700000000001
+      },
+      {
+        "text": "The matched students receive an invitation.",
+        "rate": 123,
+        "start": 3.2088433333333333,
+        "cue": 3.2088433333333333,
+        "end": 5.784313333333333,
+        "audioSeconds": 2.57547,
+        "words": 6,
+        "hold": 0.6501100000000006
+      },
+      {
+        "text": "They can accept it and share their own suggestions.",
+        "rate": 123,
+        "start": 6.434423333333334,
+        "cue": 6.434423333333334,
+        "end": 9.472883333333332,
+        "audioSeconds": 3.038459999999998,
+        "words": 9,
+        "hold": 4.447620000000001
+      },
+      {
+        "text": "Back in my account, I can read their individual replies.",
+        "rate": 123,
+        "start": 13.920503333333333,
+        "cue": 13.920503333333333,
+        "end": 17.847033333333332,
+        "audioSeconds": 3.9265299999999996,
+        "words": 10,
+        "hold": 1.1414000000000009
+      },
+      {
+        "text": "If I want a quick overview, Collective Wisdom brings their suggestions together, while keeping references to the original responses.",
+        "rate": 123,
+        "start": 18.988433333333333,
+        "cue": 18.988433333333333,
+        "end": 27.545933333333334,
+        "audioSeconds": 8.557500000000001,
+        "words": 19,
+        "hold": 1.5487999999999964
+      },
+      {
+        "text": "Once my problem is solved, I can close the request.",
+        "rate": 123,
+        "start": 29.09473333333333,
+        "cue": 29.09473333333333,
+        "end": 32.781043333333336,
+        "audioSeconds": 3.6863100000000024,
+        "words": 10,
+        "hold": 0.9856233333333293
+      }
+    ],
+    "effects": []
+  },
+  {
+    "id": "D04",
+    "title": "Beyond academic help",
+    "deck": "",
+    "chapter": "05",
+    "startFrame": 2643,
+    "duration": 27.3,
+    "adjust": [
+      0,
+      12
+    ],
+    "speaker": "",
+    "ai": "voiceover/ai/live-demo/D04.wav",
+    "human": "voiceover/human/D04.wav",
+    "visualCues": [
+      0,
+      4.9,
+      7.833333333333333,
+      9.333333333333334,
+      12.3,
+      15.8,
+      17.6,
+      21.366666666666667
+    ],
+    "subtitles": [
+      [
+        0.43333333333333335,
+        "We also match students for final-year project guidance."
+      ],
+      [
+        5.1819500000000005,
+        "For Campus Hack Day, this student matched with a developer."
+      ],
+      [
+        12.628526666666666,
+        "This ride-sharing request goes from UM Main Gate to Universiti LRT."
+      ],
+      [
+        21.698366666666665,
+        "Once both students confirm, their connection appears here."
+      ]
+    ],
+    "beats": [
+      {
+        "text": "We also match students for final-year project guidance.",
+        "rate": 123,
+        "start": 0.43333333333333335,
+        "cue": 0.43333333333333335,
+        "end": 4.153513333333334,
+        "audioSeconds": 3.72018,
+        "words": 8,
+        "hold": 1.0284366666666669
+      },
+      {
+        "text": "For Campus Hack Day, this student matched with a developer.",
+        "rate": 123,
+        "start": 5.1819500000000005,
+        "cue": 5.1819500000000005,
+        "end": 9.016689999999999,
+        "audioSeconds": 3.834739999999999,
+        "words": 10,
+        "hold": 3.611836666666667
+      },
+      {
+        "text": "This ride-sharing request goes from UM Main Gate to Universiti LRT.",
+        "rate": 123,
+        "start": 12.628526666666666,
+        "cue": 12.628526666666666,
+        "end": 17.478266666666666,
+        "audioSeconds": 4.849740000000001,
+        "words": 11,
+        "hold": 4.220099999999999
+      },
+      {
+        "text": "Once both students confirm, their connection appears here.",
+        "rate": 123,
+        "start": 21.698366666666665,
+        "cue": 21.698366666666665,
+        "end": 25.621360666666668,
+        "audioSeconds": 3.922994000000001,
+        "words": 8,
+        "hold": 1.678639333333333
+      }
+    ],
+    "effects": []
+  }
+]

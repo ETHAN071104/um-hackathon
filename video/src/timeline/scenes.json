@@ -1,0 +1,120 @@
+[
+  {
+    "id": "C01", "title": "Inside the Java backend", "deck": "From an HTTP request to a committed record",
+    "chapter": "Code explanation", "startFrame": 0, "duration": 15, "adjust": [-3, 5],
+    "speaker": "[Backend presenter]", "ai": "voiceover/ai/C01.mp3", "human": "voiceover/human/C01.wav",
+    "visualCues": [0, 4.8, 10.1],
+    "subtitles": [
+      [0.45, "The API controller routes calls. RequestController checks the session."],
+      [5.05, "RequestService creates a HelpRequest. MatchingEngine returns eligible matches."],
+      [10.35, "RequestRepository stages the record. RequestFileStore saves it before publication."]
+    ]
+  },
+  {
+    "id": "C02", "title": "Encapsulation", "deck": "Student protects its fields and validates its state",
+    "chapter": "Code explanation", "startFrame": 450, "duration": 10, "adjust": [-2, 5],
+    "speaker": "[Backend presenter]", "ai": "voiceover/ai/C02.mp3", "human": "voiceover/human/C02.wav",
+    "visualCues": [0, 3.25, 6.65],
+    "subtitles": [
+      [0.35, "Student keeps fields private and final."],
+      [3.35, "The constructor rejects invalid state."],
+      [6.75, "Getters read state. Updates create a new Student."]
+    ]
+  },
+  {
+    "id": "C03", "title": "Inheritance", "deck": "Three request types share one abstract parent",
+    "chapter": "Code explanation", "startFrame": 750, "duration": 20, "adjust": [-4, 6],
+    "speaker": "[Backend presenter]", "ai": "voiceover/ai/C03.mp3", "human": "voiceover/human/C03.wav",
+    "visualCues": [0, 6.3, 12.75],
+    "subtitles": [
+      [0.45, "HelpRequest is abstract. Its constructor validates shared data, including the requester, form, and skills."],
+      [6.55, "The factory creates a Technical, Academic, or Companion request. Each subclass calls super for shared setup."],
+      [13.05, "Each subclass overrides getCategory and meetsCategoryCriteria. The parent defines the shared contract."]
+    ]
+  },
+  {
+    "id": "C04", "title": "Runtime polymorphism", "deck": "The same call reaches the override on the actual object",
+    "chapter": "Code explanation", "startFrame": 1350, "duration": 15, "adjust": [-3, 5],
+    "speaker": "[Backend presenter]", "ai": "voiceover/ai/C04.mp3", "human": "voiceover/human/C04.wav",
+    "visualCues": [0, 5, 10],
+    "subtitles": [
+      [0.45, "MatchingEngine calls meetsCategoryCriteria through a HelpRequest reference."],
+      [5.2, "An AcademicRequest runs its academic override. A TechnicalRequest runs its technical override."],
+      [10.3, "Inheritance shares the contract. Polymorphism chooses the method at runtime."]
+    ]
+  },
+  {
+    "id": "C05", "title": "Arrays and counters", "deck": "Fixed storage with an explicit count of active records",
+    "chapter": "Code explanation", "startFrame": 1800, "duration": 25, "adjust": [-5, 7],
+    "speaker": "[Repository presenter]", "ai": "voiceover/ai/C05.mp3", "human": "voiceover/human/C05.wav",
+    "visualCues": [0, 4.8, 9.4, 15.4, 20.4],
+    "subtitles": [
+      [0.4, "A fixed Student array starts with empty slots. Count tracks active entries."],
+      [4.95, "Insert at count, then increment it. Occupied entries stay together."],
+      [9.55, "Search stops before count. A full array throws RepositoryFullException before the next write."],
+      [15.55, "RequestRepository keeps two parallel arrays aligned with one count."],
+      [20.55, "SessionRepository fills a removed slot from the end. Arrays and counters replace ArrayList."]
+    ],
+    "effects": [[5.25, "insert"], [6, "count"], [8, "insert"], [8.55, "count"]]
+  },
+  {
+    "id": "C06", "title": "Exceptions and file I/O", "deck": "Java reports failures and saves complete TXT snapshots",
+    "chapter": "Code explanation", "startFrame": 2550, "duration": 15, "adjust": [-3, 6],
+    "speaker": "[Repository presenter]", "ai": "voiceover/ai/C06.mp3", "human": "voiceover/human/C06.wav",
+    "visualCues": [0, 4.85, 10.35],
+    "subtitles": [
+      [0.4, "A bad year throws InvalidInputException. The controller catches it and returns four hundred."],
+      [5, "Java writes a temporary UTF-8 file, then atomically replaces the snapshot."],
+      [10.55, "At startup, Java reloads the student and request arrays. Sessions start fresh."]
+    ],
+    "effects": [[8.15, "save"]]
+  },
+  {
+    "id": "C07", "title": "Matching rules", "deck": "Filter the roster before ranking eligible candidates",
+    "chapter": "Implementation", "startFrame": 3000, "duration": 15, "adjust": [-3, 7],
+    "speaker": "[Matching presenter]", "ai": "voiceover/ai/C07.mp3", "human": "voiceover/human/C07.wav",
+    "visualCues": [0, 4.5, 9.6],
+    "subtitles": [
+      [0.4, "Java checks identity, availability, and account readiness."],
+      [4.7, "Primary starts at eighty, fallback at seventy. Required skills must match."],
+      [9.75, "Categories apply secondary scores or Companion compatibility rules."]
+    ]
+  },
+  {
+    "id": "C08", "title": "Fairness and Fisher–Yates", "deck": "Prioritize by tier, then recent selections, then shuffle ties",
+    "chapter": "Implementation", "startFrame": 3450, "duration": 20, "adjust": [-4, 7],
+    "speaker": "[Matching presenter]", "ai": "voiceover/ai/C08.mp3", "human": "voiceover/human/C08.wav",
+    "visualCues": [0, 5.35, 10.8, 15.65],
+    "subtitles": [
+      [0.4, "Primary comes first. Within a tier, Java favors fewer selections in the last seven days."],
+      [5.55, "Fisher–Yates walks backwards through groups tied on recent selections."],
+      [11.05, "Choose j from zero through i, then swap. These draws are fixed."],
+      [15.85, "Java takes up to three distinct candidates. Shuffle time is linear within each group."]
+    ],
+    "effects": [[11.65, "swap"], [13.65, "swap"], [16.35, "select"]]
+  },
+  {
+    "id": "C09", "title": "What AI does in UMate", "deck": "Java validates structured responses from OpenRouter",
+    "chapter": "Implementation", "startFrame": 4050, "duration": 15, "adjust": [-3, 6],
+    "speaker": "[AI presenter]", "ai": "voiceover/ai/C09.mp3", "human": "voiceover/human/C09.wav",
+    "visualCues": [0, 4.7, 10.3],
+    "subtitles": [
+      [0.4, "Java sends a secure request to OpenRouter and reads its response."],
+      [4.9, "AI suggests profiles, classifies requests, and summarizes replies for Collective Wisdom."],
+      [10.5, "Java validates the output and enforces authorization, matching, and persistence."]
+    ],
+    "effects": [[2.15, "send"]]
+  },
+  {
+    "id": "C10", "title": "React meets Java", "deck": "Follow a confirmed request from the GUI to the repository and back",
+    "chapter": "Implementation", "startFrame": 4500, "duration": 10, "adjust": [-2, 6],
+    "speaker": "[Frontend presenter]", "ai": "voiceover/ai/C10.mp3", "human": "voiceover/human/C10.wav",
+    "visualCues": [0, 3.2, 6.3],
+    "subtitles": [
+      [0.35, "React posts the reviewed request as JSON."],
+      [3.35, "Java matches candidates and saves the request."],
+      [6.55, "React opens the saved request using the returned ID."]
+    ],
+    "effects": [[2.4, "send"]]
+  }
+]

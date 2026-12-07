@@ -1,0 +1,75 @@
+.demo-frame {
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.demo-recording {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.demo-perspective,
+.demo-context {
+  position: absolute;
+  left: 34px;
+  font-family: var(--font);
+  font-weight: 780;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.demo-perspective {
+  top: 28px;
+  padding: 10px 15px 10px 17px;
+  border-left: 4px solid var(--brand);
+  background: var(--mint);
+  color: var(--mint-deep);
+  font-size: 18px;
+}
+
+.demo-context {
+  bottom: 27px;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 15px;
+}
+
+.demo-role-title-surface {
+  background: var(--mint);
+}
+
+.demo-role-title {
+  transform-origin: top left;
+}
+
+.demo-role-title-prefix {
+  position: absolute;
+  z-index: 1;
+  top: 382px;
+  left: 121px;
+  color: var(--mint-deep);
+  font: 760 34px/1 var(--font);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.demo-topic-title {
+  display: flex;
+  justify-content: center;
+  padding: 0 125px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+
+.demo-topic-title h1 {
+  font: 800 106px/1.04 var(--display);
+  letter-spacing: -.045em;
+}
+
+.demo-topic-title h1 span {
+  display: block;
+}

@@ -1,0 +1,40 @@
+.impact-campus, .impact-statement, .impact-goals {
+  color: var(--ink);
+  background: var(--bg);
+  overflow: hidden;
+  font-family: var(--font);
+}
+.impact-campus h1, .impact-statement h1, .impact-goals h1, .impact-goal-note h2 {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+}
+.impact-mask { display: block; overflow: clip; padding-right: .065em; }
+.impact-mask > span { display: block; }
+.impact-campus-heading { position: absolute; left: 119px; top: 228px; z-index: 1; }
+.impact-campus-heading h1 { letter-spacing: -.048em; font-size: 97px; font-weight: 825; line-height: .97; }
+.impact-campus-heading h1 .impact-mask:first-child { margin-bottom: 23px; }
+.impact-campus-heading h1 .impact-mask:nth-child(2) { color: var(--brand-dark); }
+.impact-campus-heading .impact-campus-connect { color: var(--mint-deep); font-size: 104px; }
+.impact-campus-heading .impact-campus-connect .impact-mask:nth-child(2) { color: inherit; }
+.impact-scenario { margin-top: 36px; color: var(--muted); font-size: 22px; font-weight: 650; }
+.impact-network { position: absolute; inset: 0; width: 100%; height: 100%; }
+.impact-network-brand { fill: var(--mint-deep); font: 850 39px var(--display); letter-spacing: -.045em; }
+.impact-peer-label { fill: var(--mint-deep); font: 700 24px var(--font); }
+.impact-statement { background: var(--mint); color: var(--mint-deep); }
+.impact-statement h1 { position: absolute; left: 120px; top: 282px; font-weight: 825; letter-spacing: -.048em; }
+.impact-statement .impact-mask:first-child { font-size: 119px; line-height: 1.12; }
+.impact-statement .impact-mask:last-child { margin-top: 17px; font-size: 145px; line-height: 1.13; font-weight: 890; }
+.impact-goals { background: var(--ink); color: var(--bg); }
+.impact-goals-title { position: absolute; top: 56px; left: 94px; font-size: 45px; font-weight: 800; letter-spacing: -.028em; }
+.impact-goals-viewport, .impact-goals-world { position: absolute; inset: 0; }
+.impact-goals-world { transform-origin: top left; }
+.impact-goal-tile { position: absolute; }
+.impact-goal-tile img { display: block; width: 100%; height: 100%; }
+.impact-goal-border { position: absolute; inset: -4px; border: 2px solid var(--bg); }
+.impact-contributions { position: absolute; top: 144px; left: 1223px; color: var(--mint); font-size: 23px; font-weight: 720; }
+.impact-goal-note { position: absolute; left: 1223px; width: 575px; }
+.impact-goal-note h2 { font-size: 56px; line-height: 1.02; letter-spacing: -.04em; font-weight: 790; }
+.impact-goal-note p { margin-top: 21px; font-size: 28px; line-height: 1.22; color: var(--brand-soft); }
+.impact-un-credit { position: absolute; left: 94px; right: 94px; bottom: 28px; font: 490 18px/1.36 var(--font); }
+.impact-un-credit strong, .impact-un-credit span { display: block; }
+.impact-un-credit strong { font-weight: 690; }
