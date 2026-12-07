@@ -286,3 +286,5 @@ h1,h2,h3,.section-title{font-family:var(--display)}
 .resolved img,.waiting img,.rig img{border:0;border-radius:0}
 .waiting{display:flex;align-items:center;gap:12px;padding:10px 0}
 .waiting p{margin:0}
+.field-stack{display:flex;flex-direction:column;gap:8px}
+.tag.on{background:var(--brand-soft);border-color:var(--ink)}
