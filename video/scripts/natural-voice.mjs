@@ -1,7 +1,7 @@
 import {copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {ffmpeg, probe, publicPath, run, video} from './media.mjs';
+import {ffmpeg, probe, publicPath, rated, run, speed, video} from './media.mjs';
 
 const folder = join(video, 'src/timeline');
 const read = (name) => JSON.parse(readFileSync(join(folder, name + '.json'), 'utf8'));
@@ -43,7 +43,7 @@ try {
     const inputs = [];
     const filters = [];
     const beats = script[scene.id].map(({text, hold}, index) => {
-      const rate = voiceRates[scene.id][index];
+      const rate = rated(voiceRates[scene.id][index]);
       const track = join(temporary, `${scene.id}-${index}.aiff`);
       run('/usr/bin/say', ['-v', voice, '-r', String(rate), '-o', track, hints(text)]);
       const audioSeconds = Number(probe(track).format.duration);
@@ -55,7 +55,7 @@ try {
       };
       inputs.push('-i', track);
       filters.push(`[${index}:a]aresample=${sampleRate},aformat=channel_layouts=mono,adelay=${offset * (sampleRate / fps)}S[p${index}]`);
-      cueFrame = offset + Math.ceil((audioSeconds + hold) * fps);
+      cueFrame = offset + Math.ceil((audioSeconds + hold * (speed > 1 ? .4 : 1)) * fps);
       return beat;
     });
     const duration = cueFrame / fps;

@@ -2,40 +2,40 @@
   "D01": [
     {
       "from": 0,
-      "length": 48,
+      "length": 92,
       "asset": "recordings/live-demo/selected/D01-01.mp4",
       "related": [],
       "zoom": 1,
-      "origin": "50% 0%",
+      "origin": "50% 50%",
       "evidence": "home",
       "sourceFile": "D01-home.mp4",
-      "sourceFrom": 0.37799999999999995,
-      "sourceTo": 1.818,
+      "sourceFrom": 0.17700000000000005,
+      "sourceTo": 3.243666666666667,
       "startHold": 0,
       "expected": "UMate Home loads",
-      "observed": "Live Home with Find people composer"
+      "observed": "Live Home with Find people composer",
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 668
+      }
     },
     {
-      "from": 48,
-      "length": 188,
+      "from": 92,
+      "length": 86,
       "asset": "recordings/live-demo/selected/D01-02.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D01-01-hold.jpg",
-        "zoom": 1,
-        "origin": "50% 0%",
-        "frames": 12
-      },
       "related": [
         {
           "evidence": "registered",
           "filename": "D01-registration.mp4",
-          "source": 3.207,
+          "source": 4.69,
           "expected": "Registration accepted",
           "observed": "Account created. Sign in to continue.",
           "account": "DEMO-VIDEO",
           "viewportBox": [
             760,
-            371,
+            384,
             400,
             41
           ]
@@ -43,701 +43,989 @@
         {
           "evidence": "login",
           "filename": "D01-registration.mp4",
-          "source": 5.658,
+          "source": 8.697,
           "expected": "New account can sign in",
           "observed": "Signed in as Demo Kai Tan",
           "account": "DEMO-VIDEO",
           "viewportBox": [
             518,
-            120,
-            159,
-            27
+            119,
+            161,
+            29
           ]
         }
       ],
       "perspective": "New student",
-      "zoom": 1.2,
+      "zoom": 1,
       "origin": "50% 50%",
       "evidence": "registration",
       "sourceFile": "D01-registration.mp4",
-      "sourceFrom": 0.47,
-      "sourceTo": 6.736666666666666,
+      "sourceFrom": 0,
+      "sourceTo": 2.8666666666666667,
       "startHold": 0,
       "expected": "Synthetic signup form ready",
-      "observed": "Fields populated and passwords masked"
+      "observed": "Fields populated and passwords masked",
+      "content": {
+        "x": 743,
+        "y": 9,
+        "w": 434,
+        "h": 685
+      }
     },
     {
-      "from": 236,
-      "length": 119,
+      "from": 178,
+      "length": 87,
       "asset": "recordings/live-demo/selected/D01-03.mp4",
-      "related": [
-        {
-          "evidence": "analyzing",
-          "filename": "D01-ai-profile.mp4",
-          "source": 4.728,
-          "expected": "Profile analysis launched",
-          "observed": "Browser submitted the fictional experience to Java",
-          "account": "DEMO-VIDEO",
-          "viewportBox": null
-        }
-      ],
+      "related": [],
       "perspective": "New student",
-      "zoom": 1.22,
-      "origin": "50% 0%",
+      "zoom": 1,
+      "origin": "50% 50%",
       "evidence": "experience",
       "sourceFile": "D01-ai-profile.mp4",
-      "sourceFrom": 1.2750000000000001,
-      "sourceTo": 5.241666666666667,
+      "sourceFrom": 0,
+      "sourceTo": 2.9,
       "startHold": 0,
       "expected": "Fictional experience entered",
-      "observed": "Java, programming coursework and teamwork in the experience field"
+      "observed": "Java, programming coursework and teamwork in the experience field",
+      "content": {
+        "x": 548,
+        "y": 13,
+        "w": 807,
+        "h": 547
+      }
     },
     {
-      "from": 355,
-      "length": 119,
+      "from": 265,
+      "length": 60,
       "asset": "recordings/live-demo/selected/D01-04.mp4",
       "related": [],
       "perspective": "New student",
-      "zoom": 1.18,
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "analyzing",
+      "sourceFile": "D01-ai-profile.mp4",
+      "sourceFrom": 6.084,
+      "sourceTo": 8.084,
+      "startHold": 0,
+      "expected": "Profile analysis launched",
+      "observed": "Browser submitted the fictional experience to Java",
+      "content": {
+        "x": 548,
+        "y": 13,
+        "w": 807,
+        "h": 607
+      }
+    },
+    {
+      "from": 325,
+      "length": 60,
+      "asset": "recordings/live-demo/selected/D01-05.mp4",
+      "related": [],
+      "perspective": "New student",
+      "zoom": 1,
       "origin": "50% 50%",
       "evidence": "ai_profile",
       "sourceFile": "D01-ai-profile.mp4",
-      "sourceFrom": 7.462000000000001,
-      "sourceTo": 8.632,
+      "sourceFrom": 10.988,
+      "sourceTo": 12.988,
       "startHold": 0,
       "expected": "Live AI proposal shows tags and three scores",
-      "observed": "AI-estimated profile with capability scores and tags"
+      "observed": "AI-estimated profile with capability scores and tags",
+      "content": {
+        "x": 565,
+        "y": 13,
+        "w": 785,
+        "h": 980
+      }
     },
     {
-      "from": 474,
-      "length": 142,
-      "asset": "recordings/live-demo/selected/D01-05.mp4",
+      "from": 385,
+      "length": 71,
+      "asset": "recordings/live-demo/selected/D01-06.mp4",
       "related": [
         {
           "evidence": "profile_saved",
           "filename": "D01-ai-profile.mp4",
-          "source": 10.732,
+          "source": 19.57,
           "expected": "Confirmed profile saved by Java",
           "observed": "Capability profile remains attached to the signed-in student",
           "account": "DEMO-VIDEO",
           "viewportBox": [
             400,
-            449,
+            529,
             360,
             23
           ]
         }
       ],
       "perspective": "New student",
-      "zoom": 1.22,
-      "origin": "50% 100%",
+      "zoom": 1,
+      "origin": "50% 50%",
       "evidence": "profile_review",
       "sourceFile": "D01-ai-profile.mp4",
-      "sourceFrom": 8.643,
-      "sourceTo": 11.913,
+      "sourceFrom": 14.589,
+      "sourceTo": 16.955666666666666,
       "startHold": 0,
       "expected": "Review before confirmation",
-      "observed": "Unverified scores and explicit Confirm profile control"
+      "observed": "Unverified scores and explicit Confirm profile control",
+      "content": {
+        "x": 565,
+        "y": 13,
+        "w": 785,
+        "h": 980
+      }
     },
     {
-      "from": 616,
-      "length": 75,
-      "asset": "recordings/live-demo/selected/D01-06.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D01-05-hold.jpg",
-        "zoom": 1.22,
-        "origin": "50% 100%",
-        "frames": 12,
-        "fromPerspective": "New student"
-      },
+      "from": 456,
+      "length": 72,
+      "asset": "recordings/live-demo/selected/D01-07.mp4",
       "related": [
         {
           "evidence": "manual_review",
           "filename": "D01-manual-assessment.mp4",
-          "source": 2.365,
+          "source": 4.468,
           "expected": "Java returns a manual proposal",
           "observed": "Manual capability assessment preview",
           "account": "DEMO-VIDEO",
           "viewportBox": [
             580,
-            241,
+            401,
             760,
             615
           ]
         }
       ],
       "perspective": "New student",
-      "zoom": 1.18,
-      "origin": "50% 100%",
+      "zoom": 1,
+      "origin": "50% 50%",
       "evidence": "manual",
       "sourceFile": "D01-manual-assessment.mp4",
-      "sourceFrom": 0.614,
-      "sourceTo": 3.114,
+      "sourceFrom": 0.11299999999999999,
+      "sourceTo": 2.513,
       "startHold": 0,
       "expected": "Manual assessment can be completed independently",
-      "observed": "Three manual levels and editable skill tags"
+      "observed": "Three manual levels and editable skill tags",
+      "content": {
+        "x": 418,
+        "y": 13,
+        "w": 937,
+        "h": 980
+      }
     },
     {
-      "from": 691,
-      "length": 131,
-      "asset": "recordings/live-demo/selected/D01-07.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D01-06-hold.jpg",
-        "zoom": 1.18,
-        "origin": "50% 100%",
-        "frames": 12,
-        "fromPerspective": "New student"
-      },
+      "from": 528,
+      "length": 147,
+      "asset": "recordings/live-demo/selected/D01-08.mp4",
       "related": [
+        {
+          "evidence": "availability",
+          "filename": "D01-availability.mp4",
+          "source": 5.278,
+          "expected": "Student chooses availability",
+          "observed": "Do not disturb off",
+          "account": "DEMO-VIDEO",
+          "viewportBox": [
+            808,
+            111,
+            712,
+            100
+          ]
+        },
         {
           "evidence": "availability_saved",
           "filename": "D01-availability.mp4",
-          "source": 2.422,
+          "source": 9.918,
           "expected": "Availability persists and can be restored",
           "observed": "Do not disturb on; new profile excluded from matching",
           "account": "DEMO-VIDEO",
           "viewportBox": [
-            1470,
-            131,
-            50,
-            30
+            808,
+            111,
+            712,
+            100
           ]
         }
       ],
       "perspective": "New student",
-      "zoom": 1.18,
-      "origin": "50% 0%",
-      "evidence": "availability",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "availability_paused",
       "sourceFile": "D01-availability.mp4",
-      "sourceFrom": 0.303,
-      "sourceTo": 3.843,
+      "sourceFrom": 0.20399999999999996,
+      "sourceTo": 5.104,
       "startHold": 0,
-      "expected": "Student chooses availability",
-      "observed": "Do not disturb off"
+      "expected": "New accounts start paused",
+      "observed": "Do not disturb on: new invitations paused",
+      "focus": {
+        "x": 622,
+        "y": 0,
+        "w": 1119,
+        "h": 434
+      },
+      "focusAt": 15,
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 1080
+      }
     }
   ],
   "D02": [
     {
       "from": 0,
-      "length": 255,
+      "length": 52,
       "asset": "recordings/live-demo/selected/D02-01.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D01-07-hold.jpg",
-        "zoom": 1.18,
-        "origin": "50% 0%",
-        "frames": 12,
-        "fromPerspective": "New student"
-      },
       "related": [],
       "perspective": "Requester",
-      "zoom": 1.21,
-      "origin": "38% 30%",
-      "evidence": "question",
-      "sourceFile": "D02-question-and-classification.mp4",
-      "sourceFrom": 0.4320000000000004,
-      "sourceTo": 4.652,
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "cat_tech",
+      "sourceFile": "D02-categories.mp4",
+      "sourceFrom": 0.05700000000000016,
+      "sourceTo": 1.7903333333333336,
       "startHold": 0,
-      "expected": "Requester enters the Java CSV question",
-      "observed": "Natural-language question in Home without a category selected"
+      "expected": "Tech tab shows its own fields",
+      "observed": "Tech question typed; nothing is submitted",
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 668
+      }
     },
     {
-      "from": 255,
-      "length": 51,
+      "from": 52,
+      "length": 52,
       "asset": "recordings/live-demo/selected/D02-02.mp4",
       "related": [],
       "perspective": "Requester",
-      "zoom": 1.21,
-      "origin": "38% 30%",
-      "evidence": "interpreting",
-      "sourceFile": "D02-question-and-classification.mp4",
-      "sourceFrom": 4.646999999999999,
-      "sourceTo": 6.3469999999999995,
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "cat_academic",
+      "sourceFile": "D02-categories.mp4",
+      "sourceFrom": 2.9419999999999997,
+      "sourceTo": 4.675333333333333,
       "startHold": 0,
-      "expected": "Classification launched",
-      "observed": "Browser submitted the natural-language question to Java"
+      "expected": "Academic tab shows its own fields",
+      "observed": "Academic question typed; nothing is submitted",
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 711
+      }
     },
     {
-      "from": 306,
-      "length": 190,
+      "from": 104,
+      "length": 52,
       "asset": "recordings/live-demo/selected/D02-03.mp4",
       "related": [],
       "perspective": "Requester",
-      "zoom": 1.2,
-      "origin": "50% 45%",
-      "evidence": "classification",
-      "sourceFile": "D02-question-and-classification.mp4",
-      "sourceFrom": 7.835,
-      "sourceTo": 8.985,
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "cat_career",
+      "sourceFile": "D02-categories.mp4",
+      "sourceFrom": 6.173,
+      "sourceTo": 7.906333333333333,
       "startHold": 0,
-      "expected": "Real proposal categorizes and tags Java question",
-      "observed": "Technical category, suggested title and Java essential skill"
+      "expected": "Career tab shows its own fields",
+      "observed": "Career question typed; nothing is submitted",
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 724
+      }
     },
     {
-      "from": 496,
-      "length": 133,
+      "from": 156,
+      "length": 102,
       "asset": "recordings/live-demo/selected/D02-04.mp4",
       "related": [],
       "perspective": "Requester",
-      "zoom": 1.2,
-      "origin": "50% 45%",
-      "evidence": "review",
-      "sourceFile": "D02-confirmation-and-matching.mp4",
-      "sourceFrom": 0.641,
-      "sourceTo": 2.3443333333333336,
-      "startHold": 2.73,
-      "expected": "User review before submission",
-      "observed": "Editable request, Java as the sole essential skill"
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "question",
+      "sourceFile": "D02-question-and-classification.mp4",
+      "sourceFrom": 0.39700000000000024,
+      "sourceTo": 3.797,
+      "startHold": 0,
+      "expected": "Requester describes an internship question",
+      "observed": "Natural-language question in Home without a category selected",
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 668
+      }
     },
     {
-      "from": 629,
-      "length": 179,
+      "from": 258,
+      "length": 167,
       "asset": "recordings/live-demo/selected/D02-05.mp4",
       "related": [],
       "perspective": "Requester",
-      "zoom": 1.2,
-      "origin": "50% 0%",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "interpreting",
+      "sourceFile": "D02-question-and-classification.mp4",
+      "sourceFrom": 7.15,
+      "sourceTo": 12.716666666666667,
+      "startHold": 0,
+      "expected": "Classification launched",
+      "observed": "Browser submitted the natural-language question to Java",
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 993
+      }
+    },
+    {
+      "from": 425,
+      "length": 139,
+      "asset": "recordings/live-demo/selected/D02-06.mp4",
+      "related": [],
+      "perspective": "Requester",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "classification",
+      "sourceFile": "D02-question-and-classification.mp4",
+      "sourceFrom": 10.259,
+      "sourceTo": 14.666667,
+      "startHold": 0,
+      "expected": "Real proposal understands the internship question",
+      "observed": "AI proposal with category, topic and suggested skills",
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 816,
+        "h": 993
+      }
+    },
+    {
+      "from": 564,
+      "length": 104,
+      "asset": "recordings/live-demo/selected/D02-07.mp4",
+      "related": [],
+      "perspective": "Requester",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "review",
+      "sourceFile": "D02-confirmation-and-matching.mp4",
+      "sourceFrom": 0.40099999999999997,
+      "sourceTo": 3.8676666666666666,
+      "startHold": 0,
+      "expected": "User review before submission",
+      "observed": "Editable request with the internship skills to look for",
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 816,
+        "h": 993
+      }
+    },
+    {
+      "from": 668,
+      "length": 113,
+      "asset": "recordings/live-demo/selected/D02-08.mp4",
+      "related": [],
+      "perspective": "Requester",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "delivery",
+      "sourceFile": "D02-confirmation-and-matching.mp4",
+      "sourceFrom": 4.993,
+      "sourceTo": 8.759666666666668,
+      "startHold": 0,
+      "expected": "Umi delivers the invitations",
+      "observed": "Umi sends one invitation to each matched student",
+      "focus": {
+        "x": 179,
+        "y": 127,
+        "w": 1163,
+        "h": 494
+      },
+      "focusAt": 9,
+      "content": {
+        "x": 353,
+        "y": 13,
+        "w": 1215,
+        "h": 880
+      }
+    },
+    {
+      "from": 781,
+      "length": 73,
+      "asset": "recordings/live-demo/selected/D02-09.mp4",
+      "related": [],
+      "perspective": "Requester",
+      "zoom": 1,
+      "origin": "50% 50%",
       "evidence": "matching",
       "sourceFile": "D02-confirmation-and-matching.mp4",
-      "sourceFrom": 2.314,
-      "sourceTo": 3.5839999999999996,
+      "sourceFrom": 9.428,
+      "sourceTo": 11.861333333333334,
       "startHold": 0,
       "expected": "Java creates at most three invitations in priority order",
-      "observed": "3 invitations · tiers PRIMARY, PRIMARY, FALLBACK"
+      "observed": "3 invitations · tiers PRIMARY, PRIMARY, PRIMARY",
+      "focus": {
+        "x": 982,
+        "y": 0,
+        "w": 824,
+        "h": 434
+      },
+      "focusAt": 18,
+      "content": {
+        "x": 353,
+        "y": 13,
+        "w": 1215,
+        "h": 525
+      }
     }
   ],
   "D03": [
     {
       "from": 0,
-      "length": 179,
+      "length": 253,
       "asset": "recordings/live-demo/selected/D03-01.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D02-05-hold.jpg",
-        "zoom": 1.2,
-        "origin": "50% 0%",
-        "frames": 12,
-        "fromPerspective": "Requester"
-      },
-      "related": [],
-      "perspective": "Helper 01",
-      "zoom": 1.2,
-      "origin": "50% 0%",
-      "evidence": "invite1",
-      "sourceFile": "D03-helper-01.mp4",
-      "sourceFrom": 0.626,
-      "sourceTo": 1.936,
-      "startHold": 0,
-      "expected": "Matched student receives the same request",
-      "observed": "Incoming invitation 98e4534b-1d30-4781-8091-d52e9c7b0730"
-    },
-    {
-      "from": 179,
-      "length": 108,
-      "asset": "recordings/live-demo/selected/D03-02.mp4",
       "related": [
+        {
+          "evidence": "accepted1",
+          "filename": "D03-helper-01.mp4",
+          "source": 5.309,
+          "expected": "Invitation accepted before replying",
+          "observed": "Accepted invitation and answer editor",
+          "account": "DEMO-103",
+          "viewportBox": [
+            825,
+            482,
+            662,
+            142
+          ]
+        },
         {
           "evidence": "reply1",
           "filename": "D03-helper-01.mp4",
-          "source": 3.968,
+          "source": 10.951,
           "expected": "Distinct answer is saved by Java",
-          "observed": "Check the stack trace and put a breakpoint at the first line in printReport that dereferences an object. Inspect which reference is null.",
-          "account": "DEMO-102",
+          "observed": "I did my Intel internship last summer. They asked me to walk through one project in detail, so prepare a two-minute story with the problem, your part and the result.",
+          "account": "DEMO-103",
           "viewportBox": [
             825,
-            473,
+            482,
             662,
             142
           ]
         }
       ],
       "perspective": "Helper 01",
-      "zoom": 1.2,
-      "origin": "50% 0%",
-      "evidence": "accepted",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "invite1",
       "sourceFile": "D03-helper-01.mp4",
-      "sourceFrom": 1.9330000000000003,
-      "sourceTo": 5.473000000000001,
+      "sourceFrom": 0.039000000000000035,
+      "sourceTo": 9.315666666666667,
       "startHold": 0,
-      "expected": "Invitation accepted before replying",
-      "observed": "Accepted invitation and answer editor"
+      "expected": "Matched student receives the same request",
+      "observed": "Incoming invitation 9de3e70f-9d10-4d09-a1ad-dda1ea7ff440",
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 737
+      }
     },
     {
-      "from": 287,
-      "length": 63,
-      "asset": "recordings/live-demo/selected/D03-03.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D03-02-hold.jpg",
-        "zoom": 1.2,
-        "origin": "50% 0%",
-        "frames": 12,
-        "fromPerspective": "Helper 01"
-      },
-      "related": [],
+      "from": 253,
+      "length": 55,
+      "asset": "recordings/live-demo/selected/D03-02.mp4",
+      "related": [
+        {
+          "evidence": "accepted2",
+          "filename": "D03-helper-02.mp4",
+          "source": 5.308,
+          "expected": "Invitation accepted before replying",
+          "observed": "Accepted invitation and answer editor",
+          "account": "DEMO-107",
+          "viewportBox": [
+            825,
+            482,
+            662,
+            142
+          ]
+        }
+      ],
       "perspective": "Helper 02",
-      "zoom": 1.2,
-      "origin": "50% 0%",
+      "zoom": 1,
+      "origin": "50% 50%",
       "evidence": "reply2",
       "sourceFile": "D03-helper-02.mp4",
-      "sourceFrom": 1.9020000000000001,
-      "sourceTo": 3.662,
+      "sourceFrom": 6.151,
+      "sourceTo": 9.267666666666667,
       "startHold": 0,
       "expected": "Distinct answer is saved by Java",
-      "observed": "Check whether the CSV parser returns null for a blank field or a missing row. Add a test with one incomplete row and validate it before building the report."
+      "observed": "I did a Shopee internship on a data team. Be ready to explain your numbers in plain words, and bring one question about what the team does every day.",
+      "content": {
+        "x": 353,
+        "y": 17,
+        "w": 1206,
+        "h": 720
+      }
     },
     {
-      "from": 350,
-      "length": 63,
-      "asset": "recordings/live-demo/selected/D03-04.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D03-03-hold.jpg",
-        "zoom": 1.2,
-        "origin": "50% 0%",
-        "frames": 12,
-        "fromPerspective": "Helper 02"
-      },
-      "related": [],
+      "from": 308,
+      "length": 55,
+      "asset": "recordings/live-demo/selected/D03-03.mp4",
+      "related": [
+        {
+          "evidence": "accepted3",
+          "filename": "D03-helper-03.mp4",
+          "source": 5.323,
+          "expected": "Invitation accepted before replying",
+          "observed": "Accepted invitation and answer editor",
+          "account": "DEMO-109",
+          "viewportBox": [
+            825,
+            482,
+            662,
+            142
+          ]
+        }
+      ],
       "perspective": "Helper 03",
-      "zoom": 1.2,
-      "origin": "50% 0%",
+      "zoom": 1,
+      "origin": "50% 50%",
       "evidence": "reply3",
       "sourceFile": "D03-helper-03.mp4",
-      "sourceFrom": 1.868,
-      "sourceTo": 3.628,
+      "sourceFrom": 6.581999999999999,
+      "sourceTo": 9.698666666666664,
       "startHold": 0,
       "expected": "Distinct answer is saved by Java",
-      "observed": "Once you identify a required value, reject invalid rows with a clear message. If the field is optional, handle it explicitly and add a regression test."
+      "observed": "I did a Grab internship, and the interview was mostly about teamwork. Practise two stories about a deadline or a disagreement, and ask what a normal week looks like.",
+      "content": {
+        "x": 353,
+        "y": 17,
+        "w": 1206,
+        "h": 720
+      }
     },
     {
-      "from": 413,
-      "length": 147,
-      "asset": "recordings/live-demo/selected/D03-05.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D03-04-hold.jpg",
-        "zoom": 1.2,
-        "origin": "50% 0%",
-        "frames": 12,
-        "fromPerspective": "Helper 03"
-      },
+      "from": 363,
+      "length": 58,
+      "asset": "recordings/live-demo/selected/D03-04.mp4",
       "related": [],
       "perspective": "Requester",
-      "zoom": 1.17,
-      "origin": "50% 0%",
-      "evidence": "originals",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "arrival",
       "sourceFile": "D03-originals-and-summary.mp4",
-      "sourceFrom": 0.592,
-      "sourceTo": 1.982,
+      "sourceFrom": 0,
+      "sourceTo": 1.9333333333333333,
       "startHold": 0,
-      "expected": "Three original replies on the same request",
-      "observed": "Three distinct saved answers with R1–R3 references"
+      "expected": "Mati brings the new responses",
+      "observed": "3 new responses",
+      "content": {
+        "x": 344,
+        "y": 13,
+        "w": 1224,
+        "h": 820
+      }
     },
     {
-      "from": 560,
-      "length": 23,
+      "from": 421,
+      "length": 81,
+      "asset": "recordings/live-demo/selected/D03-05.mp4",
+      "related": [],
+      "perspective": "Requester",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "responses",
+      "sourceFile": "D03-originals-and-summary.mp4",
+      "sourceFrom": 4.171,
+      "sourceTo": 6.871,
+      "startHold": 0,
+      "expected": "All original student replies are readable together",
+      "observed": "3 anonymous replies",
+      "focus": {
+        "x": 179,
+        "y": 171,
+        "w": 1163,
+        "h": 751
+      },
+      "focusAt": 9,
+      "content": {
+        "x": 344,
+        "y": 13,
+        "w": 1224,
+        "h": 820
+      }
+    },
+    {
+      "from": 502,
+      "length": 60,
       "asset": "recordings/live-demo/selected/D03-06.mp4",
       "related": [],
       "perspective": "Requester",
-      "zoom": 1.17,
-      "origin": "50% 0%",
-      "evidence": "summarizing",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "chat_open",
       "sourceFile": "D03-originals-and-summary.mp4",
-      "sourceFrom": 2.059,
-      "sourceTo": 2.8256666666666668,
+      "sourceFrom": 8.026,
+      "sourceTo": 10.026,
       "startHold": 0,
-      "expected": "Summary launched for committed replies",
-      "observed": "Java summary request submitted"
+      "expected": "Requester can message a helper anonymously",
+      "observed": "Chat opens and says names stay hidden until both agree",
+      "content": {
+        "x": 344,
+        "y": 0,
+        "w": 1224,
+        "h": 980
+      }
     },
     {
-      "from": 583,
-      "length": 262,
+      "from": 562,
+      "length": 57,
       "asset": "recordings/live-demo/selected/D03-07.mp4",
       "related": [],
       "perspective": "Requester",
-      "zoom": 1.17,
-      "origin": "50% 0%",
-      "evidence": "summary",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "chat_sent",
       "sourceFile": "D03-originals-and-summary.mp4",
-      "sourceFrom": 4.83,
-      "sourceTo": 6.14,
+      "sourceFrom": 10.707,
+      "sourceTo": 12.607000000000001,
       "startHold": 0,
-      "expected": "Live AI summary references all original responses",
-      "observed": "Based on 3 of 3 responses · R1, R2, R3; aliases match the three original saved replies"
+      "expected": "Message is sent without revealing names",
+      "observed": "Message appears in the anonymous chat",
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 980
+      }
     },
     {
-      "from": 845,
-      "length": 82,
+      "from": 619,
+      "length": 60,
       "asset": "recordings/live-demo/selected/D03-08.mp4",
       "related": [],
       "perspective": "Requester",
-      "zoom": 1.1,
-      "origin": "50% 100%",
-      "evidence": "resolve_action",
-      "sourceFile": "D03-resolution.mp4",
-      "sourceFrom": 0.6589999999999999,
-      "sourceTo": 2.7689999999999997,
-      "startHold": 0.58,
-      "expected": "Requester can close the request",
-      "observed": "Mark as resolved action on the original request"
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "meet_form",
+      "sourceFile": "D03-originals-and-summary.mp4",
+      "sourceFrom": 17.231,
+      "sourceTo": 19.231,
+      "startHold": 0,
+      "expected": "Requester can choose a meetup or an online meeting",
+      "observed": "Online meeting and Meetup options, meetup form open",
+      "focus": {
+        "x": 233,
+        "y": 156,
+        "w": 1109,
+        "h": 677
+      },
+      "focusAt": 30,
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 1024
+      }
     },
     {
-      "from": 927,
-      "length": 86,
+      "from": 679,
+      "length": 60,
       "asset": "recordings/live-demo/selected/D03-09.mp4",
       "related": [],
       "perspective": "Requester",
-      "zoom": 1.17,
-      "origin": "50% 0%",
-      "evidence": "resolved",
-      "sourceFile": "D03-resolution.mp4",
-      "sourceFrom": 2.291,
-      "sourceTo": 3.561,
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "meet_sent",
+      "sourceFile": "D03-originals-and-summary.mp4",
+      "sourceFrom": 20.163,
+      "sourceTo": 22.163,
       "startHold": 0,
-      "expected": "Resolution and replies survive reload",
-      "observed": "Resolved status and three original responses"
+      "expected": "Meetup invitation appears in the chat",
+      "observed": "Meetup invitation waiting for the helper",
+      "focus": {
+        "x": 233,
+        "y": 144,
+        "w": 1109,
+        "h": 702
+      },
+      "focusAt": 48,
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 1037
+      }
+    },
+    {
+      "from": 739,
+      "length": 93,
+      "asset": "recordings/live-demo/selected/D03-10.mp4",
+      "related": [],
+      "perspective": "Requester",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "summary_button",
+      "sourceFile": "D03-originals-and-summary.mp4",
+      "sourceFrom": 24.43,
+      "sourceTo": 27.53,
+      "startHold": 0,
+      "expected": "Requester asks for a summary",
+      "observed": "Generate AI summary action",
+      "focus": {
+        "x": 982,
+        "y": 0,
+        "w": 824,
+        "h": 434
+      },
+      "focusAt": 51,
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 1037
+      }
+    },
+    {
+      "from": 832,
+      "length": 73,
+      "asset": "recordings/live-demo/selected/D03-11.mp4",
+      "related": [],
+      "perspective": "Requester",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "summarizing",
+      "sourceFile": "D03-originals-and-summary.mp4",
+      "sourceFrom": 27.741,
+      "sourceTo": 30.174333333333333,
+      "startHold": 0,
+      "expected": "Summary launched for committed replies",
+      "observed": "Java summary request submitted",
+      "content": {
+        "x": 353,
+        "y": 13,
+        "w": 1215,
+        "h": 759
+      }
+    },
+    {
+      "from": 905,
+      "length": 110,
+      "asset": "recordings/live-demo/selected/D03-12.mp4",
+      "related": [],
+      "perspective": "Requester",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "summary",
+      "sourceFile": "D03-originals-and-summary.mp4",
+      "sourceFrom": 31.122,
+      "sourceTo": 34.788666666666664,
+      "startHold": 0,
+      "expected": "Live AI summary references all original responses",
+      "observed": "Based on 3 of 3 responses; aliases match the saved replies",
+      "content": {
+        "x": 353,
+        "y": 13,
+        "w": 1215,
+        "h": 1054
+      }
+    },
+    {
+      "from": 1015,
+      "length": 65,
+      "asset": "recordings/live-demo/selected/D03-13.mp4",
+      "related": [],
+      "perspective": "Requester",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "resolve_action",
+      "sourceFile": "D03-resolution.mp4",
+      "sourceFrom": 0,
+      "sourceTo": 2.1666666666666665,
+      "startHold": 0,
+      "expected": "Requester can close the request",
+      "observed": "Mark as resolved action on the original request",
+      "content": {
+        "x": 353,
+        "y": 9,
+        "w": 1215,
+        "h": 1058
+      }
+    },
+    {
+      "from": 1080,
+      "length": 81,
+      "asset": "recordings/live-demo/selected/D03-14.mp4",
+      "related": [],
+      "perspective": "Requester",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "highfive",
+      "sourceFile": "D03-resolution.mp4",
+      "sourceFrom": 2.9469999999999996,
+      "sourceTo": 5.647,
+      "startHold": 0,
+      "expected": "Umi and Mati celebrate the resolved request",
+      "observed": "Resolved with the high-five moment",
+      "focus": {
+        "x": 348,
+        "y": 214,
+        "w": 824,
+        "h": 434
+      },
+      "focusAt": 6,
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 1015
+      }
     }
   ],
   "D04": [
     {
       "from": 0,
-      "length": 147,
+      "length": 71,
       "asset": "recordings/live-demo/selected/D04-01.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D03-09-hold.jpg",
-        "zoom": 1.17,
-        "origin": "50% 0%",
-        "frames": 12,
-        "fromPerspective": "Requester"
-      },
-      "related": [
-        {
-          "evidence": "academic",
-          "filename": "D04-academic.mp4",
-          "source": 2.439,
-          "expected": "Java runs Academic matching",
-          "observed": "3 invitations for the Academic request",
-          "account": "DEMO-101",
-          "viewportBox": [
-            1200,
-            162,
-            320,
-            52
-          ]
-        }
-      ],
-      "perspective": "Requester",
-      "context": "Academic",
-      "zoom": 1.14,
-      "origin": "50% 50%",
-      "evidence": "academic_form",
-      "sourceFile": "D04-academic.mp4",
-      "sourceFrom": 0.39699999999999996,
-      "sourceTo": 3.997,
-      "startHold": 0,
-      "expected": "Academic request form",
-      "observed": "Academic topic and matching skill in the reviewed form"
-    },
-    {
-      "from": 147,
-      "length": 88,
-      "asset": "recordings/live-demo/selected/D04-02.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D04-01-hold.jpg",
-        "zoom": 1.14,
-        "origin": "50% 50%",
-        "frames": 12,
-        "fromPerspective": "Requester"
-      },
-      "related": [
-        {
-          "evidence": "hackathon_match",
-          "filename": "D04-hackathon-request.mp4",
-          "source": 2.479,
-          "expected": "Eligible Companion participants selected",
-          "observed": "Java matched the request and opened recruitment",
-          "account": "DEMO-101",
-          "viewportBox": [
-            400,
-            661,
-            860,
-            52
-          ]
-        }
-      ],
+      "related": [],
       "perspective": "Requester",
       "context": "Hackathon Team",
-      "zoom": 1.14,
+      "zoom": 1,
       "origin": "50% 50%",
-      "evidence": "hackathon_form",
+      "evidence": "team_form",
       "sourceFile": "D04-hackathon-request.mp4",
-      "sourceFrom": 0.418,
-      "sourceTo": 3.3513333333333333,
+      "sourceFrom": 0,
+      "sourceTo": 2.3666666666666667,
       "startHold": 0,
-      "expected": "Companion request uses real fields",
-      "observed": "Event, date, collaboration mode and role"
+      "expected": "Team tab asks for the hackathon details",
+      "observed": "Hackathon name, team size, current members and roles in one form",
+      "content": {
+        "x": 309,
+        "y": 0,
+        "w": 1258,
+        "h": 1080
+      }
     },
     {
-      "from": 235,
-      "length": 45,
+      "from": 71,
+      "length": 66,
+      "asset": "recordings/live-demo/selected/D04-02.mp4",
+      "related": [],
+      "perspective": "Requester",
+      "context": "Hackathon Team",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "team_roles",
+      "sourceFile": "D04-hackathon-request.mp4",
+      "sourceFrom": 6.051000000000001,
+      "sourceTo": 8.251000000000001,
+      "startHold": 0,
+      "expected": "Requester picks the role the team needs",
+      "observed": "Developer selected as the needed role",
+      "content": {
+        "x": 353,
+        "y": 0,
+        "w": 1215,
+        "h": 854
+      }
+    },
+    {
+      "from": 137,
+      "length": 62,
       "asset": "recordings/live-demo/selected/D04-03.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D04-02-hold.jpg",
-        "zoom": 1.14,
-        "origin": "50% 50%",
-        "frames": 12,
-        "fromPerspective": "Requester"
-      },
+      "related": [],
+      "perspective": "Requester",
+      "context": "Hackathon Team",
+      "zoom": 1,
+      "origin": "50% 50%",
+      "evidence": "hackathon_match",
+      "sourceFile": "D04-hackathon-request.mp4",
+      "sourceFrom": 21.609,
+      "sourceTo": 23.675666666666668,
+      "startHold": 0,
+      "expected": "Eligible Companion participants selected",
+      "observed": "Java matched the request and opened recruitment",
+      "content": {
+        "x": 353,
+        "y": 13,
+        "w": 933,
+        "h": 1054
+      }
+    },
+    {
+      "from": 199,
+      "length": 63,
+      "asset": "recordings/live-demo/selected/D04-04.mp4",
       "related": [],
       "perspective": "Companion",
       "context": "Hackathon Team",
-      "zoom": 1.16,
-      "origin": "50% 0%",
+      "zoom": 1,
+      "origin": "50% 50%",
       "evidence": "hackathon_interest",
       "sourceFile": "D04-hackathon-interest.mp4",
-      "sourceFrom": 0.32000000000000006,
-      "sourceTo": 1.82,
+      "sourceFrom": 1.2109999999999999,
+      "sourceTo": 3.311,
       "startHold": 0,
       "expected": "Participant expresses interest",
-      "observed": "Interest sent and still no confirmed connection"
+      "observed": "Interest sent and still no confirmed connection",
+      "content": {
+        "x": 353,
+        "y": 17,
+        "w": 1206,
+        "h": 408
+      }
     },
     {
-      "from": 280,
-      "length": 89,
-      "asset": "recordings/live-demo/selected/D04-04.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D04-03-hold.jpg",
-        "zoom": 1.16,
-        "origin": "50% 0%",
-        "frames": 12,
-        "fromPerspective": "Companion"
-      },
-      "related": [
-        {
-          "evidence": "hackathon_confirmed",
-          "filename": "D04-hackathon-confirmation.mp4",
-          "source": 2.336,
-          "expected": "Both parties consent before identity is shown",
-          "observed": "Confirmed connection with Demo Helper C",
-          "account": "DEMO-101",
-          "viewportBox": [
-            687,
-            443,
-            88,
-            18
-          ]
-        }
-      ],
+      "from": 262,
+      "length": 75,
+      "asset": "recordings/live-demo/selected/D04-05.mp4",
+      "related": [],
       "perspective": "Requester",
       "context": "Hackathon Team",
-      "zoom": 1.14,
-      "origin": "56% 55%",
+      "zoom": 1,
+      "origin": "50% 50%",
       "evidence": "hackathon_consent",
       "sourceFile": "D04-hackathon-confirmation.mp4",
-      "sourceFrom": 1.182,
-      "sourceTo": 3.632,
+      "sourceFrom": 0.22199999999999998,
+      "sourceTo": 2.722,
       "startHold": 0,
       "expected": "Requester still needs to confirm",
-      "observed": "Anonymous interest and explicit confirmation button"
+      "observed": "Anonymous interest and explicit confirmation button",
+      "content": {
+        "x": 353,
+        "y": 13,
+        "w": 937,
+        "h": 1067
+      }
     },
     {
-      "from": 369,
-      "length": 105,
-      "asset": "recordings/live-demo/selected/D04-05.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D04-04-hold.jpg",
-        "zoom": 1.14,
-        "origin": "56% 55%",
-        "frames": 12,
-        "fromPerspective": "Requester"
-      },
-      "related": [
-        {
-          "evidence": "ride_match",
-          "filename": "D04-ride-request.mp4",
-          "source": 2.422,
-          "expected": "Eligible Companion participants selected",
-          "observed": "Java matched the request and opened recruitment",
-          "account": "DEMO-101",
-          "viewportBox": [
-            1200,
-            162,
-            320,
-            52
-          ]
-        }
-      ],
-      "perspective": "Requester",
-      "context": "Ride Sharing",
-      "zoom": 1.14,
-      "origin": "50% 50%",
-      "evidence": "ride_form",
-      "sourceFile": "D04-ride-request.mp4",
-      "sourceFrom": 0.39999999999999997,
-      "sourceTo": 3.9,
-      "startHold": 0,
-      "expected": "Companion request uses real fields",
-      "observed": "Route and time window"
-    },
-    {
-      "from": 474,
-      "length": 54,
+      "from": 337,
+      "length": 75,
       "asset": "recordings/live-demo/selected/D04-06.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D04-05-hold.jpg",
-        "zoom": 1.14,
-        "origin": "50% 50%",
-        "frames": 12,
-        "fromPerspective": "Requester"
-      },
-      "related": [],
-      "perspective": "Companion",
-      "context": "Ride Sharing",
-      "zoom": 1.16,
-      "origin": "50% 0%",
-      "evidence": "ride_interest",
-      "sourceFile": "D04-ride-interest.mp4",
-      "sourceFrom": 0.31700000000000006,
-      "sourceTo": 1.967,
-      "startHold": 0,
-      "expected": "Participant expresses interest",
-      "observed": "Interest sent and still no confirmed connection"
-    },
-    {
-      "from": 528,
-      "length": 113,
-      "asset": "recordings/live-demo/selected/D04-07.mp4",
-      "transition": {
-        "asset": "recordings/live-demo/selected/D04-06-hold.jpg",
-        "zoom": 1.16,
-        "origin": "50% 0%",
-        "frames": 12,
-        "fromPerspective": "Companion"
-      },
       "related": [],
       "perspective": "Requester",
-      "context": "Ride Sharing",
-      "zoom": 1.14,
-      "origin": "50% 0%",
-      "evidence": "ride_consent",
-      "sourceFile": "D04-ride-confirmation.mp4",
-      "sourceFrom": 0.609,
-      "sourceTo": 3.4690000000000003,
-      "startHold": 0,
-      "expected": "Requester still needs to confirm",
-      "observed": "Anonymous interest and explicit confirmation button"
-    },
-    {
-      "from": 641,
-      "length": 178,
-      "asset": "recordings/live-demo/selected/D04-08.mp4",
-      "related": [],
-      "perspective": "Requester",
-      "zoom": 1.14,
-      "origin": "50% 0%",
+      "zoom": 1,
+      "origin": "50% 50%",
       "evidence": "connections",
       "sourceFile": "D04-connections.mp4",
-      "sourceFrom": 0.5710000000000001,
-      "sourceTo": 2.011,
+      "sourceFrom": 0.444,
+      "sourceTo": 2.944,
       "startHold": 0,
       "expected": "Both confirmed connections are visible to both participants",
-      "observed": "Hackathon Team and Ride Sharing in real Connections view"
+      "observed": "Hackathon Team in real Connections view",
+      "content": {
+        "x": 431,
+        "y": 13,
+        "w": 920,
+        "h": 642
+      }
     }
   ]
 }

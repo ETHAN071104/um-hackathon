@@ -1,0 +1,19 @@
+/* One subtitle look for the whole video: black pill with a brand-colour offset shadow. */
+footer.frame-footer {
+  top: auto; bottom: 34px; left: 0; right: 0; height: auto; min-height: 0; padding: 0 80px;
+  justify-content: center; background: none; border: 0;
+}
+footer.frame-footer .subtitle {
+  flex: 0 1 auto; justify-content: center; padding: 14px 34px 16px; max-width: 1500px; border: 0; border-radius: 99px;
+  background: var(--ink); color: #fff; text-align: center; font: 700 34px/1.2 var(--font); letter-spacing: 0; font-style: normal;
+  box-shadow: 6px 6px 0 var(--brand);
+}
+/* Live demo sits on a dark bar: keep the bar, outline the pill so it still reads. */
+.dark-video-bars footer.frame-footer { bottom: 0; height: 158px; padding: 0 80px; background: var(--ink); }
+.dark-video-bars footer.frame-footer .subtitle { max-width: 1500px; border: 3px solid #fff; box-shadow: 6px 6px 0 var(--brand); font-size: 38px; padding: 12px 34px 14px; }
+/* Opening question scenes */
+p.qp-caption {
+  position: absolute; left: 50%; right: auto; bottom: 34px; transform: translateX(-50%); width: max-content; max-width: 1500px;
+  padding: 14px 34px 16px; border-radius: 99px; background: var(--ink); color: #fff; text-align: center;
+  font: 700 34px/1.2 var(--font); box-shadow: 6px 6px 0 var(--brand);
+}

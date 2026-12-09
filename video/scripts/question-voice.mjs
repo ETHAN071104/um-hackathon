@@ -3,7 +3,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import assert from 'node:assert/strict';
-import {ffmpeg, publicPath, run, video} from './media.mjs';
+import {ffmpeg, publicPath, rated, run, video} from './media.mjs';
 
 const folder = join(video, 'src/timeline');
 const read = (name) => JSON.parse(readFileSync(join(folder, name + '.json'), 'utf8'));
@@ -52,11 +52,11 @@ try {
   for (const scene of approved) {
     const {question, answer, voiceRate, lines} = design[scene.id];
     assert.equal(lines.map(({text}) => text).join(' '), question);
-    const speech = speak(`${scene.id}-question`, question, voiceRate);
+    const speech = speak(`${scene.id}-question`, question, rated(voiceRate));
     const titleLead = 8;
-    const holdFrames = 12;
+    const holdFrames = 6;
     const endFrame = titleLead + Math.ceil(speech.audioSeconds * fps) + holdFrames;
-    const evidenceFrames = 45;
+    const evidenceFrames = 18;
     const techFrame = endFrame + evidenceFrames;
     const origin = frames(scene.visualCues[1]);
     const originalAnswerStart = scene.beats[1].start;

@@ -1,42 +1,126 @@
 {
   "T01": [
-    {"text":"Ask a question on the UMate home screen.", "hold":0.85},
-    {"text":"React sends the reviewed question. Java validates the form.", "hold":0.95},
-    {"text":"We turn the checked form into a HelpRequest.", "hold":0.80},
-    {"text":"MatchingEngine picks helpers. We prepare their invitations.", "hold":0.90},
-    {"text":"Java saves the request and its matches together.", "hold":1.45}
+    {
+      "text": "Ask a question on the UMate home screen.",
+      "hold": 0.85
+    },
+    {
+      "text": "Once a student confirms a request, React sends the details to Java.",
+      "hold": 0.95
+    },
+    {
+      "text": "We validate the input and create a HelpRequest object.",
+      "hold": 0.8
+    },
+    {
+      "text": "Our MatchingEngine then finds eligible helpers, prepares their invitations,",
+      "hold": 0.9
+    },
+    {
+      "text": "and saves everything together.",
+      "hold": 1.45
+    }
   ],
   "T02": [
-    {"text":"Profile edits give matching a reliable student record.", "hold":0.65},
-    {"text":"Student fields are private. Java checks the capability profile.", "hold":0.80},
-    {"text":"Fixed arrays replace ArrayList. Each insert advances the count.", "hold":0.95},
-    {"text":"The count bounds lookups. A full array rejects new records.", "hold":1.30}
+    {
+      "text": "Profile edits give matching a reliable student record.",
+      "hold": 0.65
+    },
+    {
+      "text": "We store student records in plain Java arrays.",
+      "hold": 0.8
+    },
+    {
+      "text": "To protect their data, we keep the fields private and validate any changes.",
+      "hold": 0.95
+    },
+    {
+      "text": "Every time we add a student, we update the counter, so we know how many records to search through.",
+      "hold": 1.3
+    }
   ],
   "T03": [
-    {"text":"Technical, Academic, and Campus Companion requests need different rules.", "hold":0.65},
-    {"text":"We put shared fields in the abstract HelpRequest class.", "hold":0.75},
-    {"text":"Three subclasses inherit those fields and supply their own rule.", "hold":0.95},
-    {"text":"MatchingEngine calls one method. Java picks the override at runtime.", "hold":1.35}
+    {
+      "text": "Technical, Academic, and Campus Companion requests need different rules.",
+      "hold": 0.65
+    },
+    {
+      "text": "Instead of repeating the same code, we put the common fields in an abstract HelpRequest class.",
+      "hold": 0.75
+    },
+    {
+      "text": "Each of its three subclasses defines its own matching rules.",
+      "hold": 0.95
+    },
+    {
+      "text": "With polymorphism, our MatchingEngine can call the same method for different request types.",
+      "hold": 1.35
+    }
   ],
   "T04": [
-    {"text":"This debugging request needs someone who knows Java.", "hold":0.65},
-    {"text":"We check availability, credentials, confirmation, and exclude self-matches.", "hold":0.80},
-    {"text":"Skills and scores determine primary or fallback eligibility.", "hold":0.80},
-    {"text":"Within a tier, fewer selections over seven days means higher priority.", "hold":0.90},
-    {"text":"Fisher–Yates shuffles just the tied candidates.", "hold":1.20},
-    {"text":"We pick up to three distinct helpers, primary first.", "hold":1.35}
+    {
+      "text": "This debugging request needs someone who knows Java.",
+      "hold": 0.65
+    },
+    {
+      "text": "We first filter students based on availability,",
+      "hold": 0.8
+    },
+    {
+      "text": "skills, and scores.",
+      "hold": 0.8
+    },
+    {
+      "text": "But we don't want the same people to receive every request. Within each matching tier, students selected less often over the past seven days get higher priority.",
+      "hold": 0.9
+    },
+    {
+      "text": "We use Fisher–Yates when candidates are tied.",
+      "hold": 1.2
+    },
+    {
+      "text": "Then we select up to three different helpers, primary candidates first.",
+      "hold": 1.35
+    }
   ],
   "T05": [
-    {"text":"Collective Wisdom turns several replies into one summary.", "hold":0.65},
-    {"text":"OpenRouter also suggests profile skills and classifies requests.", "hold":0.90},
-    {"text":"Students review suggestions. Java validates returned fields and references.", "hold":0.95},
-    {"text":"Java still decides who matches and what gets saved.", "hold":1.30}
+    {
+      "text": "Collective Wisdom turns several replies into one summary.",
+      "hold": 0.65
+    },
+    {
+      "text": "Through OpenRouter, AI helps us with three things: student profiles, request classification, and summarising replies.",
+      "hold": 0.9
+    },
+    {
+      "text": "Students can review the suggestions, and Java validates the results.",
+      "hold": 0.95
+    },
+    {
+      "text": "The AI assists the user, but our Java backend still controls matching and data storage.",
+      "hold": 1.3
+    }
   ],
   "T06": [
-    {"text":"Confirming a request sends the reviewed form to Java.", "hold":0.65},
-    {"text":"Our controller calls the service and returns the saved ID.", "hold":0.90},
-    {"text":"Custom exceptions turn invalid operations into specific HTTP errors.", "hold":0.90},
-    {"text":"We atomically replace a text snapshot before publishing the saved state.", "hold":0.95},
-    {"text":"On restart, Java reads the same file and restores committed requests.", "hold":1.40}
+    {
+      "text": "Confirming a request sends the reviewed form to Java.",
+      "hold": 0.65
+    },
+    {
+      "text": "Our React frontend sends an HTTP request, and Java handles the processing before returning the saved request ID.",
+      "hold": 0.9
+    },
+    {
+      "text": "If something goes wrong, our custom exceptions help us return the appropriate error response.",
+      "hold": 0.9
+    },
+    {
+      "text": "For storage, we write to a temporary text file before replacing the existing one.",
+      "hold": 0.95
+    },
+    {
+      "text": "When the server restarts, Java loads the saved records again.",
+      "hold": 1.4
+    }
   ]
 }

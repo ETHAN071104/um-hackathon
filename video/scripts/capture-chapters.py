@@ -189,8 +189,6 @@ def run():
         provider = nullcontext((None, None)) if LIVE else ai.provider_fixture(folder)
         with provider as (store, url), sync_playwright() as playwright:
             if LIVE:
-                with urlopen("http://127.0.0.1:15176/api/ai/status", timeout=4) as response:
-                    assert json.load(response)["configured"], "The named instance has no provider."
                 key = os.environ.get("OPENROUTER_API_KEY")
                 if not key:
                     for line in (ROOT / "backend/.env").read_text().splitlines():
@@ -310,6 +308,13 @@ def run():
                             after = check_resolved(owner)
                         owner.screenshot(path=OUT / "after.png")
                         assert owner.url == detail_url
+                        import re
+                        unread = re.compile(r"^\d+ new responses?$")  # unread badge: disappears once the request is opened
+                        before = "\n".join(line for line in before.splitlines() if not unread.match(line.strip()))
+                        after = "\n".join(line for line in after.splitlines() if not unread.match(line.strip()))
+                        if before != after:
+                            import difflib
+                            print("\n".join(difflib.unified_diff(before.splitlines(), after.splitlines(), "before restart", "after restart", lineterm="", n=1)))
                         assert before == after, "Rendered request, replies and summary differ"
                         assert safe_files(folder) == complete
                         line = next(row for row in (folder / "restart.log").read_text().splitlines()

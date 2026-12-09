@@ -3,9 +3,12 @@ import '@fontsource-variable/bricolage-grotesque';
 import './theme/theme.css';
 import './theme/editorial.css';
 import './theme/features.css';
+import './theme/lively.css';
+import './theme/subtitles.css';
 import {getAudioDurationInSeconds, getVideoMetadata} from '@remotion/media-utils';
 import {Composition, Folder, getStaticFiles, registerRoot, staticFile, type CalculateMetadataFunction} from 'remotion';
 import {AudioComposition, Technical} from './compositions/Technical';
+import {Rednote, REDNOTE_FPS, REDNOTE_FRAMES, REDNOTE_H, REDNOTE_W} from './compositions/Rednote';
 import {demoPresenterPath, narrationPath, recordingPath} from './audio/AudioLayers';
 import {presenterSettings} from './components/PresenterVideo';
 import {chapterCompositions, chapterSelection, chapterStoryScenes, defaults, featureScenes, featureSelection, FPS, getTimeline, HEIGHT, introductionSelection, liveDemoSelection, openingReveal, questionProblemSelection, questionScenes, scenes, socialImpactSelection, WIDTH, type VideoProps} from './timeline/timing';
@@ -55,8 +58,9 @@ function RemotionRoot() {
   const teamLayout = {...team, teamLayoutGuide: true};
   const teamOverlay = {...team, teamOverlay: true};
   const socialImpact = {...defaults, selection: socialImpactSelection, naturalPace: true};
-  const liveDemo = {...defaults, selection: liveDemoSelection, naturalPace: true, subtitles: false};
-  const impactReview = {...full, impactReview: true};
+  const liveDemo = {...defaults, selection: liveDemoSelection, naturalPace: true};
+  // S06/S07 hold Hui Xuan's own recording (5.4 s and 6.7 s), longer than the old AI slots.
+  const impactReview = {...full, chapterStory: false, impactReview: true, timing: {...full.timing, S06: 5.7, S07: 7.0}};
   return <>
     <Composition id="CodeExplanation" component={Technical} defaultProps={defaults} durationInFrames={getTimeline(defaults).durationInFrames} {...specs} />
     <Composition id="FeatureDrivenTechnical" component={Technical} defaultProps={revised} durationInFrames={getTimeline(revised).durationInFrames} {...specs} />
@@ -89,6 +93,7 @@ function RemotionRoot() {
       durationInFrames={getTimeline(liveDemo).durationInFrames} {...specs} />}
     <Composition id="UMateStoryboardImpactReview" component={Technical} defaultProps={impactReview}
       durationInFrames={getTimeline(impactReview).durationInFrames} {...specs} />
+    <Composition id="UMateRednote" component={Rednote} width={REDNOTE_W} height={REDNOTE_H} fps={REDNOTE_FPS} durationInFrames={REDNOTE_FRAMES} />
     <Composition id="UMateStoryboard" component={Technical} defaultProps={full} durationInFrames={getTimeline(full).durationInFrames} {...specs} />
     <Folder name="Feature-driven-scenes">
       {featureScenes.map(({id, duration}) => <Composition key={id} id={id} component={Technical}

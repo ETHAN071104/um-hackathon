@@ -1,13 +1,13 @@
 {
-  "after": 131,
-  "before": 103,
+  "after": 95,
+  "before": 102,
   "duplicate": 28,
   "invalid": 28,
-  "login-error": 103,
-  "missing": 35,
-  "register": 91,
-  "request": 70,
-  "respond": 28,
-  "terminal-files": 25,
-  "terminal-restart": 43
+  "login-error": 80,
+  "missing": 34,
+  "register": 74,
+  "request": 71,
+  "respond": 67,
+  "terminal-files": 26,
+  "terminal-restart": 44
 }

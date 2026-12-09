@@ -69,7 +69,7 @@ function Roster({phase, time, reduced}: {phase: number; time: number; reduced: b
   if (phase === 4) return <div className="natural-roster">
     <div className="natural-visual-label">Illustrative outcome</div>
     <div className="natural-people natural-final-picks">{['B', 'A', 'C'].map((id, index) =>
-      <div className="natural-person chosen" key={id} style={{opacity: ramp(time, 1.70 + index * 0.30, 2.00 + index * 0.30)}}>
+      <div className="natural-person chosen" key={id} style={{opacity: Math.max(.2, ramp(time, 1.70 + index * 0.30, 2.00 + index * 0.30))}}>
         <b>{id}</b><span>Primary</span>
       </div>)}</div>
   </div>;
@@ -100,6 +100,10 @@ function Roster({phase, time, reduced}: {phase: number; time: number; reduced: b
 
 const plans: Record<string, Beat[]> = {
   T02: [
+    {title: 'Store records in arrays', action: 1.15, sources: [
+      source('featureStudentArray', line(.10, [12, 13])),
+      source('studentInsert', line(1.35, [33], 'students[count]'), line(2.94, [34], 'count++')),
+    ], visual: (time, reduced) => <ArrayMove time={time} reduced={reduced} />},
     {title: 'Keep profile edits valid', action: 1.45, sources: [
       source('featureStudent', line(.10, [9, 12]), line(.82, [67, 68], 'new Student')),
       source('featureProfile', line(3.05, [45], 'validateScore')),
@@ -108,11 +112,7 @@ const plans: Record<string, Beat[]> = {
       <Card title="Student" detail="New validated record" active={time < 4.05} />,
       time >= 4.05 && <Card title="CapabilityProfile" detail="Scores checked" active />,
     ]}</Path>},
-    {title: 'Insert, then count', action: 1.15, sources: [
-      source('featureStudentArray', line(.10, [12, 13])),
-      source('studentInsert', line(1.35, [33], 'students[count]'), line(2.94, [34], 'count++')),
-    ], visual: (time, reduced) => <ArrayMove time={time} reduced={reduced} />},
-    {title: 'Respect capacity', action: 1.35, sources: [
+    {title: 'Count what we store', action: 1.35, sources: [
       source('studentIterate', line(.10, [82], 'index < count')),
       source('studentInsert', line(2.70, [30, 31], 'count == students.length')),
     ], visual: (time) => <Path>{[
@@ -205,17 +205,19 @@ export function NaturalFeature({id, beat, time, visualCues, duration}: {
   const activeSource = plan.sources.findLast(({steps}) => steps[0].at <= time);
   const latestStep = activeSource?.steps.findLast(({at}) => time >= at)?.at ?? 0;
   const reading = time >= plan.action && time - latestStep >= .83;
-  const entered = ramp(time, plan.action, plan.action + .34);
+  const showAt = Math.min(plan.action, .5);
+  const entered = ramp(time, showAt, showAt + .34);
   return <div className={`natural-stage natural-${id.toLowerCase()}`}>
-    <h1>{plan.title}</h1>
-    <div className="natural-code" style={{opacity: reading ? .76 : 1}}>
+    <h1 className="lively-title" style={{opacity: ramp(time, 0, .22), transform: reduced ? undefined
+      : `rotate(-1.2deg) scale(${.86 + .14 * ramp(time, 0, .34)})`}}>{plan.title}</h1>
+    <div className={`natural-code${reading ? '' : ' is-active'}`}>
       {activeSource && <ProgressiveCodeReveal id={activeSource.id} steps={activeSource.steps} time={time} />}
     </div>
-    <div className="natural-visual" style={{
-      opacity: entered * (reading ? 1 : .68),
+    <div className={`natural-visual${reading ? ' is-active' : ''}`} style={{
+      opacity: entered,
       transform: reduced ? undefined : `translateY(${(1 - entered) * 13}px)`,
     }}>
-      {time >= plan.action && plan.visual(time, reduced)}
+      {time >= showAt && plan.visual(time, reduced)}
     </div>
   </div>;
 }

@@ -32,7 +32,7 @@ In Studio, choose **TechnicalQuestions** for the current edit, or **QuestionT01*
 
 ## Opening reveal
 
-**UMateOpeningReveal** runs for 7 seconds at 1920 × 1080 and 30 fps. The animation builds the desktop Home layout from the opening dot, using the frontend's palette, original mascot, page copy and recorded demo data. The fully revealed screen holds for 34 frames and leads directly to **UMateQuestionProblem**.
+**UMateOpeningReveal** runs for 7 seconds at 1920 × 1080 and 30 fps. It opens with a 4.5-second mascot solo (`MascotIntro`): Umi's and Mati's eyes light up in the dark, the lights come on, both cheer and high-five, and the pair shrinks into the dot. The animation then builds the desktop Home layout from that dot at 2.6× speed, using the frontend's palette, original mascot layers, page copy and recorded demo data, and Umi peeks over the composer and follows a pretend cursor. The frame hold leads directly to **UMateQuestionProblem**.
 
 Run `npm run render -- all --opening-reveal` from `video/` to export the [preview](out/umate-opening-reveal-preview.mp4), [clean video](out/umate-opening-reveal-clean.mp4), [instrumental](out/umate-opening-reveal-instrumental.mp4), [music WAV](out/umate-opening-reveal-music.wav), and [effects WAV](out/umate-opening-reveal-sfx.wav). The preview and instrumental share the same mix. Run `node scripts/review-frames.mjs --opening-reveal` to extract the [review stills](out/opening-reveal-stills/contact.png) from the clean export. The scene uses the shared audio controls and supports the `reducedMotion` prop.
 

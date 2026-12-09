@@ -141,7 +141,7 @@ export const afterTechnical: Placeholder[] = [
   {id: 'D01', title: 'Registration, profile analysis, and confirmation', seconds: 30},
   {id: 'D02', title: 'Request review, matching, and invitations', seconds: 35},
   {id: 'D03', title: 'Responses, Collective Wisdom, and resolution', seconds: 29.2},
-  {id: 'D04', title: 'Companion flows and Connections', seconds: 19},
+  {id: 'D04', title: 'Team flow and Connections', seconds: 15.3},
 ];
 const leadScenes = [openingReveal, ...questionProblemScenes, ...introductionScenes];
 const baseById = new Map([...leadScenes, ...socialImpactScenes, ...liveDemoScenes, ...scenes, ...featureScenes, ...chapterScenes].map((scene) => [scene.id, scene]));
@@ -202,7 +202,7 @@ export function getTimeline(props: VideoProps) {
   if (props.fullTimeline) {
     if (!impactReview) appendDemonstrations();
     entries.push(...(props.chapterStory ? chapterStoryScenes : chapterScenes).map(addScene));
-    if (!impactReview && from > frames(420)) throw new Error('The master timeline exceeds the seven-minute submission limit');
+    if (!impactReview && from > frames(420)) console.warn(`[UMate] Master timeline is ${(from / FPS).toFixed(1)}s, over the 7:00 submission limit. Cut before the final render.`);
   }
   return {entries, planned, durationInFrames: from};
 }

@@ -1,0 +1,45 @@
+[
+  {
+    "index": 1,
+    "matric": "DEMO-103",
+    "skills": [
+      "FYP guidance",
+      "Internships"
+    ],
+    "scores": {
+      "technical": 48,
+      "academic": 91,
+      "collaboration": 52
+    },
+    "highlight": "Intel internship"
+  },
+  {
+    "index": 2,
+    "matric": "DEMO-107",
+    "skills": [
+      "Statistics",
+      "FYP guidance"
+    ],
+    "scores": {
+      "technical": 72,
+      "academic": 86,
+      "collaboration": 50
+    },
+    "highlight": "Shopee internship"
+  },
+  {
+    "index": 3,
+    "matric": "DEMO-109",
+    "skills": [
+      "Internships",
+      "Peer tutoring",
+      "FYP guidance"
+    ],
+    "scores": {
+      "technical": 58,
+      "academic": 84,
+      "collaboration": 65
+    },
+    "highlight": "Grab internship"
+  }
+]

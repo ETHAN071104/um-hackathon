@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {ffmpeg, probe, publicPath, run, video} from './media.mjs';
+import {ffmpeg, probe, publicPath, rated, run, video} from './media.mjs';
 
 const folder = join(video, 'src/timeline');
 const read = (name) => JSON.parse(readFileSync(join(folder, name + '.json'), 'utf8'));
@@ -22,7 +22,7 @@ function window(label, from, to, padding = 5, placement = 'start') {
 
 try {
   const audio = Object.fromEntries(Object.entries(script).map(([id, lines]) => [id, lines.map((text, index) => {
-    const rate = id === 'F01' ? 75 : id === 'E01' || id === 'R00' || id === 'R02' && index === 1 ? 102 : 110;
+    const rate = rated(id === 'F01' ? 75 : id === 'E01' || id === 'R00' || id === 'R02' && index === 1 ? 102 : 110);
     const path = join(temp, `${id}-${index}.aiff`);
     const phrased = id === 'E01' ? text.replace('what if ', 'what if [[slnc 280]] ')
       : id === 'R00' ? text.replace('survive ', 'survive [[slnc 260]] ') : text;

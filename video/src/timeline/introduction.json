@@ -5,7 +5,7 @@
     "deck": "",
     "chapter": "03",
     "startFrame": 0,
-    "duration": 8.333333333333334,
+    "duration": 7.7,
     "adjust": [
       -2,
       20
@@ -14,37 +14,37 @@
     "ai": "voiceover/ai/introduction/I01.wav",
     "human": "voiceover/human/I01.wav",
     "visualCues": [
-      0,
-      0.17,
-      0.7,
-      1.27,
-      2.35
+      0.0,
+      0.136,
+      0.56,
+      1.016,
+      1.88
     ],
     "beats": [
       {
-        "text": "That's why we built UMate, an AI-assisted platform that connects students with the right people on campus.",
+        "text": "That's why we built UMate, an AI-assisted platform that connects FCSIT students with the right people on campus.",
         "rate": 98,
-        "start": 0.16666666666666666,
-        "cue": 0.16666666666666666,
-        "end": 7.4668936666666665,
-        "audioSeconds": 7.300227,
-        "words": 17,
-        "hold": 0.8664396666666674
+        "start": 0.1333,
+        "cue": 0.1333,
+        "end": 7.5433,
+        "audioSeconds": 7.41,
+        "words": 18,
+        "hold": 0.6836
       }
     ],
     "subtitles": [
       [
-        0.16666666666666666,
-        "That's why we built UMate, an AI-assisted platform that connects students with the right people on campus."
+        0.1333,
+        "That's why we built UMate, an AI-assisted platform that connects FCSIT students with the right people on campus."
       ]
     ],
     "effects": [
       [
-        0.03,
+        0.024,
         "swap"
       ],
       [
-        1.27,
+        1.016,
         "insert"
       ]
     ]
@@ -54,8 +54,8 @@
     "title": "Meet the team",
     "deck": "",
     "chapter": "03",
-    "startFrame": 250,
-    "duration": 4.766666666666667,
+    "startFrame": 231,
+    "duration": 15.0,
     "adjust": [
       -2,
       20
@@ -76,16 +76,32 @@
         "rate": 98,
         "start": 0.3,
         "cue": 0.3,
-        "end": 2.564218,
-        "audioSeconds": 2.264218,
+        "end": 1.92,
+        "audioSeconds": 1.62,
         "words": 6,
-        "hold": 2.2024486666666667
+        "hold": 12.435782
       }
     ],
     "subtitles": [
       [
         0.3,
         "We are the students behind UMate."
+      ],
+      [
+        2.6,
+        "Hui Xuan: I designed the interface you see."
+      ],
+      [
+        5.2,
+        "Ethan: I built the matching backend."
+      ],
+      [
+        7.8,
+        "Imran: I added the AI assistance."
+      ],
+      [
+        10.4,
+        "Zi Jian: I tested it until it was reliable."
       ]
     ],
     "effects": [
@@ -100,8 +116,8 @@
     "title": "Track 2 — Campus Life & Student Services",
     "deck": "",
     "chapter": "03",
-    "startFrame": 393,
-    "duration": 11.133333333333333,
+    "startFrame": 681,
+    "duration": 10.766666666666667,
     "adjust": [
       -2,
       20
@@ -110,33 +126,33 @@
     "ai": "voiceover/ai/introduction/I03.wav",
     "human": "voiceover/human/I03.wav",
     "visualCues": [
-      0,
-      0.2,
-      0.77,
-      1.25,
-      2.2
+      0.0,
+      0.16,
+      0.616,
+      1.0,
+      1.76
     ],
     "beats": [
       {
-        "text": "For Track Two, Campus Life and Student Services, our goal is to make campus life more connected, supportive, and accessible.",
+        "text": "For Track Two, Campus Life and Student Services, our goal is to make campus life more connected, supportive, and accessible for FCSIT students.",
         "rate": 99,
-        "start": 0.2,
-        "cue": 0.2,
-        "end": 9.915873,
-        "audioSeconds": 9.715873,
-        "words": 20,
-        "hold": 1.2174603333333334
+        "start": 0.16,
+        "cue": 0.16,
+        "end": 9.74,
+        "audioSeconds": 9.58,
+        "words": 23,
+        "hold": 0.983
       }
     ],
     "subtitles": [
       [
-        0.2,
-        "For Track Two, Campus Life and Student Services, our goal is to make campus life more connected, supportive, and accessible."
+        0.16,
+        "For Track Two, Campus Life and Student Services, our goal is to make campus life more connected, supportive, and accessible for FCSIT students."
       ]
     ],
     "effects": [
       [
-        0.17,
+        0.136,
         "count"
       ]
     ]

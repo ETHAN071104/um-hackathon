@@ -5,7 +5,7 @@
     "deck": "",
     "chapter": "02",
     "startFrame": 0,
-    "duration": 6.666666666666667,
+    "duration": 5.333333333333333,
     "adjust": [
       0,
       0
@@ -14,32 +14,32 @@
     "ai": "voiceover/ai/question-problem/Q01.wav",
     "human": "voiceover/human/Q01.wav",
     "visualCues": [
-      0,
-      0.26666666666666666,
-      1.1333333333333333,
-      1.7666666666666666
+      0.0,
+      0.2133,
+      0.9067,
+      1.4133
     ],
     "beats": [
       {
         "text": "Imagine you need help with a coding assignment, but you don't know who to ask.",
         "rate": 89,
-        "start": 0.26666666666666666,
-        "cue": 0.26666666666666666,
-        "end": 5.643310666666666,
-        "audioSeconds": 5.376644,
+        "start": 0.2133,
+        "cue": 0.2133,
+        "end": 4.1533,
+        "audioSeconds": 3.94,
         "words": 15,
-        "hold": 0
+        "hold": 0.0
       }
     ],
     "subtitles": [
       [
-        0.26666666666666666,
+        0.2133,
         "Imagine you need help with a coding assignment, but you don't know who to ask."
       ]
     ],
     "effects": [
       [
-        0.32,
+        0.256,
         "send"
       ]
     ]
@@ -49,8 +49,8 @@
     "title": "Where do you ask?",
     "deck": "",
     "chapter": "02",
-    "startFrame": 200,
-    "duration": 5.633333333333334,
+    "startFrame": 160,
+    "duration": 4.5,
     "adjust": [
       0,
       0
@@ -59,69 +59,93 @@
     "ai": "voiceover/ai/question-problem/Q02.wav",
     "human": "voiceover/human/Q02.wav",
     "visualCues": [
-      0,
-      0.26666666666666666,
-      2.033333333333333,
-      3.6666666666666665
+      0.0,
+      0.2133,
+      1.6267,
+      2.9333
     ],
     "beats": [
       {
         "text": "A senior you know?",
         "rate": 97,
-        "start": 0.26666666666666666,
-        "cue": 0.26666666666666666,
-        "end": 1.4753286666666665,
-        "audioSeconds": 1.208662,
+        "start": 0.2133,
+        "cue": 0.2133,
+        "end": 1.2033,
+        "audioSeconds": 0.99,
         "words": 4,
-        "hold": 0
+        "hold": 0.0
       },
       {
         "text": "A group chat?",
         "rate": 97,
-        "start": 2.033333333333333,
-        "cue": 2.033333333333333,
-        "end": 3.1258953333333332,
-        "audioSeconds": 1.092562,
+        "start": 1.6267,
+        "cue": 1.6267,
+        "end": 2.4567,
+        "audioSeconds": 0.83,
         "words": 3,
-        "hold": 0
+        "hold": 0.0
       },
       {
         "text": "An online forum?",
         "rate": 97,
-        "start": 3.6666666666666665,
-        "cue": 3.6666666666666665,
-        "end": 5.014648666666666,
-        "audioSeconds": 1.347982,
+        "start": 2.9333,
+        "cue": 2.9333,
+        "end": 4.2633,
+        "audioSeconds": 1.33,
         "words": 3,
-        "hold": 0
+        "hold": 0.0
       }
     ],
     "subtitles": [
       [
-        0.26666666666666666,
+        0.2133,
         "A senior you know?"
       ],
       [
-        2.033333333333333,
+        1.6267,
         "A group chat?"
       ],
       [
-        3.6666666666666665,
+        2.9333,
         "An online forum?"
       ]
     ],
     "effects": [
       [
-        0.26666666666666666,
+        0.2133,
+        "send"
+      ],
+      [
+        0.5864,
         "select"
       ],
       [
-        2.033333333333333,
+        0.72,
+        "womp"
+      ],
+      [
+        1.6267,
+        "send"
+      ],
+      [
+        2.0,
         "select"
       ],
       [
-        3.6666666666666665,
+        2.1336,
+        "womp"
+      ],
+      [
+        2.9333,
+        "send"
+      ],
+      [
+        3.3064,
         "select"
+      ],
+      [
+        3.44,
+        "womp"
       ]
     ]
   },
@@ -130,8 +154,8 @@
     "title": "Too many platforms",
     "deck": "",
     "chapter": "02",
-    "startFrame": 369,
-    "duration": 5.666666666666667,
+    "startFrame": 295,
+    "duration": 4.533333333333333,
     "adjust": [
       0,
       0
@@ -140,38 +164,42 @@
     "ai": "voiceover/ai/question-problem/Q03.wav",
     "human": "voiceover/human/Q03.wav",
     "visualCues": [
-      0,
-      0.6666666666666666,
-      1.4666666666666666,
-      2.1666666666666665,
-      3.1666666666666665
+      0.0,
+      0.5333,
+      1.1733,
+      1.7333,
+      2.5333
     ],
     "beats": [
       {
         "text": "You keep switching between platforms, hoping someone has the answer.",
         "rate": 106,
-        "start": 0.2,
-        "cue": 0.2,
-        "end": 5.260862,
-        "audioSeconds": 5.060862,
+        "start": 0.16,
+        "cue": 0.16,
+        "end": 3.5,
+        "audioSeconds": 3.34,
         "words": 10,
-        "hold": 0
+        "hold": 0.0
       }
     ],
     "subtitles": [
       [
-        0.2,
+        0.16,
         "You keep switching between platforms, hoping someone has the answer."
       ]
     ],
     "effects": [
       [
-        0.72,
+        0.576,
         "swap"
       ],
       [
-        1.9,
+        1.52,
         "insert"
+      ],
+      [
+        2.56,
+        "womp"
       ]
     ]
   },
@@ -180,8 +208,8 @@
     "title": "The big question",
     "deck": "",
     "chapter": "02",
-    "startFrame": 539,
-    "duration": 7.6,
+    "startFrame": 431,
+    "duration": 6.066666666666666,
     "adjust": [
       0,
       0
@@ -190,34 +218,42 @@
     "ai": "voiceover/ai/question-problem/Q04.wav",
     "human": "voiceover/human/Q04.wav",
     "visualCues": [
-      0,
-      0.26666666666666666,
-      1.2666666666666666,
-      2.3,
-      2.933333333333333
+      0.0,
+      0.2133,
+      1.0133,
+      1.84,
+      2.3467
     ],
     "beats": [
       {
         "text": "But what if the right person is already on campus, and you just don't know who they are?",
         "rate": 90,
-        "start": 0.26666666666666666,
-        "cue": 0.26666666666666666,
-        "end": 6.292562666666667,
-        "audioSeconds": 6.025896,
+        "start": 0.2133,
+        "cue": 0.2133,
+        "end": 5.4633,
+        "audioSeconds": 5.25,
         "words": 18,
-        "hold": 0
+        "hold": 0.0
       }
     ],
     "subtitles": [
       [
-        0.26666666666666666,
+        0.2133,
         "But what if the right person is already on campus, and you just don't know who they are?"
       ]
     ],
     "effects": [
       [
-        0.07,
+        0.056,
         "select"
+      ],
+      [
+        2.4,
+        "hop-g5"
+      ],
+      [
+        2.8,
+        "hop-c6"
       ]
     ]
   }

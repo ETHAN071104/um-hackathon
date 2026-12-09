@@ -37,14 +37,15 @@
         "weight": 805,
         "enter": "up"
       }
-    ]
+    ],
+    "answer": ""
   },
   "T02": {
     "question": "How do we manage student data without ArrayList?",
     "background": "ink",
     "foreground": "bg",
     "voiceRate": 114,
-    "answer": "Fixed arrays hold our records. Java keeps student fields private and validates scores.",
+    "answer": "",
     "lines": [
       {
         "text": "How do we manage",
@@ -118,7 +119,8 @@
         "weight": 805,
         "enter": "up"
       }
-    ]
+    ],
+    "answer": ""
   },
   "T04": {
     "question": "How does UMate find the right people?",
@@ -158,14 +160,15 @@
         "weight": 805,
         "enter": "up"
       }
-    ]
+    ],
+    "answer": ""
   },
   "T05": {
     "question": "How do we integrate AI into UMate?",
     "background": "brand-dark",
     "foreground": "bg",
     "voiceRate": 115,
-    "answer": "Java uses OpenRouter for profiles, request categories, and summaries.",
+    "answer": "",
     "lines": [
       {
         "text": "How do we",
@@ -206,7 +209,7 @@
     "background": "ink",
     "foreground": "bg",
     "voiceRate": 114,
-    "answer": "React posts the reviewed form. Java returns its saved ID.",
+    "answer": "",
     "lines": [
       {
         "text": "How do we keep",
