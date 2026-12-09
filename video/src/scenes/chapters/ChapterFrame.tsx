@@ -9,6 +9,9 @@ import persistence from '../../../public/recordings/chapters/persistence.json';
 import chapterClips from '../../timeline/chapter-clips.json';
 import {cases, storyCases} from './exceptions';
 import {FullscreenQuestionTransition} from '../../components/FullscreenQuestionTransition';
+import {QuestionExtras} from '../features/QuestionExtras';
+import {FrameMati, FrameUmi, armPose, armRest, mixArm} from '../../components/FrameMascot';
+import {EndTagline, ErrorBoard, FilesBold, FutureMap, RestartBold} from './ChapterBold';
 
 const base = 'recordings/chapters/';
 const durations: Record<string, number> = chapterClips;
@@ -181,7 +184,7 @@ function Results({time, story}: {time: number; story: boolean}) {
     <div className="ed-back ed-back-mint" />
     <PosterTitle time={time} lines={['BUILT.', 'TESTED.', 'VERIFIED.']} accent="mint" />
     <div className="ed-metrics">
-      {!story && <div className="ed-eyebrow">Verified during Phase 7</div>}
+      {!story && <div className="ed-eyebrow">Verified in testing</div>}
       {[['53/53', 'JAVA TEST GROUPS'], ['4/4', 'HTTP TEST SUITES'], ['3/3', 'LIVE AI OPERATIONS']].map(([value, label], index) =>
         <div className="ed-metric" key={label} style={{opacity: ramp(time, 0.2 + 0.23 * index, 0.6 + 0.23 * index)}}>
           <strong>{value}</strong><span>{label}</span>
@@ -214,8 +217,14 @@ function EndMark({time}: {time: number}) {
     <div className="ed-end-text" style={{opacity: visible, transform: reduced ? undefined : `translateX(${(1 - visible) * -50}px)`}}>
       <div className="ed-end-brand">UMate</div>
       <h1>FIND THE<br /><span>RIGHT PEOPLE.</span></h1>
+      <EndTagline visible={ramp(time, 0.4, 0.9)} />
     </div>
-    <div className="ed-end-mascot" style={{opacity: visible}}><Img src={staticFile('assets/mascot.jpg')} /></div>
+    <div style={{position: 'absolute', left: 1250, top: 250 + (reduced ? 0 : Math.sin(time * 3) * 10), width: 340, opacity: visible}}>
+      <FrameUmi width={340} pose={{joy: 0.9, armR: mixArm(armRest, armPose.raiseUmiR, reduced ? 0.2 : 0.5 + 0.5 * Math.sin(time * 6)), sprout: reduced ? 0 : Math.sin(time * 4) * 5}} />
+    </div>
+    <div style={{position: 'absolute', left: 1580, top: 300 - (reduced ? 0 : Math.sin(time * 3) * 10), width: 310, opacity: visible}}>
+      <FrameMati width={310} pose={{armL: mixArm(armRest, armPose.raiseMatiL, reduced ? 0.2 : 0.5 + 0.5 * Math.sin(time * 6 + 1.5))}} />
+    </div>
   </>;
 }
 
@@ -239,21 +248,23 @@ export function ChapterFrame({entry, props}: {entry: TimedScene; props: VideoPro
   const since = time - scene.visualCues[beat];
   const story = Boolean(props.chapterStory);
   if (story && scene.question) {
-    return <FullscreenQuestionTransition design={chapterQuestions[scene.id as keyof typeof chapterQuestions]}
-      timing={scene.question} frame={Math.round(time * FPS)} />;
+    const questionFrame = Math.round(time * FPS);
+    return <><FullscreenQuestionTransition design={chapterQuestions[scene.id as keyof typeof chapterQuestions]}
+      timing={scene.question} frame={questionFrame} />
+      <QuestionExtras id={scene.id} frame={questionFrame} compact badge={scene.id === 'E01' ? 'Error handling' : 'Results'} /></>;
   }
   const contents: Record<string, ReactNode> = {
-    E01: <ErrorIntro time={time} />, E02: <ExceptionDemo key={beat} index={beat} time={since} story={story} />,
-    E03: <ErrorClose time={time} story={story} />, R01: <PersistenceFiles beat={beat} since={since} />,
-    R02: <Restart beat={beat} since={since} story={story} />, R03: <Results time={time} story={story} />,
-    F01: <Roadmap time={time} story={story} proposalsAt={scene.visualCues[1] ?? 0} />, F02: <EndMark time={time} />,
+    E01: <ErrorIntro time={time} />, E02: story ? <ExceptionDemo key={beat} index={beat} time={since} story={story} /> : <ErrorBoard beat={beat} since={since} />,
+    E03: <ErrorClose time={time} story={story} />, R01: story ? <PersistenceFiles beat={beat} since={since} /> : <FilesBold beat={beat} since={since} />,
+    R02: story ? <Restart beat={beat} since={since} story={story} /> : <RestartBold beat={beat} since={since} />, R03: <Results time={time} story={story} />,
+    F01: story ? <Roadmap time={time} story={story} proposalsAt={scene.visualCues[1] ?? 0} /> : <FutureMap time={time} />, F02: <EndMark time={time} />,
   };
-  return <AbsoluteFill className={`frame dark-video-bars ed-frame ed-scene-${scene.id}${story ? ' ed-story' : ''}`}>
+  return <AbsoluteFill className={`frame lively ed-frame ed-scene-${scene.id}${story ? ' ed-story' : ''}`}>
     <div className="ed-art">{contents[scene.id]}</div>
     <header className="brand-row">
       <div className="wordmark"><Img src={staticFile('assets/mascot.jpg')} alt="" />UMate</div>
       <span className="chapter">{scene.chapter} / {chapterNames[scene.chapter]}</span>
     </header>
-    <Captions scene={scene} time={seconds} scale={scale} props={props} />
+    <Captions scene={scene} time={seconds} scale={scale} props={props}  />
   </AbsoluteFill>;
 }

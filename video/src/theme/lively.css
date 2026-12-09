@@ -1,0 +1,64 @@
+/* Code explanation scenes in the same sticker style as the opening: bold colour blocks, ink outlines, offset shadows. */
+.lively { background: var(--bg); }
+.lively .brand-row { top: 26px; left: 56px; right: 56px; height: auto; padding: 0; border: 0; background: none; justify-content: flex-end; }
+.lively .wordmark { display: none; }
+.lively .chapter {
+  padding: 8px 18px; border: 3px solid var(--ink); border-radius: 99px; background: var(--mint);
+  color: var(--mint-deep); font: 820 20px/1 var(--font); letter-spacing: .08em; text-transform: uppercase;
+}
+.lively .natural-stage { inset: 0 0 132px; padding: 78px 80px 0; }
+.lively .natural-stage::before { inset: auto 0 0; height: 46%; background: var(--brand-tint); }
+.lively .natural-t02::before, .lively .natural-t04::before, .lively .natural-t06::before { background: var(--mint); }
+.lively .natural-t05::before { inset: 0 0 0 66%; height: auto; background: var(--brand-tint); }
+.lively .natural-stage h1.lively-title {
+  display: inline-block; max-width: 1500px; padding: 10px 30px 16px; border: 4px solid var(--ink); background: var(--brand); color: #fff;
+  font: 860 70px/1 var(--display); letter-spacing: -.045em; text-transform: uppercase; box-shadow: 9px 9px 0 var(--ink); transform-origin: left center;
+}
+.lively .natural-t02 h1.lively-title, .lively .natural-t04 h1.lively-title, .lively .natural-t06 h1.lively-title { background: var(--mint-ink); }
+.lively .natural-code { margin-top: 26px; }
+.lively .natural-t04 .natural-code { margin-top: 0; }
+.lively .natural-code .code-window { border: 4px solid var(--ink); border-radius: 14px; box-shadow: 9px 9px 0 var(--ink); overflow: hidden; }
+.lively .natural-visual > * { filter: none; }
+.lively .natural-card {
+  border: 4px solid var(--ink); border-radius: 20px; background: #fff; box-shadow: 7px 7px 0 var(--ink); padding: 22px 28px;
+}
+.lively .natural-card.active { background: var(--mint); color: var(--mint-deep); border-color: var(--ink); box-shadow: 7px 7px 0 var(--ink); }
+.lively .natural-arrow { color: var(--brand); font-size: 70px; }
+.lively .natural-slots > div:not(.natural-array-token) { border: 4px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); }
+.lively .natural-person { border: 4px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); }
+.lively .natural-person.chosen { background: var(--mint); outline: none; box-shadow: 6px 6px 0 var(--ink); }
+.lively .natural-count { border: 3px solid var(--ink); border-radius: 10px; }
+.lively .natural-outcome { font-size: 32px; color: var(--brand-dark); }
+
+/* subtitle: black pill like the opening */
+.lively .frame-footer { inset: auto 0 34px; height: auto; min-height: 0; padding: 0 80px; justify-content: center; background: none; border: 0; }
+.lively .subtitle {
+  flex: 0 1 auto; justify-content: center; padding: 14px 34px 16px; max-width: 1500px; border: 0; border-radius: 99px;
+  background: var(--ink); color: #fff; text-align: center; font: 700 34px/1.2 var(--font); box-shadow: 6px 6px 0 var(--brand);
+}
+
+/* T01 cards */
+.lively .t01-object, .lively .t01-react, .lively .t01-java {
+  background: #fff; border: 4px solid var(--ink); border-radius: 20px; box-shadow: 7px 7px 0 var(--ink);
+}
+.lively .t01-object-saved { background: var(--mint); color: var(--mint-deep); box-shadow: 7px 7px 0 var(--ink); border-left-width: 4px; border-left-color: var(--ink); }
+.lively .t01-object .t01-flow-arrow { color: var(--brand); font-size: 56px; left: -60px; top: 70px; }
+.lively .t01-proof-code .code-window { border: 4px solid var(--ink); border-radius: 14px; box-shadow: 9px 9px 0 var(--ink); overflow: hidden; }
+.lively .t01-submission { background: linear-gradient(to bottom, transparent 54%, var(--brand-tint) 54%); }
+.lively .t01-proof { inset: 0 0 132px; }
+.lively .t01-proof h1 {
+  top: 78px; left: 80px; padding: 10px 30px 16px; border: 4px solid var(--ink); background: var(--brand); color: #fff;
+  font: 860 70px/1 var(--display); letter-spacing: -.045em; text-transform: uppercase; box-shadow: 9px 9px 0 var(--ink); transform: rotate(-1.2deg);
+}
+
+.lively .natural-t04 .natural-code { inset: 560px 120px auto 206px; }
+
+/* current step: steady border instead of dimming */
+.lively .natural-code .code-window { border-color: var(--ink); }
+.lively .natural-code.is-active .code-window { border-color: var(--brand); box-shadow: 9px 9px 0 var(--brand); }
+.lively .natural-visual.is-active > * { outline: 5px dashed var(--brand); outline-offset: 14px; border-radius: 24px; }
+
+/* chapters 07-09 (error handling, results, future): full-bleed art, pill captions */
+.lively.ed-frame .ed-art { inset: 94px 0 0; overflow: visible; clip-path: inset(-94px 0 0 0); }
+.lively.ed-frame .ed-back { top: -94px; }
+.lively.ed-frame .ed-end-back { top: -94px; }

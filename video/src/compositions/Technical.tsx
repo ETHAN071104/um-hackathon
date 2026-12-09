@@ -56,6 +56,13 @@ function SceneFrame({entry, props}: {entry: TimedScene; props: VideoProps}) {
   </AbsoluteFill>;
 }
 
+/* Scenes that draw their own layout (introduction, social impact) get the same caption pill, lifted clear of their artwork. */
+const captionLift: Record<string, {bottom?: number; left?: number}> = {I01: {bottom: 30, left: 470}, I02: {bottom: 30}, S04: {bottom: 84}, S06: {bottom: 84}, S07: {bottom: 84}};
+function CaptionOverlay({entry, props}: {entry: TimedScene; props: VideoProps}) {
+  const frame = useCurrentFrame();
+  return <Captions scene={entry.scene} time={frame / FPS} scale={entry.scale} props={props} place={captionLift[entry.scene.id]} />;
+}
+
 function PlaceholderFrame({item, homeHandoff}: {item: Placeholder; homeHandoff?: boolean}) {
   const frame = useCurrentFrame();
   if (homeHandoff && frame < FPS) {
@@ -85,9 +92,9 @@ export function Technical(props: VideoProps) {
         : entry.scene.id.startsWith('Q')
           ? <QuestionProblem entry={entry} props={props} />
           : entry.scene.id.startsWith('I')
-            ? <Introduction entry={entry} props={props} />
+            ? <><Introduction entry={entry} props={props} /><CaptionOverlay entry={entry} props={props} /></>
             : entry.scene.id.startsWith('S')
-              ? <SocialImpact entry={entry} />
+              ? <><SocialImpact entry={entry} /><CaptionOverlay entry={entry} props={props} /></>
               : entry.scene.id.startsWith('D')
                 ? <LiveDemo entry={entry} props={props} />
                 : entry.scene.id.startsWith('C')

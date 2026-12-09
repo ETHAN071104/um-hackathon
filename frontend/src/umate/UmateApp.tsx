@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from
 import { RegistrationPage } from '../pages/AccountForms';
 import { CollaborationPage } from '../pages/CollaborationPage';
 import { ConnectionsPage } from '../pages/ConnectionsPage';
+import { ChatPanel } from './Chat';
 import { ContributionsPage } from '../pages/InvitationsPage';
 import { OnboardingPage } from '../pages/OnboardingPage';
 import { StudentProfile } from '../pages/StudentPages';
@@ -13,7 +14,8 @@ import { ForYou } from './ForYou';
 import { Home } from './Home';
 import { Me } from './Me';
 import { RequestView } from './RequestView';
-import { Back, go, initials, mascot, Navigation } from './ui';
+import { Umi } from './mascot/Mascot';
+import { Back, go, initials, Navigation } from './ui';
 
 function getRoute() {
   return window.location.hash.replace(/^#\/?/u, '') || 'home';
@@ -57,6 +59,48 @@ export function UmateApp() {
   </>;
 }
 
+/* Demo shortcut, only in `npm run dev`. The password is the public demo one from the README and is not in production builds. */
+const DEMO_PASSWORD = 'RetrieverDemo!25';
+const DEMO_ACCOUNTS: [string, string][] = [['DEMO-101', 'Requester'], ['DEMO-102', 'Helper A'], ['DEMO-105', 'Aira Lin'], ['DEMO-112', 'Iman Lee']];
+
+function useDemoLogin(after?: () => void) {
+  const { login } = useAuth();
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  async function signInAs(matricNumber: string) {
+    setBusy(true);
+    setError('');
+    try {
+      await login({ matricNumber, password: DEMO_PASSWORD });
+      after?.();
+    } catch (failure) {
+      setError(errorMessage(failure));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return { signInAs, error, busy };
+}
+
+function DemoLogin({ onLogin }: { onLogin: () => void }) {
+  const { signInAs, error, busy } = useDemoLogin(onLogin);
+  return <div className="demo-login">
+    <p className="xs muted">Demo: sign in straight away as</p>
+    <div className="tags">{DEMO_ACCOUNTS.map(([matric, label]) =>
+      <button key={matric} type="button" className="tag" disabled={busy} onClick={() => void signInAs(matric)}>{label}</button>)}</div>
+    {error && <p className="err" role="alert">{error}</p>}
+  </div>;
+}
+
+function DemoSwitch({ current }: { current: string }) {
+  const { signInAs, busy } = useDemoLogin(() => go('home'));
+  return <select className="demo-switch" aria-label="Switch demo account" disabled={busy} value=""
+    onChange={(event) => { if (event.target.value) void signInAs(event.target.value); }}>
+    <option value="">Switch to…</option>
+    {DEMO_ACCOUNTS.filter(([matric]) => matric !== current).map(([matric, label]) => <option key={matric} value={matric}>{label}</option>)}
+  </select>;
+}
+
 function Login({ notice, onLogin }: { notice?: string; onLogin: () => void }) {
   const { login } = useAuth();
   const [busy, setBusy] = useState(false);
@@ -79,7 +123,7 @@ function Login({ notice, onLogin }: { notice?: string; onLogin: () => void }) {
 
   return <section className="auth-view" aria-labelledby="login-title">
     <div className="auth-intro">
-      <img src={mascot} alt="UMate mascot" className="mascot bob" width="110" height="110" />
+      <Umi width={110} />
       <h1 id="login-title" className="display">Find someone who's been there.</h1>
       <p className="muted">For FSKTM students</p>
     </div>
@@ -95,6 +139,7 @@ function Login({ notice, onLogin }: { notice?: string; onLogin: () => void }) {
       <button className="btn block" type="submit" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
     </form>
     <div className="auth-links"><a className="tag" href="#/register">Create an account</a></div>
+    {import.meta.env.DEV && <DemoLogin onLogin={onLogin} />}
   </section>;
 }
 
@@ -154,10 +199,10 @@ function StudentApp({ account, route }: { account: Account; route: string }) {
       content = <MeSubpage><OnboardingPage onConfirmed={() => go('me')} /></MeSubpage>;
       break;
     case 'collaboration':
-      content = <MeSubpage><CollaborationPage /></MeSubpage>;
+      content = <MeSubpage><CollaborationPage hideRide /></MeSubpage>;
       break;
     case 'connections':
-      content = <MeSubpage><ConnectionsPage /></MeSubpage>;
+      content = <MeSubpage><ConnectionsPage renderExtra={(item) => <ChatPanel thread={`connection:${item.id}`} name={item.peerName} />} /></MeSubpage>;
       break;
     case 'contributions':
       content = <MeSubpage><ContributionsPage /></MeSubpage>;
@@ -173,6 +218,7 @@ function StudentApp({ account, route }: { account: Account; route: string }) {
         <Navigation active={active} unread={inbox?.unreadCount} />
       </div>
       <div className="topbar-end">
+        {import.meta.env.DEV && <DemoSwitch current={account.studentId} />}
         <button className="tab-switch" disabled={signingOut} onClick={() => { switchAccount(); go('login'); }}>
           Switch account in this tab
         </button>

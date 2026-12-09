@@ -1,9 +1,11 @@
-import {AbsoluteFill, Freeze, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import type {ReactNode} from 'react';
+import {AbsoluteFill, Freeze, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Captions} from '../../components/Captions';
 import {easeMove, ramp, useReducedMotion} from '../../components/Motion';
 import {FPS, type TimedScene, type VideoProps} from '../../timeline/timing';
 import cuts from '../../timeline/live-demo-shots.json';
 import titleData from '../../timeline/live-demo-titles.json';
+import {Rail, WINDOW} from './DemoOverlay';
 import './live-demo.css';
 
 type Framing = {asset: string; zoom: number; origin: string};
@@ -13,6 +15,9 @@ type Shot = Framing & {
   length: number;
   perspective?: string;
   context?: string;
+  focus?: {x: number; y: number; w: number; h: number};
+  content?: {x: number; y: number; w: number; h: number};
+  focusAt?: number;
   transition?: Framing & {frames: number};
 };
 
@@ -42,24 +47,48 @@ function SceneTitle({title, offset}: {title: Title; offset: number}) {
   </AbsoluteFill>;
 }
 
-function framing({zoom, origin}: Framing) {
-  return {transform: `scale(${zoom})`, transformOrigin: origin};
+const OVERLAP = 9;
+const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+/* Page-fit zoom snaps to three sizes so neighbouring shots never differ by a few odd percent. */
+const snap = (raw: number, cap = 1.5) => Math.min(cap, raw < 1.12 ? 1 : raw < 1.37 ? 1.25 : 1.5);
+
+function Layer({fade, children}: {fade: boolean; children: ReactNode}) {
+  const frame = useCurrentFrame();
+  return <AbsoluteFill style={{opacity: fade ? ramp(frame, 0, OVERLAP, easeMove) : 1}}>{children}</AbsoluteFill>;
 }
 
-function Recording({shot, allowTransition, title}: {shot: Shot; allowTransition: boolean; title?: Title}) {
+function Recording({shot, title}: {shot: Shot; title?: Title}) {
   const frame = useCurrentFrame();
   const reduced = useReducedMotion();
-  const transition = reduced || !allowTransition ? undefined : shot.transition;
-  const dissolving = transition && frame < transition.frames;
-  const labelOpacity = title && !reduced ? Number(frame >= title.exit)
-    : transition ? ramp(frame, transition.frames / 2, transition.frames) : 1;
+  const labelOpacity = title && !reduced ? Number(frame >= title.exit) : 1;
+  /* Steady framing: one still zoom per shot, chosen from where the page content sits, plus a single slow push-in on the element
+   * the narration is about. It never zooms back out; cuts are cross-faded by the caller instead of jumping. */
+  let tx = 0, ty = 0, scale = 1;
+  if (!reduced) {
+    if (shot.focus) {
+      const {x, y, w, h} = shot.focus;
+      const fit = clamp(Math.min(1920 / w, 1080 / h), 1.25, 1.7);
+      const start = Math.max(15, shot.focusAt ?? 0);
+      const amount = ramp(frame, start, start + 40, easeMove);
+      tx = clamp(960 - (x + w / 2) * fit, 1920 * (1 - fit), 0) * amount;
+      ty = clamp(540 - (y + h / 2) * fit, 1080 * (1 - fit), 0) * amount;
+      scale = 1 + (fit - 1) * amount;
+    } else if (shot.content) {
+      const {x, y, w, h} = shot.content;
+      const fit = snap(Math.min(1.5, 1920 / (w + 160), 1020 / (h + 40)), (shot.perspective ?? '').startsWith('Helper') ? 1.25 : 1.5);
+      if (fit > 1) {
+        scale = fit;
+        tx = clamp(960 - (x + w / 2) * fit, 1920 * (1 - fit), 0);
+        ty = clamp(540 - (y + h / 2) * fit, 1080 * (1 - fit), 0);
+      }
+    }
+  }
   return <AbsoluteFill>
-    <Freeze frame={shot.length - 1} active={frame >= shot.length}>
-      <OffthreadVideo src={staticFile(shot.asset)} muted playbackRate={1} className="demo-recording" style={framing(shot)} />
-    </Freeze>
-    {dissolving && <AbsoluteFill style={{opacity: 1 - ramp(frame, 0, transition.frames, value => value)}}>
-      <Img src={staticFile(transition.asset)} className="demo-recording" style={framing(transition)} />
-    </AbsoluteFill>}
+    <AbsoluteFill style={{transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${scale})`}}>
+      <Freeze frame={shot.length - 1} active={frame >= shot.length}>
+        <OffthreadVideo src={staticFile(shot.asset)} muted playbackRate={1} className="demo-recording" />
+      </Freeze>
+    </AbsoluteFill>
     {shot.perspective && <div className="demo-perspective" style={{opacity: labelOpacity}}>{shot.perspective}</div>}
     {shot.context && <div className="demo-context" style={{opacity: labelOpacity}}>{shot.context}</div>}
   </AbsoluteFill>;
@@ -90,9 +119,16 @@ export function LiveDemo({entry, props}: {entry: TimedScene; props: VideoProps})
       const next = shots[index + 1];
       const to = next ? Math.round(next.from * entry.scale) : entry.length;
       const title = titleFor(shot, index);
-      const allowTransition = !title && (index > 0 || props.impactReview || props.selection[0] !== id);
-      return <Sequence key={shot.asset} from={from} durationInFrames={to - from} name={shot.perspective ?? 'UMate recording'}>
-        <Recording shot={shot} allowTransition={allowTransition} title={title} />
+      return <Sequence key={shot.asset} from={from} durationInFrames={to - from + (next ? OVERLAP : 0)} name={shot.perspective ?? 'UMate recording'}>
+        <Layer fade={index > 0}>
+          <div style={{position: 'absolute', left: WINDOW.left, top: WINDOW.top, width: WINDOW.width, height: WINDOW.height, overflow: 'hidden',
+            border: '5px solid var(--ink)', borderRadius: 18, boxSizing: 'border-box', boxShadow: '12px 12px 0 var(--ink)', background: 'var(--bg)'}}>
+            <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transformOrigin: '0 0', transform: `scale(${(WINDOW.width - 10) / 1920})`}}>
+              <Recording shot={shot} title={title} />
+            </div>
+          </div>
+          <Rail evidence={shot.evidence} previous={index > 0 ? shots[index - 1].evidence : undefined} />
+        </Layer>
       </Sequence>;
     })}
     <Captions scene={entry.scene} time={frame / FPS} scale={entry.scale} props={props} />

@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { errorMessage } from '../services/api';
 import { useAuth } from '../services/auth';
 import { lifecycleApi, type Connection } from '../services/lifecycle';
 
-export function ConnectionsPage() {
+export function ConnectionsPage({ renderExtra }: { renderExtra?: (item: Connection) => ReactNode } = {}) {
   const { authorized } = useAuth();
   const [items, setItems] = useState<Connection[] | null>(null);
   const [error, setError] = useState('');
@@ -41,6 +41,7 @@ export function ConnectionsPage() {
         </>}
       </dl>
       {item.companionType === 'RIDE_SHARING' && <p>Arrange your own transportation after connecting.</p>}
+      {renderExtra?.(item)}
     </section>)}
   </>;
 }

@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Umi } from './mascot/Mascot';
+import { ChatPanel } from './Chat';
+import { DeliveryStage, HighFive, JourneyStrip, MatiArrival, useNewResponses } from './RequestMoments';
 import { SummaryView, useRequestLifecycle } from '../pages/RequestLifecyclePanel';
 import { categoryLabel, outcomeLabels, useSavedRequest } from '../pages/SavedRequestsPage';
 import { errorMessage } from '../services/api';
 import { useAuth } from '../services/auth';
 import { closed, lifecycleApi, requestStatusLabels, type Connection, type RequestLifecycle } from '../services/lifecycle';
 import type { SavedRequest } from '../services/matching';
-import { Back, initials, mascot } from './ui';
+import { Back, initials } from './ui';
 
 type Activity = ReturnType<typeof useRequestLifecycle>;
 
@@ -31,6 +34,17 @@ function OwnedRequest({ item, areas, onStatus }: {
   const status = state?.status ?? item.status;
   const resolved = status === 'RESOLVED';
   const open = !closed(status);
+  const [delivering, setDelivering] = useState(() => {
+    try { return sessionStorage.getItem(`umate.delivery.${item.id}`) === '1'; } catch { return false; }
+  });
+  const { fresh, clear } = useNewResponses(item.id, delivering ? undefined : state?.responseCount);
+  const wasOpen = useRef<boolean | null>(null);
+  const [celebrating, setCelebrating] = useState(false);
+  useEffect(() => {
+    if (!state) return;
+    if (wasOpen.current === true && resolved) setCelebrating(true);
+    wasOpen.current = open;
+  }, [state, open, resolved]);
 
   return <div className={team ? 'stack team-view' : 'req-layout'}>
     <div className="stack">
@@ -48,16 +62,20 @@ function OwnedRequest({ item, areas, onStatus }: {
           {details.startTime && <div><dt>Ride window</dt><dd>{details.date} · {details.startTime}–{details.endTime}</dd></div>}
         </dl>
       </section>
+      {delivering && state && <DeliveryStage item={item} state={state} onDone={() => setDelivering(false)} />}
+      {state && !delivering && <JourneyStrip state={state} companion={companion} />}
+      {fresh > 0 && <MatiArrival count={fresh} onDone={clear} />}
+      {celebrating && <HighFive onDone={() => setCelebrating(false)} />}
       {team && state && <TeamRoster id={item.id} count={state.connectionCount} />}
       {!companion && state && open && state.responseCount === 0 && state.invitationCount > 0 && <div className="waiting">
-        <img src={mascot} alt="UMate mascot" width="64" height="64" className="mascot bob" />
+        <Umi width={56} gaze="off" />
         <p>{state.invitationCount} {state.invitationCount === 1 ? 'invitation sent' : 'invitations sent'}</p>
       </div>}
       {resolved && !team && <section className="resolved">
-        <img src={mascot} alt="UMate mascot celebrating" width="96" height="96" className="mascot hop" />
+        <Umi width={72} expression="joy" gaze="off" />
         <h2 className="display">Resolved</h2>
       </section>}
-      {!companion && state && <Answers state={state} />}
+      {!companion && state && <Answers state={state} fresh={fresh} requestId={item.id} />}
       {companion && state && <Interests activity={activity} state={state} />}
     </div>
     <aside className="stack request-aside">
@@ -78,16 +96,17 @@ function OwnedRequest({ item, areas, onStatus }: {
   </div>;
 }
 
-function Answers({ state }: { state: RequestLifecycle }) {
+function Answers({ state, fresh, requestId }: { state: RequestLifecycle; fresh: number; requestId: string }) {
   return <section aria-labelledby="answers-title">
     <h2 id="answers-title" className="section-title">Original student responses</h2>
     {state.responseCount === 0 && <p className="small muted">No responses yet.</p>}
-    {state.responses.map((response) => <article className="answer" key={response.id}>
+    {state.responses.map((response, index) => <article className={index >= state.responses.length - fresh ? 'answer answer-new' : 'answer'} key={response.id}>
       <span className="avatar answer-avatar" aria-hidden="true">?</span>
       <div>
         <div className="section-line"><b>Response {response.reference}</b>
           <time dateTime={response.createdAt} className="xs muted">{new Date(response.createdAt).toLocaleDateString('en')}</time></div>
         <p className="request-description">{response.content}</p>
+        <ChatPanel thread={`${requestId}:${response.reference}`} name={response.reference} anonymous />
       </div>
     </article>)}
   </section>;

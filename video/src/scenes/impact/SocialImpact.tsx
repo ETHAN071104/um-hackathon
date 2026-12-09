@@ -1,28 +1,10 @@
 import type {ReactNode} from 'react';
 import {AbsoluteFill, Easing, Img, staticFile, useCurrentFrame} from 'remotion';
+import {FrameMati, FrameUmi, armPose, armRest, mixArm} from '../../components/FrameMascot';
 import {ramp, useReducedMotion} from '../../components/Motion';
+import {Envelope} from '../intro/QuestionProblem';
 import {FPS, frames, type TimedScene} from '../../timeline/timing';
 import './social-impact.css';
-
-const students = [
-  {x: 1130, y: 450, size: 53, core: true},
-  {x: 1468, y: 689, size: 53, core: true},
-  {x: 918, y: 365, size: 24},
-  {x: 1085, y: 236, size: 28},
-  {x: 1289, y: 272, size: 31},
-  {x: 1015, y: 676, size: 25},
-  {x: 1670, y: 518, size: 29},
-  {x: 1632, y: 824, size: 28},
-] as const;
-const existingLinks = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 6], [1, 7]];
-const connectedOffsets = [[20, 5], [-18, -11], [0, 0], [0, 0], [11, 13], [0, 0], [-23, -6], [0, 0]];
-const hub = {x: 1379, y: 469};
-const newLinks = [
-  {to: 0, bend: {x: 1248, y: 424}},
-  {to: 1, bend: {x: 1467, y: 545}},
-  {to: 4, bend: {x: 1416, y: 342}},
-  {to: 6, bend: {x: 1510, y: 417}},
-];
 
 function TextLine({children, at, time}: {children: ReactNode; at: number; time: number}) {
   const reduced = useReducedMotion();
@@ -32,58 +14,112 @@ function TextLine({children, at, time}: {children: ReactNode; at: number; time: 
   </span>;
 }
 
+/* S01/S02: one continuous story. Umi and three people with relevant experience (Mati and two others) sit in separate student circles on the same campus.
+ * Umi's question becomes an envelope, green connections grow across the gap to all three and the UMate wordmark appears. */
+const UC = {x: 390, y: 700}, MC = {x: 1530, y: 700};
+const BC = {x: 1110, y: 540}, CC = {x: 1110, y: 900};
+const umiNodes = [[-250, -40], [-170, 140], [-215, -215], [200, -140], [150, 150]] as const;
+const matiNodes = [[250, -90], [170, 140], [30, -200], [-200, -140], [-150, 150]] as const;
+const miniUp = [[-85, -45], [75, -75], [85, 55]] as const;
+const miniDown = [[-85, 45], [75, 75], [85, -55]] as const;
+const P0 = {x: UC.x + 135, y: UC.y};
+// Three connections leave Umi's circle: to Mati (main), to the upper helper and to the lower helper.
+const curves = [
+  {to: {x: MC.x - 115, y: MC.y}, via: {x: 960, y: 700}, delay: 0},
+  {to: {x: BC.x - 85, y: BC.y - 45}, via: {x: 790, y: 470}, delay: 0.08},
+  {to: {x: CC.x - 85, y: CC.y + 45}, via: {x: 790, y: 930}, delay: 0.16},
+];
+const bez = (c: {to: {x: number; y: number}; via: {x: number; y: number}}, p: number) => ({
+  x: (1 - p) ** 2 * P0.x + 2 * (1 - p) * p * c.via.x + p * p * c.to.x,
+  y: (1 - p) ** 2 * P0.y + 2 * (1 - p) * p * c.via.y + p * p * c.to.y,
+});
+const T = {bubbleToEnv: [0.2, 0.6], grow: [0.75, 2.0], cross: [2.35, 3.0], wordmark: [2.95, 3.65]} as const;
+const smoothStep = (t: number) => t * t * (3 - 2 * t);
+
+function Avatar({x, y, tone, pop, r = 32}: {x: number; y: number; tone: 'brand' | 'mint'; pop: number; r?: number}) {
+  const fill = tone === 'brand' ? 'var(--brand-soft)' : 'var(--mint)';
+  const stroke = tone === 'brand' ? 'var(--brand)' : 'var(--mint-ink)';
+  const k = r / 32;
+  return <g transform={`translate(${x} ${y}) scale(${(0.7 + 0.3 * pop) * k})`} opacity={pop}>
+    <circle r="32" fill={fill} stroke={stroke} strokeWidth="3.5" />
+    <circle cx="0" cy="-8" r="9" fill="none" stroke={stroke} strokeWidth="3" />
+    <path d="M-15 17 Q0 2 15 17" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+  </g>;
+}
+
+function Tag({x, y, children, tone, show, small = false}: {x: number; y: number; children: ReactNode; tone: 'bg' | 'mint'; show: number; small?: boolean}) {
+  return <div style={{position: 'absolute', left: x, top: y - 12 * (1 - show), transform: 'translateX(-50%)', opacity: show, padding: small ? '5px 16px 7px' : '8px 22px 11px', borderRadius: 16,
+    border: '3.5px solid var(--ink)', background: tone === 'bg' ? 'var(--bg)' : 'var(--mint)', font: `780 ${small ? 24 : 32}px/1.1 var(--display)`, letterSpacing: '-.03em', whiteSpace: 'nowrap', color: 'var(--ink)'}}>{children}</div>;
+}
+
 function CampusNetwork({time, connect, cues}: {time: number; connect: boolean; cues: number[]}) {
   const reduced = useReducedMotion();
-  const paths = connect ? ramp(time, cues[2], cues[4], Easing.inOut(Easing.cubic)) : 0;
-  const hubAppear = connect ? ramp(time, cues[1], cues[1] + 0.6) : 0;
-  const newLabels = connect ? ramp(time, cues[3], cues[3] + 0.65) : 0;
-  const positions = students.map((node, index) => ({
-    ...node,
-    x: node.x + (reduced ? 0 : connectedOffsets[index][0] * paths),
-    y: node.y + (reduced ? 0 : connectedOffsets[index][1] * paths),
-  }));
+  const frame = Math.round(time * FPS);
+  void cues;
+  const popU = (i: number) => connect || reduced ? 1 : ramp(time, 0.35 + i * 0.1, 0.7 + i * 0.1);
+  const popM = (i: number) => connect || reduced ? 1 : ramp(time, 0.55 + i * 0.1, 0.9 + i * 0.1);
+  const popB = (i: number) => connect || reduced ? 1 : ramp(time, 0.75 + i * 0.1, 1.1 + i * 0.1);
+  const popC = (i: number) => connect || reduced ? 1 : ramp(time, 0.85 + i * 0.1, 1.2 + i * 0.1);
+  const umiIn = connect || reduced ? 1 : ramp(time, 0.3, 0.8);
+  const matiIn = connect || reduced ? 1 : ramp(time, 0.5, 1.0);
+  const bubble = connect ? 1 - ramp(time, T.bubbleToEnv[0], T.bubbleToEnv[1]) : ramp(time, 1.4, 1.8);
+  const badge = connect ? 1 : ramp(time, 1.9, 2.3);
+  const envelopeStage = connect ? ramp(time, T.bubbleToEnv[0], T.bubbleToEnv[1]) : 0;
+  const grows = curves.map((c) => connect ? smoothStep(ramp(time, T.grow[0] + c.delay, T.grow[1] + c.delay)) : 0);
+  const arrivals = curves.map((c) => connect ? ramp(time, T.grow[1] + c.delay - 0.05, T.grow[1] + c.delay + 0.25) : 0);
+  const react = connect ? ramp(time, T.grow[1], T.grow[1] + 0.5) : 0;
+      const wave = reduced ? 0 : react * (0.5 + 0.5 * Math.sin(frame * 0.35));
+  const startSpot = {x: UC.x + 70, y: UC.y - 255};
+  const matiLift = reduced ? 0 : Math.sin(Math.PI * ramp(time, T.grow[1], T.grow[1] + 0.6)) * 16;
+  const pulse = (a: number) => 1 + (reduced ? 0 : Math.sin(Math.PI * a) * 0.12);
+  const pathD = (c: typeof curves[number]) => `M${P0.x} ${P0.y} Q${c.via.x} ${c.via.y} ${c.to.x} ${c.to.y}`;
+  const mini = (center: {x: number; y: number}, nodes: readonly (readonly [number, number])[], pop: (i: number) => number, arrive: number) => <g>
+    {nodes.map(([dx, dy], i) => <line key={`l${i}`} x1={center.x} y1={center.y} x2={center.x + dx} y2={center.y + dy} stroke="var(--mint-ink)" strokeWidth="3" opacity={0.45 * pop(i)} />)}
+    {nodes.map(([dx, dy], i) => <Avatar key={`a${i}`} x={center.x + dx} y={center.y + dy} tone="mint" pop={pop(i)} r={26} />)}
+    <g transform={`translate(${center.x} ${center.y}) scale(${pulse(arrive)}) translate(${-center.x} ${-center.y})`}><Avatar x={center.x} y={center.y} tone="mint" pop={pop(0)} r={38} /></g>
+  </g>;
   return <AbsoluteFill className="impact-campus">
-    <div className="impact-campus-heading">
+    <div className="impact-campus-heading" style={{top: 110}}>
       {connect ? <h1 className="impact-campus-connect">
-        <TextLine time={time} at={0.08}>CONNECTING</TextLine>
-        <TextLine time={time} at={0.28}>THE CAMPUS.</TextLine>
+        <TextLine time={time} at={0.08}>ONE CAMPUS.</TextLine>
+        <TextLine time={time} at={0.28}>CONNECTED BY UMATE.</TextLine>
       </h1> : <h1>
         <TextLine time={time} at={0.1}>SAME CAMPUS.</TextLine>
-        <TextLine time={time} at={0.38}>DIFFERENT<br />CONNECTIONS.</TextLine>
+        <TextLine time={time} at={0.38}>SEPARATE CIRCLES.</TextLine>
       </h1>}
-      <p className="impact-scenario" style={{opacity: connect ? 1 : ramp(time, 0.7, 1.1)}}>Illustrative campus network</p>
     </div>
-    <svg className="impact-network" viewBox="0 0 1920 1080" aria-label={connect
-      ? 'The same students with a few new paths across their two existing groups'
-      : 'Two students with different numbers of existing connections'}>
-      {existingLinks.map(([from, to], index) => {
-        const a = positions[from], b = positions[to];
-        const show = connect ? 1 : ramp(time, 0.42 + index * 0.13, 0.78 + index * 0.13);
-        return <line key={to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--brand)" strokeWidth="3"
-          strokeDasharray="1" pathLength="1" strokeDashoffset={reduced ? 0 : 1 - show} opacity={show * 0.57} />;
-      })}
-      {newLinks.map(({to, bend}, index) => {
-        const node = positions[to];
-        const progress = ramp(paths, index * 0.12, 0.62 + index * 0.10);
-        return <path key={to} d={`M${hub.x} ${hub.y} Q${bend.x} ${bend.y} ${node.x} ${node.y}`}
-          fill="none" pathLength="1" stroke="var(--mint-ink)" strokeWidth="7" strokeLinecap="round"
-          strokeDasharray="1" strokeDashoffset={reduced ? 0 : 1 - progress} opacity={reduced ? progress : hubAppear} />;
-      })}
-      {positions.map((node, index) => {
-        const core = 'core' in node;
-        const appear = connect ? 1 : ramp(time, core ? 0.08 : 0.52 + index * 0.12, core ? 0.5 : 0.88 + index * 0.12);
-        return <circle key={index} cx={node.x} cy={node.y} r={node.size * (reduced ? 1 : 0.92 + 0.08 * appear)}
-          fill={core ? 'var(--brand-soft)' : 'var(--bg)'} stroke="var(--brand)" strokeWidth={core ? 6 : 4} opacity={appear} />;
-      })}
-      {connect && <g opacity={hubAppear}>
-        <circle cx={hub.x} cy={hub.y} r="73" fill="var(--mint)" stroke="var(--mint-ink)" strokeWidth="4" />
-        <text x={hub.x} y={hub.y + 14} textAnchor="middle" className="impact-network-brand">UMate</text>
-      </g>}
-      {connect && <g opacity={newLabels} className="impact-peer-label">
-        <text x={positions[4].x} y={positions[4].y - 64} textAnchor="middle">Knowledge</text>
-        <text x={positions[6].x} y={positions[6].y - 64} textAnchor="middle">Experience</text>
-      </g>}
+    <svg className="impact-network" viewBox="0 0 1920 1080" aria-label="Umi sits in one student circle; Mati and two other students with relevant experience sit in separate circles; UMate connects them">
+      {umiNodes.map(([dx, dy], i) => <line key={`u${i}`} x1={UC.x} y1={UC.y} x2={UC.x + dx} y2={UC.y + dy} stroke="var(--brand)" strokeWidth="3" opacity={0.45 * popU(i)} />)}
+      {[[0, 2], [1, 4], [2, 3]].map(([a, b], i) => <line key={`uu${i}`} x1={UC.x + umiNodes[a][0]} y1={UC.y + umiNodes[a][1]} x2={UC.x + umiNodes[b][0]} y2={UC.y + umiNodes[b][1]} stroke="var(--brand)" strokeWidth="3" opacity={0.3 * popU(i)} />)}
+      {matiNodes.map(([dx, dy], i) => <line key={`m${i}`} x1={MC.x} y1={MC.y} x2={MC.x + dx} y2={MC.y + dy} stroke="var(--mint-ink)" strokeWidth="3" opacity={0.45 * popM(i)} />)}
+      {[[0, 2], [1, 4], [2, 3]].map(([a, b], i) => <line key={`mm${i}`} x1={MC.x + matiNodes[a][0]} y1={MC.y + matiNodes[a][1]} x2={MC.x + matiNodes[b][0]} y2={MC.y + matiNodes[b][1]} stroke="var(--mint-ink)" strokeWidth="3" opacity={0.3 * popM(i)} />)}
+      {umiNodes.map(([dx, dy], i) => <Avatar key={`ua${i}`} x={UC.x + dx} y={UC.y + dy} tone="brand" pop={popU(i)} />)}
+      {matiNodes.map(([dx, dy], i) => <Avatar key={`ma${i}`} x={MC.x + dx} y={MC.y + dy} tone="mint" pop={popM(i)} />)}
+      {mini(BC, miniUp, popB, arrivals[1])}
+      {mini(CC, miniDown, popC, arrivals[2])}
+      {connect && <>
+        {curves.map((c, i) => <path key={i} d={pathD(c)} fill="none" stroke="var(--mint-ink)" strokeWidth="8" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - grows[i]} />)}
+      </>}
     </svg>
+    <div style={{position: 'absolute', left: UC.x - 105, top: UC.y - 200 + (1 - umiIn) * 40, width: 210, opacity: umiIn}}>
+      <FrameUmi width={210} pose={{lookX: 0.9, lookY: -0.3, joy: connect ? ramp(time, T.grow[1], T.grow[1] + 0.3) : 0, mouthO: connect ? 1 - ramp(time, T.grow[1], T.grow[1] + 0.3) : 0.25,
+        sprout: connect ? 0 : 8, blink: frame % 90 > 86 ? 1 : 0}} />
+    </div>
+    <div style={{position: 'absolute', left: MC.x - 105, top: MC.y - 200 - matiLift + (1 - matiIn) * 40, width: 210, opacity: matiIn, transformOrigin: '50% 100%', transform: `rotate(${-3 * react}deg)`}}>
+      <FrameMati width={210} pose={{blink: frame % 100 > 96 ? 1 : 0, armL: mixArm(armRest, armPose.raiseMatiL, 0.5 * react + 0.5 * wave * react)}} />
+    </div>
+    <Tag x={UC.x + 70} y={UC.y - 300} tone="bg" show={bubble}>Internship prep?</Tag>
+    <Tag x={MC.x} y={MC.y - 300} tone="mint" show={badge}>Internship experience</Tag>
+    <Tag x={BC.x} y={BC.y - 140} tone="mint" show={badge} small>Experience</Tag>
+    <Tag x={CC.x} y={CC.y + 100} tone="mint" show={badge} small>Experience</Tag>
+    {connect && curves.map((c, i) => {
+      const e = bez(c, grows[i]);
+      const flying = grows[i] > 0 ? 1 : 0;
+      const x = flying ? e.x : startSpot.x + (P0.x - startSpot.x) * smoothStep(envelopeStage);
+      const y = flying ? e.y - 6 : startSpot.y + (P0.y - startSpot.y) * smoothStep(envelopeStage);
+      const opacity = (i === 0 ? envelopeStage : envelopeStage * (grows[0] > 0 ? 1 : 0)) * (1 - arrivals[i]);
+      return opacity > 0.01 ? <Envelope key={i} x={x} y={y} spin={(reduced ? 0 : (grows[i] > 0 && grows[i] < 1 ? -12 + 24 * grows[i] : 0)) - 6} opacity={opacity} /> : null;
+    })}
   </AbsoluteFill>;
 }
 

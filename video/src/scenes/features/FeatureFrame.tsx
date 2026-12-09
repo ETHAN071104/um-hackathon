@@ -10,6 +10,7 @@ import {implementationScenes} from '../implementation/ImplementationScenes';
 import {T01VisualProof} from './T01VisualProof';
 import {NaturalFeature} from './NaturalFeatures';
 import {FullscreenQuestionTransition} from '../../components/FullscreenQuestionTransition';
+import {QuestionExtras} from './QuestionExtras';
 import questionDesign from '../../timeline/questions-design.json';
 
 type Shot = {
@@ -20,12 +21,12 @@ type Shot = {
 };
 
 const shots: Record<string, Shot> = {
-  T01: {file: 'feature-home.png', label: 'UMate Home', crop: [69, 22, 1250], highlight: [189, 260, 690, 258]},
-  T02: {file: 'feature-profile.png', label: 'Me · Student details and skills', crop: [104, 42, 1225], highlight: [154, 72, 382, 440]},
-  T03: {file: 'feature-composer.png', label: 'Home · Request composer', crop: [85, 38, 1190], highlight: [204, 274, 667, 55]},
-  T04: {file: 'archived-match.png', label: 'Request detail · Real Phase 7 match', crop: [98, 65, 1230], highlight: [148, 260, 222, 41]},
-  T05: {file: 'feature-wisdom.png', label: 'Collective Wisdom · Live Phase 7 result', crop: [119, 103, 1180], highlight: [949, 98, 348, 455]},
-  T06: {file: 'feature-review.png', label: 'Review your request · Ready to confirm', crop: [132, 835, 890], highlight: [152, 1215, 760, 68]},
+  T01: {file: 'live-home.png', label: 'UMate · Home', crop: [230, 10, 860], highlight: [315, 215, 532, 225]},
+  T02: {file: 'live-profile.png', label: 'Me · Review your proposed profile', crop: [330, 20, 780], highlight: [440, 85, 560, 225]},
+  T03: {file: 'live-composer.png', label: 'Home · Request composer', crop: [240, 40, 720], highlight: [330, 262, 510, 60]},
+  T04: {file: 'live-match.png', label: 'Request detail · Why these students?', crop: [280, 60, 880], highlight: [888, 143, 270, 68]},
+  T05: {file: 'live-wisdom.png', label: 'Collective Wisdom · AI summary', crop: [250, 70, 1120], highlight: [890, 95, 270, 540]},
+  T06: {file: 'live-review.png', label: 'Review your request · Ready to confirm', crop: [250, 400, 700], highlight: [315, 645, 534, 35]},
 };
 
 const openers: Record<string, {lines: string[]; accent: 'rust' | 'mint'; note: string}> = {
@@ -42,7 +43,7 @@ function Screenshot({shot, time}: {shot: Shot; time: number}) {
   const zoom = 1050 / crop;
   const box = shot.highlight;
   return <section className="feature-shot">
-    <header>{shot.label}<span>ARCHIVED UMATE GUI</span></header>
+    <header>{shot.label}<span>UMATE · LIVE DEMO</span></header>
     <div className="feature-viewport">
       <Img src={staticFile(`assets/${shot.file}`)} style={{position: 'absolute', width: 1440 * zoom, left: -left * zoom, top: -top * zoom}} />
       {box && <div className="feature-highlight" aria-hidden style={{
@@ -169,18 +170,19 @@ export function FeatureFrame({entry, props}: {entry: TimedScene; props: VideoPro
   const question = scene.question;
   const questionFrame = Math.round(time * FPS);
   if (question && questionFrame < question.endFrame) {
-    return <FullscreenQuestionTransition design={questionDesign[scene.id as keyof typeof questionDesign]}
-      timing={question} frame={questionFrame} />;
+    return <><FullscreenQuestionTransition design={questionDesign[scene.id as keyof typeof questionDesign]}
+      timing={question} frame={questionFrame} />{props.naturalPace && <QuestionExtras id={scene.id} frame={questionFrame} />}</>;
   }
   const proof = props.t01VisualProof && scene.id === 'T01' && beat > 0;
   const natural = props.naturalPace && beat > 0;
   const content = beat > 0 && !proof && !natural ? chapters[scene.id](beat, since) : undefined;
 
-  return <AbsoluteFill className="frame dark-video-bars feature-frame">
+  return <AbsoluteFill className={`frame ${props.naturalPace ? 'lively' : 'dark-video-bars'} feature-frame`}>
     <header className="brand-row">
       <div className="wordmark"><Img src={staticFile('assets/mascot.jpg')} alt="" />UMate</div>
       <span className="chapter">{scene.id} / {scene.chapter}</span>
     </header>
+    <div style={{position: 'absolute', inset: 0, opacity: props.naturalPace ? ramp(beat === 0 && question ? time - question.endFrame / FPS : since, 0, 0.24) : 1}}>
     {natural ? <NaturalFeature id={scene.id} beat={beat} time={since} visualCues={scene.visualCues} duration={scene.duration} />
       : proof ? <T01VisualProof time={time} flowStarts={scene.visualCues[2]} /> : content ? <>
       <div className="frame-title"><h1>{scene.title}</h1><p>{scene.deck}</p></div>
@@ -191,6 +193,7 @@ export function FeatureFrame({entry, props}: {entry: TimedScene; props: VideoPro
     </> : question ? <div className="feature-question-evidence">
       <Screenshot shot={shots[scene.id]} time={time - question.endFrame / FPS} />
     </div> : <Opening id={scene.id} time={time} />}
+    </div>
     <Captions scene={scene} time={seconds} scale={scale} props={props} />
   </AbsoluteFill>;
 }

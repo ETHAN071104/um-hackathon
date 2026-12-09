@@ -1,3 +1,4 @@
+import { Blanket, Umi } from './mascot/Mascot';
 import { useEffect, useState } from 'react';
 import { CapabilityDetails } from '../components/CapabilityDetails';
 import { errorMessage, type Account } from '../services/api';
@@ -64,6 +65,7 @@ export function Me({ account, onLogout, signingOut }: { account: Account; onLogo
     <section className="preferences" aria-labelledby="preferences-title">
       <h2 className="section-title" id="preferences-title">Preferences</h2>
       <div className="pref">
+        <div className="dnd-umi"><Umi width={64} gaze="off" expression={account.available ? 'idle' : 'sleep'}>{!account.available && <Blanket />}</Umi></div>
         <div><b>Do not disturb</b><div className="small muted">{account.available ? 'Available to help' : 'New invitations paused'}</div></div>
         <button className={`sw${account.available ? '' : ' on'}`} type="button" role="switch" aria-label="Do not disturb"
           aria-checked={!account.available} disabled={sending} onClick={() => void toggleAvailability()} />
@@ -73,10 +75,6 @@ export function Me({ account, onLogout, signingOut }: { account: Account; onLogo
       <div className="pref">
         <div><b>Open to hackathon teams</b><div className="small muted">Choose your dates, role, and mode</div></div>
         <a href="#/collaboration" className="link small" aria-label="Edit hackathon preferences">Edit</a>
-      </div>
-      <div className="pref">
-        <div><b>Ride Sharing</b><div className="small muted">Set a public route and time</div></div>
-        <a href="#/collaboration" className="link small" aria-label="Edit ride preferences">Edit</a>
       </div>
       <div className="pref">
         <div><b>Connections</b><div className="small muted">Your confirmed collaborations</div></div>

@@ -7,9 +7,10 @@
     "I can also decide whether I'm available to help other students."
   ],
   "D02": [
-    "Now, let's say I'm having trouble with a Java assignment.",
+    "UMate handles technical, academic and career questions.",
+    "Let's say I have an internship interview coming up.",
     "Instead of filling in everything myself, I can just describe the problem.",
-    "UMate identifies the request as technical and suggests the relevant skills.",
+    "UMate identifies the request and suggests the relevant skills.",
     "I'll check the details and confirm the request.",
     "The system then looks for eligible students and sends out up to three invitations."
   ],
@@ -17,14 +18,14 @@
     "Let's see what happens on the other side.",
     "The matched students receive an invitation.",
     "They can accept it and share their own suggestions.",
-    "Back in my account, I can read their individual replies.",
+    "Back in my account, I can see all their replies at once.",
+    "I can also message a helper and plan an online chat or a meetup, with our names hidden until we both agree.",
     "If I want a quick overview, Collective Wisdom brings their suggestions together, while keeping references to the original responses.",
     "Once my problem is solved, I can close the request."
   ],
   "D04": [
-    "We also match students for final-year project guidance.",
-    "For Campus Hack Day, this student matched with a developer.",
-    "This ride-sharing request goes from UM Main Gate to Universiti LRT.",
+    "We also help students find teammates for hackathons.",
+    "For UM Hackathon, this student matched with a developer.",
     "Once both students confirm, their connection appears here."
   ]
 }

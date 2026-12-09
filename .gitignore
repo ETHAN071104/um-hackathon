@@ -6,3 +6,11 @@
 .DS_Store
 .env
 .env.*
+__pycache__/
+
+# local backups
+*.bak
+*.before-*
+video/backup-part1/
+video/public/voiceover.before-speed/
+video/public/recordings/chapters.old-frontend/

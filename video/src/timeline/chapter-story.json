@@ -5,7 +5,7 @@
     "deck": "",
     "chapter": "07",
     "startFrame": 0,
-    "duration": 3.2666666666666666,
+    "duration": 3.033333333333333,
     "adjust": [
       0,
       20
@@ -26,24 +26,24 @@
     "beats": [
       {
         "text": "But what if something goes wrong?",
-        "rate": 102,
+        "rate": 128,
         "words": 6,
-        "audioSeconds": 2.751882,
+        "audioSeconds": 2.52068,
         "cue": 0.16666666666666666,
         "start": 0.16666666666666666,
-        "end": 2.9185486666666667,
+        "end": 2.6873466666666666,
         "hold": 0,
         "evidence": {
           "label": "Error-handling question",
           "from": 0,
-          "to": 3.2666666666666666
+          "to": 3.033333333333333
         }
       }
     ],
     "question": {
-      "endFrame": 98,
+      "endFrame": 91,
       "spokenStartFrame": 5,
-      "spokenEndFrame": 88,
+      "spokenEndFrame": 81,
       "holdFrames": 10
     }
   },
@@ -52,8 +52,8 @@
     "title": "Every custom exception",
     "deck": "",
     "chapter": "07",
-    "startFrame": 98,
-    "duration": 50.333333333333336,
+    "startFrame": 91,
+    "duration": 50.56666666666667,
     "adjust": [
       0,
       20
@@ -63,16 +63,16 @@
     "human": "voiceover/human/E02.wav",
     "visualCues": [
       0,
-      4.233333333333333,
-      8.866666666666667,
-      13.466666666666667,
-      18.066666666666666,
-      22.666666666666668,
-      26.866666666666667,
-      30.933333333333334,
-      36.5,
-      41.1,
-      45.733333333333334
+      4.466666666666667,
+      9.1,
+      13.7,
+      18.3,
+      22.9,
+      27.1,
+      31.166666666666668,
+      36.733333333333334,
+      41.333333333333336,
+      45.96666666666667
     ],
     "subtitles": [
       [
@@ -80,39 +80,39 @@
         "We start by validating user input,"
       ],
       [
-        4.966666666666667,
+        5.2,
         "rejecting incorrect credentials"
       ],
       [
-        9.6,
+        9.833333333333334,
         "and preventing duplicate accounts."
       ],
       [
-        13.766666666666667,
+        14,
         "To protect student privacy, Java also rejects unauthorised access."
       ],
       [
-        23.266666666666666,
+        23.5,
         "When storage reaches its limit,"
       ],
       [
-        27.5,
+        27.733333333333334,
         "saving fails,"
       ],
       [
-        31,
+        31.233333333333334,
         "or invitations expire, our custom exceptions handle these situations safely."
       ],
       [
-        37.03333333333333,
+        37.266666666666666,
         "We also handle invalid AI outputs"
       ],
       [
-        43.733333333333334,
+        43.96666666666667,
         "and oversized requests"
       ],
       [
-        45.833333333333336,
+        46.06666666666667,
         "or responses."
       ]
     ],
@@ -122,22 +122,22 @@
         "count"
       ],
       [
-        13.633333333333333,
+        13.866666666666667,
         "count"
       ],
       [
-        22.833333333333332,
+        23.066666666666666,
         "count"
       ],
       [
-        36.666666666666664,
+        36.9,
         "count"
       ]
     ],
     "beats": [
       {
         "text": "We start by validating user input,",
-        "rate": 110,
+        "rate": 138,
         "words": 6,
         "audioSeconds": 2.450884,
         "cue": 0.8,
@@ -147,142 +147,142 @@
         "evidence": {
           "label": "Mismatched passwords and input validation",
           "from": 0,
-          "to": 4.233333333333333
+          "to": 4.466666666666667
         }
       },
       {
         "text": "rejecting incorrect credentials",
-        "rate": 110,
+        "rate": 138,
         "words": 3,
         "audioSeconds": 2.289025,
-        "cue": 4.966666666666667,
-        "start": 4.966666666666667,
-        "end": 7.255691666666667,
+        "cue": 5.2,
+        "start": 5.2,
+        "end": 7.489025,
         "hold": 0,
         "evidence": {
           "label": "Credentials rejected",
-          "from": 4.233333333333333,
-          "to": 8.866666666666667
+          "from": 4.466666666666667,
+          "to": 9.1
         }
       },
       {
         "text": "and preventing duplicate accounts.",
-        "rate": 110,
+        "rate": 138,
         "words": 4,
         "audioSeconds": 2.277823,
-        "cue": 9.6,
-        "start": 9.6,
-        "end": 11.877823,
+        "cue": 9.833333333333334,
+        "start": 9.833333333333334,
+        "end": 12.111156333333334,
         "hold": 0,
         "evidence": {
           "label": "Duplicate account blocked",
-          "from": 8.866666666666667,
-          "to": 13.466666666666667
+          "from": 9.1,
+          "to": 13.7
         }
       },
       {
         "text": "To protect student privacy, Java also rejects unauthorised access.",
-        "rate": 110,
+        "rate": 138,
         "words": 9,
         "audioSeconds": 5.084535,
-        "cue": 13.766666666666667,
-        "start": 13.766666666666667,
-        "end": 18.851201666666668,
+        "cue": 14,
+        "start": 14,
+        "end": 19.084535,
         "hold": 0,
         "evidence": {
           "label": "Request and profile proposal access control",
-          "from": 13.466666666666667,
-          "to": 22.666666666666668
+          "from": 13.7,
+          "to": 22.9
         }
       },
       {
         "text": "When storage reaches its limit,",
-        "rate": 110,
+        "rate": 138,
         "words": 5,
         "audioSeconds": 1.998005,
-        "cue": 23.266666666666666,
-        "start": 23.266666666666666,
-        "end": 25.264671666666665,
+        "cue": 23.5,
+        "start": 23.5,
+        "end": 25.498005,
         "hold": 0,
         "evidence": {
           "label": "Repository capacity reached",
-          "from": 22.666666666666668,
-          "to": 26.866666666666667
+          "from": 22.9,
+          "to": 27.1
         }
       },
       {
         "text": "saving fails,",
-        "rate": 110,
+        "rate": 138,
         "words": 2,
         "audioSeconds": 1.346259,
-        "cue": 27.5,
-        "start": 27.5,
-        "end": 28.846259,
+        "cue": 27.733333333333334,
+        "start": 27.733333333333334,
+        "end": 29.079592333333334,
         "hold": 0,
         "evidence": {
           "label": "Snapshot write fails safely",
-          "from": 26.866666666666667,
-          "to": 30.933333333333334
+          "from": 27.1,
+          "to": 31.166666666666668
         }
       },
       {
         "text": "or invitations expire, our custom exceptions handle these situations safely.",
-        "rate": 110,
+        "rate": 138,
         "words": 10,
         "audioSeconds": 5.273107,
-        "cue": 31,
-        "start": 31,
-        "end": 36.273107,
+        "cue": 31.233333333333334,
+        "start": 31.233333333333334,
+        "end": 36.50644033333334,
         "hold": 0,
         "evidence": {
           "label": "Expired invitation rejected",
-          "from": 30.933333333333334,
-          "to": 36.5
+          "from": 31.166666666666668,
+          "to": 36.733333333333334
         }
       },
       {
         "text": "We also handle invalid AI outputs",
-        "rate": 110,
+        "rate": 138,
         "words": 6,
         "audioSeconds": 2.671474,
-        "cue": 37.03333333333333,
-        "start": 37.03333333333333,
-        "end": 39.704807333333335,
+        "cue": 37.266666666666666,
+        "start": 37.266666666666666,
+        "end": 39.93814066666667,
         "hold": 0,
         "evidence": {
           "label": "Invalid AI profile response",
-          "from": 36.5,
-          "to": 41.1
+          "from": 36.733333333333334,
+          "to": 41.333333333333336
         }
       },
       {
         "text": "and oversized requests",
-        "rate": 110,
+        "rate": 138,
         "words": 3,
         "audioSeconds": 1.790159,
-        "cue": 43.733333333333334,
-        "start": 43.733333333333334,
-        "end": 45.52349233333334,
+        "cue": 43.96666666666667,
+        "start": 43.96666666666667,
+        "end": 45.75682566666667,
         "hold": 0,
         "evidence": {
           "label": "Oversized API request rejected",
-          "from": 41.1,
-          "to": 45.733333333333334
+          "from": 41.333333333333336,
+          "to": 45.96666666666667
         }
       },
       {
         "text": "or responses.",
-        "rate": 110,
+        "rate": 138,
         "words": 2,
         "audioSeconds": 1.187302,
-        "cue": 45.833333333333336,
-        "start": 45.833333333333336,
-        "end": 47.02063533333334,
+        "cue": 46.06666666666667,
+        "start": 46.06666666666667,
+        "end": 47.25396866666667,
         "hold": 0,
         "evidence": {
           "label": "Oversized provider response converted",
-          "from": 45.733333333333334,
-          "to": 50.333333333333336
+          "from": 45.96666666666667,
+          "to": 50.56666666666667
         }
       }
     ]
@@ -314,7 +314,7 @@
     "deck": "",
     "chapter": "08",
     "startFrame": 1650,
-    "duration": 4.8,
+    "duration": 4.466666666666667,
     "adjust": [
       0,
       20
@@ -335,24 +335,24 @@
     "beats": [
       {
         "text": "Our data needs to survive even when UMate is closed.",
-        "rate": 102,
+        "rate": 128,
         "words": 10,
-        "audioSeconds": 4.192426,
+        "audioSeconds": 3.845125,
         "cue": 0.2,
         "start": 0.2,
-        "end": 4.392426,
+        "end": 4.045125,
         "hold": 0,
         "evidence": {
           "label": "Full-screen restart statement",
           "from": 0,
-          "to": 4.8
+          "to": 4.466666666666667
         }
       }
     ],
     "question": {
-      "endFrame": 144,
+      "endFrame": 134,
       "spokenStartFrame": 6,
-      "spokenEndFrame": 132,
+      "spokenEndFrame": 122,
       "holdFrames": 12
     }
   },
@@ -361,7 +361,7 @@
     "title": "Real actions. Real records.",
     "deck": "",
     "chapter": "08",
-    "startFrame": 1794,
+    "startFrame": 1784,
     "duration": 5.9,
     "adjust": [
       0,
@@ -394,7 +394,7 @@
     "beats": [
       {
         "text": "Java stores student records and requests in local TXT files.",
-        "rate": 110,
+        "rate": 138,
         "words": 10,
         "audioSeconds": 4.522222,
         "cue": 0.23333333333333334,
@@ -414,8 +414,8 @@
     "title": "Persistence in practice.",
     "deck": "",
     "chapter": "08",
-    "startFrame": 1971,
-    "duration": 15.8,
+    "startFrame": 1961,
+    "duration": 16.133333333333333,
     "adjust": [
       0,
       20
@@ -452,7 +452,7 @@
     "beats": [
       {
         "text": "To prove that persistence works, we restarted the backend.",
-        "rate": 110,
+        "rate": 138,
         "words": 9,
         "audioSeconds": 4.028571,
         "cue": 1.7333333333333334,
@@ -467,17 +467,17 @@
       },
       {
         "text": "The original request, all three replies, and the saved AI summary are still available.",
-        "rate": 102,
+        "rate": 128,
         "words": 14,
-        "audioSeconds": 6.44127,
+        "audioSeconds": 5.908209,
         "cue": 8.4,
         "start": 8.4,
-        "end": 14.841270000000002,
+        "end": 14.308209000000002,
         "hold": 0,
         "evidence": {
           "label": "Restored request, three replies and AI summary",
           "from": 8.266666666666667,
-          "to": 15.8
+          "to": 16.133333333333333
         }
       }
     ]
@@ -540,12 +540,12 @@
     "beats": [
       {
         "text": "This is just the beginning.",
-        "rate": 75,
+        "rate": 94,
         "words": 5,
-        "audioSeconds": 1.804263,
+        "audioSeconds": 1.66644,
         "cue": 0.3333333333333333,
         "start": 0.3333333333333333,
-        "end": 2.137596333333333,
+        "end": 1.9997733333333332,
         "hold": 0,
         "evidence": {
           "label": "Future headline",
@@ -555,12 +555,12 @@
       },
       {
         "text": "We want campus knowledge to reach more students.",
-        "rate": 75,
+        "rate": 94,
         "words": 8,
-        "audioSeconds": 3.481995,
+        "audioSeconds": 3.21619,
         "cue": 2.6333333333333333,
         "start": 2.6333333333333333,
-        "end": 6.115328333333333,
+        "end": 5.849523333333334,
         "hold": 0,
         "evidence": {
           "label": "Proposed directions",
@@ -597,7 +597,7 @@
     "beats": [
       {
         "text": "UMate. Find the right people.",
-        "rate": 110,
+        "rate": 138,
         "words": 5,
         "audioSeconds": 2.184082,
         "cue": 0.23333333333333334,

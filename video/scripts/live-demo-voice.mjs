@@ -3,7 +3,7 @@ import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
-import {ffmpeg, probe, run, video} from './media.mjs';
+import {ffmpeg, probe, rated, run, video} from './media.mjs';
 
 const destination = resolve(process.argv[2]);
 mkdirSync(destination, {recursive: true});
@@ -12,7 +12,7 @@ const only = process.argv[3];
 const entries = Object.entries(script).filter(([id]) => !only || id === only);
 assert(entries.length > 0, `Unknown live demo scene: ${only}`);
 const voice = process.env.UMATE_VOICE || 'Daniel';
-const rate = 123;
+const rate = rated(123);
 const temp = mkdtempSync(join(tmpdir(), 'umate-demo-voice-'));
 const detectedSilences = (input) => {
   const result = spawnSync(ffmpeg, ['-hide_banner', '-i', input, '-af', 'silencedetect=noise=-43dB:d=0.36', '-f', 'null', '-'], {encoding: 'utf8'});

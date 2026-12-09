@@ -24,7 +24,7 @@
         "records": 13
       },
       "requests.txt": {
-        "bytes": 2144,
+        "bytes": 2168,
         "header": "retriever-requests-v2",
         "records": 1
       }
@@ -36,7 +36,7 @@
         "records": 13
       },
       "requests.txt": {
-        "bytes": 4300,
+        "bytes": 4473,
         "header": "retriever-requests-v2",
         "records": 1
       }
@@ -48,17 +48,17 @@
         "records": 13
       },
       "requests.txt": {
-        "bytes": 4300,
+        "bytes": 4473,
         "header": "retriever-requests-v2",
         "records": 1
       }
     }
   },
   "restart": {
-    "stoppedPid": 73691,
+    "stoppedPid": 88144,
     "exitStatus": 130,
-    "startedPid": 73817,
-    "startupOutput": "Retriever Backend listening on http://localhost:49315 (13 student records loaded)",
+    "startedPid": 88202,
+    "startupOutput": "Retriever Backend listening on http://localhost:61668 (13 student records loaded)",
     "restoredSameRequest": true,
     "originalResponses": 3,
     "savedSummaryMatches": true

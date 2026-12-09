@@ -13,7 +13,7 @@ const plan = [
   {id: 'I01', title: "That's why we built UMate", rate: 98, lead: 5, minimum: 211, hold: 25,
     effects: [[0.03, 'swap'], [1.27, 'insert']], visualCues: [0, 0.17, 0.7, 1.27, 2.35],
     phrase: text => text.replace('UMate, ', 'UMate, [[slnc 130]] ')},
-  {id: 'I02', title: 'Meet the team', rate: 98, lead: 9, minimum: 143, hold: 31,
+  {id: 'I02', title: 'Meet the team', rate: 98, lead: 9, minimum: 450, hold: 31,
     effects: [[0.10, 'select']], visualCues: [0, 0.30, 0.67, 1.02, 1.4]},
   {id: 'I03', title: 'Track 2 — Campus Life & Student Services', rate: 99, lead: 6, minimum: 248, hold: 36,
     effects: [[0.17, 'count']], visualCues: [0, 0.20, 0.77, 1.25, 2.2],
@@ -28,7 +28,7 @@ try {
     const text = id === 'I02'
       ? team.name.trim() ? narration[id].replace('[Team Name]', team.name.trim()) : 'We are the students behind UMate.'
       : narration[id];
-    const speech = (phrase?.(text) ?? text).replaceAll('UMate', 'You Mate').replace(/\bAI\b/g, 'A I');
+    const speech = (phrase?.(text) ?? text).replaceAll('UMate', 'You Mate').replace(/\bAI\b/g, 'A I').replace(/\bFCSIT\b/g, 'F C S I T');
     const input = join(temp, `${id}.aiff`);
     run('/usr/bin/say', ['-v', voice, '-r', String(rate), '-o', input, speech]);
     const audioSeconds = Number(probe(input).format.duration);
@@ -46,7 +46,7 @@ try {
     const scene = {
       id, title, deck: '', chapter: '03', startFrame, duration: length / fps, adjust: [-2, 20],
       speaker: '', ai, human: `voiceover/human/${id}.wav`, visualCues, beats: [beat],
-      subtitles: [[start, text]], effects,
+      subtitles: id === 'I02' ? [[start, text], [2.6, 'Hui Xuan: I designed the interface you see.'], [5.2, 'Ethan: I built the matching backend.'], [7.8, 'Imran: I added the AI assistance.'], [10.4, 'Zi Jian: I tested it until it was reliable.']] : [[start, text]], effects,
     };
     startFrame += length;
     console.log(`${id} · ${scene.duration.toFixed(3)}s · original speech ${audioSeconds.toFixed(3)}s · hold ${beat.hold.toFixed(3)}s`);

@@ -1,10 +1,325 @@
 [
-  {"id":"E01","title":"Wrong input. Right response.","deck":"","chapter":"07","startFrame":0,"duration":3,"adjust":[0,2],"speaker":"[Error handling presenter]","ai":"voiceover/ai/E01.mp3","human":"voiceover/human/E01.wav","visualCues":[0],"subtitles":[[0.15,"A reliable system handles failure."]],"effects":[[0.42,"insert"]]},
-  {"id":"E02","title":"Every custom exception","deck":"","chapter":"07","startFrame":90,"duration":34,"adjust":[0,15],"speaker":"[Error handling presenter]","ai":"voiceover/ai/E02.mp3","human":"voiceover/human/E02.wav","visualCues":[0,3.1,6.2,9.3,12.4,15.5,18.6,21.7,24.8,27.9,31],"subtitles":[[0.18,"First, mismatched passwords block registration."],[3.24,"Second, a wrong password blocks login."],[6.36,"Third, Java rejects duplicate registration."],[9.46,"Next, another student’s request stays private."],[12.56,"A full repository rejects the insert."],[15.66,"After a failed write, saved data stays intact."],[18.76,"Next, Java rejects an expired invitation."],[21.86,"Another student’s proposal stays private."],[24.96,"Malformed AI output returns an error."],[28.06,"Next, Java rejects an oversized request."],[31.16,"Finally, Java handles an oversized provider response."]],"effects":[[9.3,"count"],[24.8,"count"]]},
-  {"id":"E03","title":"Handled. Not crashed.","deck":"","chapter":"07","startFrame":1110,"duration":3,"adjust":[0,2],"speaker":"[Error handling presenter]","ai":"voiceover/ai/E03.mp3","human":"voiceover/human/E03.wav","visualCues":[0],"subtitles":[[0.16,"Java handled each demonstrated failure."]],"effects":[[0.45,"save"]]},
-  {"id":"R01","title":"Real actions. Real records.","deck":"","chapter":"08","startFrame":1200,"duration":8,"adjust":[0,4],"speaker":"[Persistence presenter]","ai":"voiceover/ai/R01.mp3","human":"voiceover/human/R01.wav","visualCues":[0,2.5,5.1],"subtitles":[[0.2,"Java writes real student and request records to local text files."],[4.55,"The request file also keeps the original replies."]],"effects":[[2.8,"insert"],[5.45,"save"]]},
-  {"id":"R02","title":"Restart. Not reset.","deck":"","chapter":"08","startFrame":1440,"duration":17,"adjust":[0,5],"speaker":"[Persistence presenter]","ai":"voiceover/ai/R02.mp3","human":"voiceover/human/R02.wav","visualCues":[0,4,8.2,12.7],"subtitles":[[0.25,"Before restart, this resolved request has three replies and a saved summary."],[4.23,"We stop Java and start a new process with the same files."],[8.4,"The old session is gone, so we sign in again."],[12.92,"The same request, original replies, and saved summary are restored."]],"effects":[[4.45,"send"],[12.9,"save"]]},
-  {"id":"R03","title":"Built. Tested. Verified.","deck":"","chapter":"08","startFrame":1950,"duration":5,"adjust":[-2,2],"speaker":"[Persistence presenter]","ai":"voiceover/ai/R03.mp3","human":"voiceover/human/R03.wav","visualCues":[0],"subtitles":[[0.25,"Phase seven verified Java, HTTP, and live AI."]]},
-  {"id":"F01","title":"One campus. Endless connections.","deck":"","chapter":"09","startFrame":2100,"duration":7,"adjust":[-2,3],"speaker":"[Closing presenter]","ai":"voiceover/ai/F01.mp3","human":"voiceover/human/F01.wav","visualCues":[0],"subtitles":[[0.25,"Next, we envision reusable campus knowledge, smarter matching, and connections across more faculties."]],"effects":[[0.36,"swap"]]},
-  {"id":"F02","title":"UMate. Find the right people.","deck":"","chapter":"09","startFrame":2310,"duration":3,"adjust":[0,1],"speaker":"[Closing presenter]","ai":"voiceover/ai/F02.mp3","human":"voiceover/human/F02.wav","visualCues":[0],"subtitles":[[0.18,"UMate. Find the right people."]],"effects":[[0.36,"select"]]}
+  {
+    "id": "E01",
+    "title": "Wrong input. Right response.",
+    "deck": "",
+    "chapter": "07",
+    "startFrame": 0,
+    "duration": 3,
+    "adjust": [
+      0,
+      2
+    ],
+    "speaker": "[Error handling presenter]",
+    "ai": "voiceover/ai/E01.mp3",
+    "human": "voiceover/human/E01.wav",
+    "visualCues": [
+      0
+    ],
+    "subtitles": [
+      [
+        0.15,
+        "A reliable system handles failure."
+      ]
+    ],
+    "effects": [
+      [
+        0.42,
+        "insert"
+      ]
+    ]
+  },
+  {
+    "id": "E02",
+    "title": "Every custom exception",
+    "deck": "",
+    "chapter": "07",
+    "startFrame": 90,
+    "duration": 20,
+    "adjust": [
+      0,
+      15
+    ],
+    "speaker": "[Error handling presenter]",
+    "ai": "voiceover/ai/E02.mp3",
+    "human": "voiceover/human/E02.wav",
+    "visualCues": [
+      0,
+      3.2,
+      7.0,
+      10.8,
+      14.6
+    ],
+    "subtitles": [
+      [
+        0.2,
+        "UMate defines eleven custom exceptions."
+      ],
+      [
+        3.3,
+        "Each failure becomes a clear response, never a crash."
+      ],
+      [
+        7.1,
+        "A wrong password returns HTTP 401."
+      ],
+      [
+        10.9,
+        "An expired invitation returns HTTP 410."
+      ],
+      [
+        14.7,
+        "Malformed AI output returns HTTP 502, and the saved profile stays intact."
+      ]
+    ],
+    "effects": [
+      [
+        0.3,
+        "insert"
+      ],
+      [
+        1.0,
+        "insert"
+      ],
+      [
+        1.7,
+        "insert"
+      ],
+      [
+        2.4,
+        "insert"
+      ],
+      [
+        3.5,
+        "save"
+      ],
+      [
+        7.5,
+        "swap"
+      ],
+      [
+        8.7,
+        "save"
+      ],
+      [
+        11.3,
+        "swap"
+      ],
+      [
+        12.5,
+        "save"
+      ],
+      [
+        15.1,
+        "swap"
+      ],
+      [
+        16.3,
+        "save"
+      ]
+    ]
+  },
+  {
+    "id": "E03",
+    "title": "Handled. Not crashed.",
+    "deck": "",
+    "chapter": "07",
+    "startFrame": 1110,
+    "duration": 3,
+    "adjust": [
+      0,
+      2
+    ],
+    "speaker": "[Error handling presenter]",
+    "ai": "voiceover/ai/E03.mp3",
+    "human": "voiceover/human/E03.wav",
+    "visualCues": [
+      0
+    ],
+    "subtitles": [
+      [
+        0.16,
+        "Java handled each demonstrated failure."
+      ]
+    ],
+    "effects": [
+      [
+        0.45,
+        "save"
+      ]
+    ]
+  },
+  {
+    "id": "R01",
+    "title": "Real actions. Real records.",
+    "deck": "",
+    "chapter": "08",
+    "startFrame": 1200,
+    "duration": 8,
+    "adjust": [
+      0,
+      4
+    ],
+    "speaker": "[Persistence presenter]",
+    "ai": "voiceover/ai/R01.mp3",
+    "human": "voiceover/human/R01.wav",
+    "visualCues": [
+      0,
+      2.5,
+      5.1
+    ],
+    "subtitles": [
+      [
+        0.2,
+        "Java writes real student and request records to local text files."
+      ],
+      [
+        4.55,
+        "The request file also keeps the original replies."
+      ]
+    ],
+    "effects": [
+      [
+        2.8,
+        "insert"
+      ],
+      [
+        5.45,
+        "save"
+      ]
+    ]
+  },
+  {
+    "id": "R02",
+    "title": "Restart. Not reset.",
+    "deck": "",
+    "chapter": "08",
+    "startFrame": 1440,
+    "duration": 17,
+    "adjust": [
+      0,
+      5
+    ],
+    "speaker": "[Persistence presenter]",
+    "ai": "voiceover/ai/R02.mp3",
+    "human": "voiceover/human/R02.wav",
+    "visualCues": [
+      0,
+      4,
+      8.2,
+      12.7
+    ],
+    "subtitles": [
+      [
+        0.25,
+        "Before restart, this resolved request has three replies and a saved summary."
+      ],
+      [
+        4.23,
+        "We stop Java and start a new process with the same files."
+      ],
+      [
+        8.4,
+        "The old session is gone, so we sign in again."
+      ],
+      [
+        12.92,
+        "The same request, original replies, and saved summary are restored."
+      ]
+    ],
+    "effects": [
+      [
+        4.45,
+        "send"
+      ],
+      [
+        12.9,
+        "save"
+      ]
+    ]
+  },
+  {
+    "id": "R03",
+    "title": "Built. Tested. Verified.",
+    "deck": "",
+    "chapter": "08",
+    "startFrame": 1950,
+    "duration": 5,
+    "adjust": [
+      -2,
+      2
+    ],
+    "speaker": "[Persistence presenter]",
+    "ai": "voiceover/ai/R03.mp3",
+    "human": "voiceover/human/R03.wav",
+    "visualCues": [
+      0
+    ],
+    "subtitles": [
+      [
+        0.25,
+        "We verified Java, HTTP, and live AI."
+      ]
+    ]
+  },
+  {
+    "id": "F01",
+    "title": "One campus. Endless connections.",
+    "deck": "",
+    "chapter": "09",
+    "startFrame": 2100,
+    "duration": 7,
+    "adjust": [
+      -2,
+      3
+    ],
+    "speaker": "[Closing presenter]",
+    "ai": "voiceover/ai/F01.mp3",
+    "human": "voiceover/human/F01.wav",
+    "visualCues": [
+      0
+    ],
+    "subtitles": [
+      [
+        0.25,
+        "Next, we envision reusable campus knowledge, smarter matching, and connections across more faculties."
+      ]
+    ],
+    "effects": [
+      [
+        0.36,
+        "swap"
+      ]
+    ]
+  },
+  {
+    "id": "F02",
+    "title": "UMate. Find the right people.",
+    "deck": "",
+    "chapter": "09",
+    "startFrame": 2310,
+    "duration": 3,
+    "adjust": [
+      0,
+      1
+    ],
+    "speaker": "[Closing presenter]",
+    "ai": "voiceover/ai/F02.mp3",
+    "human": "voiceover/human/F02.wav",
+    "visualCues": [
+      0
+    ],
+    "subtitles": [
+      [
+        0.18,
+        "UMate. Find the right people."
+      ]
+    ],
+    "effects": [
+      [
+        0.36,
+        "select"
+      ]
+    ]
+  }
 ]

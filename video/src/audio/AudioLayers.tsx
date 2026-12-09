@@ -110,7 +110,15 @@ export function AudioLayers({props, timeline}: {props: VideoProps; timeline: Tim
     {audio.musicEnabled && audio.musicVolume > 0 && Array.from({length: loops}, (_, index) => {
       const from = Math.max(0, index * loopFrames - musicOffset);
       const trimBefore = index === 0 ? musicOffset : 0;
-      return <Sequence key={from} from={from} durationInFrames={Math.min(loopFrames - trimBefore, durationInFrames - from)} name="Music · Study loop">
+      return <Sequence
+        key={from}
+        from={from}
+        durationInFrames={Math.min(loopFrames - trimBefore, durationInFrames - from)}
+        name="Music · Study loop"
+        style={{
+          translate: '50px 0px'
+        }}
+      >
         <Html5Audio src={staticFile(music)} trimBefore={trimBefore} volume={(frame) => musicVolume(frame + from)} />
       </Sequence>;
     })}

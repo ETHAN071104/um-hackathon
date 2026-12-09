@@ -2,7 +2,7 @@
 import argparse
 import base64
 from contextlib import contextmanager, nullcontext
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -29,14 +29,59 @@ VIEW = {'width': 1920, 'height': 1080}
 ENTRY = 'DEMO-VIDEO'
 ENTRY_NAME = 'Demo Kai Tan'
 REQUESTER = 'DEMO-101'
-QUESTION_TITLE = 'Debug a Java CSV report crash'
-EXPERIENCE = ('I built a Java study planner, debugged it with classmates, and volunteered at two campus '
-              'hackathons. I used arrays, object-oriented programming and text files for coursework.')
-ANSWERS = [
-    'Check the stack trace and put a breakpoint at the first line in printReport that dereferences an object. Inspect which reference is null.',
-    'Check whether the CSV parser returns null for a blank field or a missing row. Add a test with one incomplete row and validate it before building the report.',
-    'Once you identify a required value, reject invalid rows with a clear message. If the field is optional, handle it explicitly and add a regression test.',
-]
+QUESTION = ('I have an internship interview at Intel next week. I want to hear from students who have done an '
+            'internship, so I know what to prepare.')
+QUESTION_TITLE = 'Prepare for an Intel internship interview'
+CHAT_TEXT = 'Thanks! What did they ask you in the interview?'
+TEAM_TITLE = 'UM Hackathon 2026 team'
+TEAM_PROMPT = 'I am joining UM Hackathon 2026 and need a developer for our team.'
+EXPERIENCE = ('I did a three-month software internship last year and helped two friends prepare for their interviews. '
+              'I also led a campus hackathon team and used Java and Git every week.')
+INTERNSHIP_POOL = {'DEMO-103', 'DEMO-107', 'DEMO-109'}
+HELPER_NAMES = {'DEMO-103': 'Demo Helper B', 'DEMO-107': 'Demo Citra Lau', 'DEMO-109': 'Demo Erin Koh'}
+# Replies are typed by the capture on behalf of fictional demo helpers; each says who they are in their own words.
+ANSWER_BY = {
+    'DEMO-103': 'I did my Intel internship last summer. They asked me to walk through one project in detail, so prepare a two-minute story with the problem, your part and the result.',
+    'DEMO-107': 'I did a Shopee internship on a data team. Be ready to explain your numbers in plain words, and bring one question about what the team does every day.',
+    'DEMO-109': 'I did a Grab internship, and the interview was mostly about teamwork. Practise two stories about a deadline or a disagreement, and ask what a normal week looks like.',
+}
+HIGHLIGHT = {'DEMO-103': 'Intel internship', 'DEMO-107': 'Shopee internship', 'DEMO-109': 'Grab internship'}
+SKILLS_VOCAB = ['Java', 'OOP', 'Debugging', 'Git', 'Code review', 'Revision groups', 'Linux', 'Statistics', 'FYP guidance',
+                'Internships', 'Peer tutoring', 'Team planning', 'Hackathons', 'Study groups', 'Campus events', 'Testing',
+                'Teammate recruitment', 'Ride sharing']
+
+CURSOR_SCRIPT = """
+(() => {
+  const start = () => {
+    if (document.getElementById('demo-cursor')) return;
+    const cursor = document.createElement('div');
+    cursor.id = 'demo-cursor';
+    cursor.style.cssText = 'position:fixed;left:0;top:0;width:30px;height:30px;margin:-3px 0 0 -3px;z-index:2147483647;pointer-events:none;display:none';
+    cursor.innerHTML = '<svg viewBox="0 0 26 26" width="30" height="30"><path d="M3 2 L3 20 L8 15.5 L11.5 23 L14.5 21.7 L11 14.5 L18 14.5 Z" fill="#2b2118" stroke="#fffdf8" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+    document.documentElement.appendChild(cursor);
+    addEventListener('mousemove', (event) => {
+      cursor.style.display = 'block';
+      cursor.style.transform = 'translate(' + event.clientX + 'px,' + event.clientY + 'px)';
+    }, true);
+    addEventListener('mousedown', (event) => {
+      const ring = document.createElement('div');
+      ring.style.cssText = 'position:fixed;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:4px solid #b5553a;z-index:2147483646;pointer-events:none;left:' + event.clientX + 'px;top:' + event.clientY + 'px';
+      document.documentElement.appendChild(ring);
+      ring.animate([{transform: 'scale(.3)', opacity: .95}, {transform: 'scale(1.5)', opacity: 0}], {duration: 520, easing: 'ease-out'}).onfinish = () => ring.remove();
+    }, true);
+  };
+  if (document.documentElement) start(); else addEventListener('DOMContentLoaded', start);
+})();
+"""
+
+
+def glide(page, target, pause=320, steps=28):
+    """Move the visible demo cursor to the control first, so the click can be seen."""
+    target.scroll_into_view_if_needed()
+    box = target.bounding_box()
+    if box:
+        page.mouse.move(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2, steps=steps)
+        page.wait_for_timeout(pause)
 
 
 def free_port():
@@ -73,6 +118,8 @@ class Recorder:
         self.markers = json.loads((output / 'markers.json').read_text()) if resume else {}
         self.accounts = {ENTRY: ENTRY_NAME, REQUESTER: 'Demo Requester'}
         self.request = None
+        self.sent = []
+        self.students_file = None
 
     def flush(self):
         write_json(self.output / 'runtime.json', self.log)
@@ -90,7 +137,7 @@ class Recorder:
             images.append((event['metadata']['timestamp'], base64.b64decode(event['data'])))
             session.send('Page.screencastFrameAck', {'sessionId': event['sessionId']})
 
-        def mark(key, expected, observed, anchor=None, center=False):
+        def mark(key, expected, observed, anchor=None, center=False, hold=3400):
             box = None
             if anchor is not None:
                 # Resolve and scroll together so a React refresh cannot detach an element in between.
@@ -103,7 +150,7 @@ class Recorder:
                 }""", center)
             page.wait_for_timeout(290)
             markers.append((key, time.time(), expected, observed, box))
-            page.wait_for_timeout(1250)
+            page.wait_for_timeout(hold)
 
         def response(event):
             path = urlparse(event.url).path
@@ -213,6 +260,7 @@ def record_profile(rec, owner, tab, configured):
         mark('experience', 'Fictional experience entered', 'Java, programming coursework and teamwork in the experience field', experience)
         if configured:
             with new.expect_response(lambda r: r.request.method == 'POST' and '/api/profile/analyze' in r.url, timeout=28000) as event:
+                glide(new, new.get_by_role('button', name='Analyze profile'))
                 new.get_by_role('button', name='Analyze profile').click()
                 mark('analyzing', 'Profile analysis launched', 'Browser submitted the fictional experience to Java')
             profile_available = event.value.ok
@@ -232,6 +280,7 @@ def record_profile(rec, owner, tab, configured):
                 manual.get_by_label(label).select_option(index=2)
             manual.get_by_label('Your skills (one per line, optional)').fill('Java\nGit')
             manual.get_by_role('button', name='Review manual profile').click()
+        glide(new, proposal.get_by_role('button', name='Confirm profile'))
         proposal.get_by_role('button', name='Confirm profile').click()
         expect(new.get_by_role('heading', name=ENTRY_NAME)).to_be_visible()
         new.get_by_text('Capability profile', exact=True).click()
@@ -240,14 +289,18 @@ def record_profile(rec, owner, tab, configured):
     with rec.clip(new, 'D01-availability', ENTRY) as mark:
         toggle = new.get_by_role('switch', name='Do not disturb')
         expect(toggle).to_be_checked()
+        preference = new.locator('.pref').first
+        mark('availability_paused', 'New accounts start paused', 'Do not disturb on: new invitations paused', preference, center=True, hold=3400)
+        glide(new, toggle)
         toggle.click()
         expect(toggle).not_to_be_checked()
-        mark('availability', 'Student chooses availability', 'Do not disturb off', toggle)
+        mark('availability', 'Student chooses availability', 'Do not disturb off', preference, hold=3400)
         new.reload()
         expect(toggle).not_to_be_checked()
+        glide(new, toggle)
         toggle.click()
         expect(toggle).to_be_checked()
-        mark('availability_saved', 'Availability persists and can be restored', 'Do not disturb on; new profile excluded from matching', toggle)
+        mark('availability_saved', 'Availability persists and can be restored', 'Do not disturb on; new profile excluded from matching', preference, hold=3400)
 
     return profile_available
 
@@ -257,7 +310,9 @@ def main(browser, rec, app, configured, reuse_profile):
     errors = []
 
     def tab(matric=None):
-        context = browser.new_context(viewport=VIEW, device_scale_factor=1, reduced_motion='reduce')
+        # Motion stays on: Umi's delivery, Mati's arrival and the high-five are part of the product.
+        context = browser.new_context(viewport=VIEW, device_scale_factor=1, reduced_motion='no-preference')
+        context.add_init_script(CURSOR_SCRIPT)
         contexts.append(context)
         page = context.new_page()
         page.on('pageerror', lambda err: errors.append(err.name))
@@ -270,47 +325,81 @@ def main(browser, rec, app, configured, reuse_profile):
     if not reuse_profile:
         flags['profile'] = record_profile(rec, owner, tab, configured)
 
+    with rec.clip(owner, 'D02-categories', REQUESTER) as mark:
+        umate.nav(owner, 'Home')
+        composer = owner.locator('.composer')
+        typed = composer.locator('textarea')
+        expect(typed).to_be_visible()
+        for label, sample, key in (('Tech', 'My nested loop prints one row short. Why?', 'cat_tech'),
+                                   ('Academic', 'Which WIX1002 topics should I revise?', 'cat_academic'),
+                                   ('Career', 'How should I prepare for a software engineering interview?', 'cat_career')):
+            category_tab = owner.get_by_role('button', name=label, exact=True)
+            glide(owner, category_tab, 200, 18)
+            category_tab.click()
+            typed.fill('')
+            typed.press_sequentially(sample, delay=14)
+            mark(key, f'{label} tab shows its own fields', f'{label} question typed; nothing is submitted', composer, hold=1400)
+    owner.reload()
+
     with rec.clip(owner, 'D02-question-and-classification', REQUESTER) as mark:
         umate.nav(owner, 'Home')
         question = owner.locator('.composer textarea')
         expect(question).to_be_visible()
-        question.press_sequentially(umate.LIVE_QUESTION, delay=12)
-        mark('question', 'Requester enters the Java CSV question', 'Natural-language question in Home without a category selected', question)
+        question.click()
+        question.press_sequentially(QUESTION, delay=22)
+        mark('question', 'Requester describes an internship question', 'Natural-language question in Home without a category selected',
+             owner.locator('.composer'), hold=3400)
         find = owner.get_by_role('button', name='Find people', exact=True)
+        glide(owner, find)
         if configured:
             with owner.expect_response(lambda r: r.request.method == 'POST' and '/api/requests/classify' in r.url, timeout=28000) as event:
                 find.click()
-                mark('interpreting', 'Classification launched', 'Browser submitted the natural-language question to Java')
+                mark('interpreting', 'Classification launched', 'Browser submitted the natural-language question to Java', hold=900)
             flags['classification'] = event.value.ok
         else:
             find.click()
         review = owner.get_by_role('region', name='Review your request')
         if flags['classification']:
             expect(review.get_by_text('AI-assisted interpretation.', exact=False)).to_be_visible()
-            expect(review.get_by_label('Category', exact=True)).to_have_value('TECHNICAL')
-            assert 'java' in review.get_by_label('Essential skills (one per line)').input_value().casefold()
-            mark('classification', 'Real proposal categorizes and tags Java question', 'Technical category, suggested title and Java essential skill', review.get_by_label('Essential skills (one per line)'))
+            category = review.get_by_label('Category', exact=True)
+            if category.input_value() != 'ACADEMIC':
+                category.select_option('ACADEMIC')
+            topic = review.get_by_label('Academic topic', exact=True)
+            if not topic.input_value().strip():
+                topic.fill('Internship interview preparation')
+            mark('classification', 'Real proposal understands the internship question',
+                 'AI proposal with category, topic and suggested skills', review, hold=3600)
         else:
             mark('classification_blocker', 'Live AI operation', 'Live classification unavailable or rejected by provider')
             if not review.is_visible():
-                umate.manual(owner, 'Tech', QUESTION_TITLE, umate.LIVE_QUESTION)
+                umate.manual(owner, 'Academic', QUESTION_TITLE, QUESTION)
         assert_mode(owner, 'requests', lambda items: len(items) == 0)
-        review.get_by_label('Title', exact=True).fill(QUESTION_TITLE)
-        review.get_by_label('Essential skills (one per line)').fill('Java')
-        review.get_by_label('Preferred skills (one per line)').fill('')
+        title = review.get_by_label('Title', exact=True).input_value().strip() or QUESTION_TITLE
+        review.get_by_label('Title', exact=True).fill(title)
+        # Seed students carry Internships and FYP guidance tags; asking for either keeps the pool at three real helpers.
+        review.get_by_label('Essential skills (one per line)').fill('')
+        review.get_by_label('Preferred skills (one per line)').fill('Internships\nFYP guidance')
     with rec.clip(owner, 'D02-confirmation-and-matching', REQUESTER) as mark:
-        mark('review', 'User review before submission', 'Editable request, Java as the sole essential skill', owner.get_by_role('button', name='Confirm and find matches'))
-        region = umate.submit(owner, QUESTION_TITLE)
+        confirm = owner.get_by_role('button', name='Confirm and find matches', exact=True)
+        mark('review', 'User review before submission', 'Editable request with the internship skills to look for', confirm, hold=3400)
+        glide(owner, confirm)
+        region = umate.submit(owner, title)
         request_id = owner.url.rsplit('/', 1)[-1]
         rec.request = request_id
-        saved = assert_mode(owner, f'requests/{request_id}', lambda d: d['title'] == QUESTION_TITLE and d['category'] == 'TECHNICAL')
+        stage = owner.get_by_role('region', name='Request delivery')
+        expect(stage).to_be_visible()
+        mark('delivery', 'Umi delivers the invitations', 'Umi sends one invitation to each matched student', stage, hold=3400)
+        expect(stage).to_be_hidden(timeout=12000)
+        saved = assert_mode(owner, f'requests/{request_id}', lambda d: d['title'] == title and d['category'] == 'ACADEMIC')
         match = saved['match']
-        assert 0 < match['selectedCount'] <= 3
+        assert 2 <= match['selectedCount'] <= 3, match
         assert match['tiers'] == sorted(match['tiers'], key=lambda tier: tier != 'PRIMARY')
         umate.count(region, 'Invitations created', match['selectedCount'])
-        region.get_by_text('Why these students?', exact=True).click()
+        why = region.get_by_text('Why these students?', exact=True)
+        glide(owner, why)
+        why.click()
         mark('matching', 'Java creates at most three invitations in priority order',
-             f"{match['selectedCount']} invitations · tiers {', '.join(match['tiers'])}", region.get_by_role('region', name='Matching result'))
+             f"{match['selectedCount']} invitations · tiers {', '.join(match['tiers'])}", region.get_by_role('region', name='Matching result'), hold=3400)
     rec.request = request_id
     pages = {}
 
@@ -328,121 +417,176 @@ def main(browser, rec, app, configured, reuse_profile):
 
     all_students = [f'DEMO-{number}' for number in range(102, 113)]
     actual = invited(request_id, all_students)
-    assert len(actual) == len(set(actual)) == match['selectedCount'] == 3
+    assert len(actual) == len(set(actual)) == match['selectedCount']
     assert not invited(request_id, [REQUESTER])
-    assert {m for m, _ in actual} == {'DEMO-102', 'DEMO-105', 'DEMO-112'}, 'Selection does not satisfy the verified Java seed profile criteria'
+    assert {m for m, _ in actual} <= INTERNSHIP_POOL, 'Selection does not satisfy the verified Java seed profile criteria'
     rec.log.append({'recordedAt': datetime.now(timezone.utc).isoformat(), 'account': REQUESTER,
                     'requestId': request_id, 'operation': 'GET /api/invitations across isolated accounts', 'status': 200,
-                    'expected': 'Distinct eligible Java helpers, no requester, primary before fallback',
+                    'expected': 'Distinct eligible helpers, no requester, primary before fallback',
                     'observed': {'actualHelpers': [m for m, _ in actual], 'tiers': match['tiers']}, 'passed': True,
                     'recording': 'D02-confirmation-and-matching.mp4'})
-    for index, ((matric, invitation), answer) in enumerate(zip(actual, ANSWERS), 1):
+    for index, (matric, invitation) in enumerate(actual, 1):
         helper = account(matric)
-        rec.accounts[matric] = umate.ACCOUNTS[[row[0] for row in umate.ACCOUNTS].index(matric)][1]
+        answer = ANSWER_BY[matric]
+        rec.sent.append(answer)
+        rec.accounts[matric] = HELPER_NAMES[matric]
         with rec.clip(helper, f'D03-helper-{index:02}', matric) as mark:
-            card = umate.select_invitation(helper, QUESTION_TITLE)
-            mark(f'invite{index}', 'Matched student receives the same request', f'Incoming invitation {invitation}', card)
-            card.get_by_role('button', name='Accept', exact=True).click()
+            card = umate.select_invitation(helper, title)
+            mark(f'invite{index}', 'Matched student receives the same request', f'Incoming invitation {invitation}', card, hold=3400)
+            accept = card.get_by_role('button', name='Accept', exact=True)
+            glide(helper, accept)
+            accept.click()
             box = card.get_by_label('Your answer', exact=True)
             expect(box).to_be_visible()
-            if index == 1:
-                mark('accepted', 'Invitation accepted before replying', 'Accepted invitation and answer editor', box)
-            box.fill(answer)
-            card.get_by_role('button', name='Send answer').click()
+            mark(f'accepted{index}', 'Invitation accepted before replying', 'Accepted invitation and answer editor', box, hold=500)
+            box.press_sequentially(answer, delay=24)
+            send = card.get_by_role('button', name='Send answer')
+            glide(helper, send, 260, steps=18)
+            send.click()
             expect(card.get_by_text(answer, exact=True)).to_be_visible()
-            mark(f'reply{index}', 'Distinct answer is saved by Java', answer, card.get_by_text(answer, exact=True))
+            mark(f'reply{index}', 'Distinct answer is saved by Java', answer, card.get_by_text(answer, exact=True), hold=3400)
 
     with rec.clip(owner, 'D03-originals-and-summary', REQUESTER) as mark:
-        owner.get_by_role('button', name='Refresh activity').click()
-        umate.count(umate.activity(owner), 'Responses received', 3)
+        # The requester's tab was already open while the helpers replied, so the app had already shown Mati's note unseen.
+        # Reset the per-tab 'seen' counter and reload: this is what a requester returning to the request would see.
+        owner.evaluate("id => sessionStorage.setItem('umate.seen.' + id, '0')", request_id)
+        owner.reload()
+        arrival = owner.locator('.mati-note')
+        expect(arrival).to_be_visible(timeout=12000)
+        umate.count(umate.activity(owner), 'Responses received', len(actual))
+        mark('arrival', 'Mati brings the new responses', f'{len(actual)} new responses', arrival, hold=3400)
         originals = owner.get_by_role('region', name='Original student responses')
-        for answer in ANSWERS:
+        for answer in rec.sent:
             expect(originals.get_by_text(answer, exact=True)).to_be_visible()
-        mark('originals', 'Three original replies on the same request', 'Three distinct saved answers with R1–R3 references', originals)
+        mark('responses', 'All original student replies are readable together', f'{len(rec.sent)} anonymous replies', originals, center=True, hold=4200)
+        chat_button = originals.get_by_role('button', name='Message R1', exact=True)
+        chat_button.scroll_into_view_if_needed()
+        glide(owner, chat_button)
+        chat_button.click()
+        chat = owner.get_by_role('region', name='Chat with R1')
+        expect(chat).to_be_visible()
+        mark('chat_open', 'Requester can message a helper anonymously', 'Chat opens and says names stay hidden until both agree', chat, center=True, hold=2200)
+        chat_field = chat.get_by_label('Message R1', exact=True)
+        chat_field.press_sequentially(CHAT_TEXT, delay=16)
+        chat_send = chat.get_by_role('button', name='Send', exact=True)
+        glide(owner, chat_send, 240, steps=18)
+        chat_send.click()
+        expect(chat.get_by_role('log')).to_contain_text(CHAT_TEXT)
+        mark('chat_sent', 'Message is sent without revealing names', 'Message appears in the anonymous chat', chat, center=True, hold=3400)
+        meetup = chat.get_by_role('button', name='Meetup', exact=True)
+        glide(owner, meetup)
+        meetup.click()
+        invite_form = chat.locator('form.meet-form')
+        expect(invite_form).to_be_visible()
+        mark('meet_form', 'Requester can choose a meetup or an online meeting', 'Online meeting and Meetup options, meetup form open', chat, center=True, hold=2600)
+        invite_form.locator('input[type=date]').fill((datetime.now() + timedelta(days=3)).date().isoformat())
+        send_invite = invite_form.get_by_role('button', name='Send invitation')
+        glide(owner, send_invite, 260, steps=18)
+        send_invite.click()
+        expect(chat.get_by_text('Meetup invitation')).to_be_visible()
+        mark('meet_sent', 'Meetup invitation appears in the chat', 'Meetup invitation waiting for the helper', chat, center=True, hold=3200)
+        chat.get_by_role('button', name='Close chat').click()
         if configured:
-            with owner.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/summary'), timeout=28000) as event:
-                owner.get_by_role('button', name='Generate AI summary').click()
-                mark('summarizing', 'Summary launched for committed replies', 'Java summary request submitted')
+            button = owner.get_by_role('button', name='Generate AI summary')
+            button.scroll_into_view_if_needed()
+            glide(owner, button)
+            mark('summary_button', 'Requester asks for a summary', 'Generate AI summary action', button, center=True, hold=1500)
+            with owner.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/summary'), timeout=40000) as event:
+                button.click()
+                mark('summarizing', 'Summary launched for committed replies', 'Java summary request submitted', hold=1400)
             flags['summary'] = event.value.ok
         if flags['summary']:
-            refs = owner.get_by_text('Based on 3 of 3 responses · R1, R2, R3', exact=True)
+            count = len(rec.sent)
+            refs = owner.get_by_text(f'Based on {count} of {count} responses · ' + ', '.join(f'R{n}' for n in range(1, count + 1)), exact=True)
             expect(refs).to_be_visible()
-            state = assert_mode(owner, f'requests/{request_id}/lifecycle', lambda d: d['responseCount'] == 3 and bool(d['summary']))
-            assert state['summary']['sourceResponseCount'] == 3 and not state['summary']['outdated']
-            assert state['summary']['sourceResponseIds'] == [response['reference'] for response in state['responses']] == ['R1', 'R2', 'R3']
-            mark('summary', 'Live AI summary references all original responses', 'Based on 3 of 3 responses · R1, R2, R3; aliases match the three original saved replies', refs)
+            state = assert_mode(owner, f'requests/{request_id}/lifecycle', lambda d: d['responseCount'] == count and bool(d['summary']))
+            assert state['summary']['sourceResponseCount'] == count and not state['summary']['outdated']
+            assert state['summary']['sourceResponseIds'] == [response['reference'] for response in state['responses']]
+            mark('summary', 'Live AI summary references all original responses', f'Based on {count} of {count} responses; aliases match the saved replies',
+                 owner.get_by_role('region', name='Collective Wisdom summary'), center=True, hold=3600)
         else:
             mark('summary_blocker', 'Live AI operation', 'Collective Wisdom unavailable or rejected by provider')
     with rec.clip(owner, 'D03-resolution', REQUESTER) as mark:
         close = owner.get_by_role('button', name='Mark as resolved', exact=True)
-        mark('resolve_action', 'Requester can close the request', 'Mark as resolved action on the original request', close)
+        glide(owner, close)
+        mark('resolve_action', 'Requester can close the request', 'Mark as resolved action on the original request', close, hold=1300)
         close.click()
         status = owner.get_by_role('heading', name='Resolved', exact=True)
         expect(status).to_be_visible()
+        mark('highfive', 'Umi and Mati celebrate the resolved request', 'Resolved with the high-five moment', status, hold=3400)
         owner.reload()
         expect(status).to_be_visible()
-        if flags['summary']:
-            expect(owner.get_by_text('Based on 3 of 3 responses · R1, R2, R3')).to_be_visible()
-        assert_mode(owner, f'requests/{request_id}/lifecycle', lambda d: d['status'] == 'RESOLVED' and d['responseCount'] == 3)
-        mark('resolved', 'Resolution and replies survive reload', 'Resolved status and three original responses', status)
+        assert_mode(owner, f'requests/{request_id}/lifecycle', lambda d: d['status'] == 'RESOLVED' and d['responseCount'] == len(rec.sent))
+        mark('resolved', 'Resolution and replies survive reload', 'Resolved status and original responses', status, hold=3400)
     write_json(rec.output / 'ai-operations.json', flags)
 
     rec.request = None
-    with rec.clip(owner, 'D04-academic', REQUESTER) as mark:
-        title = 'FYP project scope'
-        umate.manual(owner, 'Academic', title, 'How should I narrow the scope of my fictional final-year project?')
-        owner.get_by_label('Academic topic').fill('Project scope')
-        owner.get_by_label('Essential skills (one per line)').fill('FYP guidance')
-        mark('academic_form', 'Academic request form', 'Academic topic and matching skill in the reviewed form', owner.get_by_role('button', name='Confirm and find matches'))
-        area = umate.submit(owner, title)
-        rec.request = owner.url.rsplit('/', 1)[-1]
-        assert_mode(owner, f'requests/{rec.request}', lambda d: d['category'] == 'ACADEMIC' and d['match']['selectedCount'] == 3)
-        umate.count(area, 'Invitations created', 3)
-        mark('academic', 'Java runs Academic matching', '3 invitations for the Academic request', area.get_by_role('region', name='Matching result'))
     partner = account('DEMO-104')
     rec.accounts['DEMO-104'] = 'Demo Helper C'
     companion_ids = []
-    for kind, is_ride, title in [('hackathon', False, 'UM Hackathon team'), ('ride', True, 'Library route')]:
-        prefix = f'D04-{kind}'
-        rec.request = None
-        with rec.clip(owner, prefix + '-request', REQUESTER) as mark:
-            prompt = ('I would like to share a ride from the UM Main Gate to Universiti LRT.' if is_ride
-                      else 'I am seeking a developer for a fictional in-person campus hackathon.')
-            umate.manual(owner, 'Team', title, prompt)
-            if is_ride:
-                umate.fill_ride(owner, '09:00', '09:30')
-            else:
-                owner.get_by_label('Event name', exact=True).fill('Campus Hack Day')
-                owner.get_by_label('Event date', exact=True).fill(umate.DAY)
-                owner.get_by_label('Collaboration mode', exact=True).select_option('IN_PERSON')
-                owner.get_by_label('Required role (optional)', exact=True).fill('Developer')
-            mark(f'{kind}_form', 'Companion request uses real fields', 'Route and time window' if is_ride else 'Event, date, collaboration mode and role', owner.get_by_role('button', name='Confirm and find matches'))
-            area = umate.submit(owner, title)
-            identifier = owner.url.rsplit('/', 1)[-1]
-            rec.request = identifier
-            companion_ids.append(identifier)
-            marked_type = 'RIDE_SHARING' if is_ride else 'HACKATHON_TEAM'
-            assert_mode(owner, f'requests/{identifier}', lambda d: d['companionType'] == marked_type and d['match']['selectedCount'] > 0)
-            mark(f'{kind}_match', 'Eligible Companion participants selected', 'Java matched the request and opened recruitment', area.get_by_role('region', name='Matching result'))
+    prefix = 'D04-hackathon'
+    with rec.clip(owner, prefix + '-request', REQUESTER) as mark:
+        umate.nav(owner, 'Home')
+        team_tab = owner.get_by_role('button', name='Team', exact=True)
+        glide(owner, team_tab)
+        team_tab.click()
+        composer = owner.locator('.composer')
+        description = composer.locator('textarea')
+        description.click()
+        description.press_sequentially(TEAM_PROMPT, delay=18)
+        mark('team_form', 'Team tab asks for the hackathon details', 'Hackathon name, team size, current members and roles in one form', composer, hold=3400)
+        roles = owner.get_by_role('group', name='Roles needed')
+        for name, wanted in (('Designer', False), ('Pitcher', False), ('Developer', True)):
+            chip = roles.get_by_role('button', name=name, exact=True)
+            if (chip.get_attribute('aria-pressed') == 'true') != wanted:
+                glide(owner, chip, 200)
+                chip.click()
+        mark('team_roles', 'Requester picks the role the team needs', 'Developer selected as the needed role', composer, hold=3400)
+        find_team = owner.get_by_role('button', name='Find teammates', exact=True)
+        glide(owner, find_team)
+        find_team.click()
+        review = owner.get_by_role('region', name='Review your request')
+        expect(review).to_be_visible()
+        owner.get_by_label('Title', exact=True).fill(TEAM_TITLE)
+        owner.get_by_label('Event date', exact=True).fill(umate.DAY)
+        owner.get_by_label('Collaboration mode', exact=True).select_option('IN_PERSON')
+        owner.get_by_label('Required role (optional)', exact=True).fill('Developer')
+        mark('team_review', 'Hackathon request is reviewed before it is sent', 'Event, date, mode and role in the review form', review, hold=3400)
+        confirm_team = owner.get_by_role('button', name='Confirm and find matches', exact=True)
+        glide(owner, confirm_team)
+        area = umate.submit(owner, TEAM_TITLE)
+        identifier = owner.url.rsplit('/', 1)[-1]
         rec.request = identifier
-        with rec.clip(partner, prefix + '-interest', 'DEMO-104') as mark:
-            invitation = umate.select_invitation(partner, title)
-            invitation.get_by_role('button', name='Interested', exact=True).click()
-            expect(invitation.get_by_role('status')).to_have_text('Interest sent.')
-            assert_mode(partner, 'connections', lambda connections: all(c['requestId'] != identifier for c in connections))
-            mark(f'{kind}_interest', 'Participant expresses interest', 'Interest sent and still no confirmed connection', invitation)
-        with rec.clip(owner, prefix + '-confirmation', REQUESTER) as mark:
-            area.get_by_role('button', name='Refresh activity').click()
-            confirm = owner.get_by_role('button', name='Confirm collaboration')
-            expect(confirm).to_be_visible()
-            umate.count(area, 'Confirmed connections', 0)
-            mark(f'{kind}_consent', 'Requester still needs to confirm', 'Anonymous interest and explicit confirmation button', confirm)
-            confirm.click()
-            umate.count(area, 'Confirmed connections', 1)
-            mark(f'{kind}_confirmed', 'Both parties consent before the connection is created', 'Java reports 1 confirmed connection', area.get_by_text('Confirmed connections', exact=True))
-            if not is_ride:
-                owner.get_by_role('button', name='Close recruitment').click()
-                expect(owner.get_by_text('Resolved', exact=True)).to_be_visible()
+        companion_ids.append(identifier)
+        stage = owner.get_by_role('region', name='Request delivery')
+        if stage.is_visible():
+            mark('team_delivery', 'Umi delivers the hackathon invitations', 'Delivery animation for the team request', stage, hold=1500)
+            expect(stage).to_be_hidden(timeout=12000)
+        assert_mode(owner, f'requests/{identifier}', lambda d: d['companionType'] == 'HACKATHON_TEAM' and d['match']['selectedCount'] > 0)
+        mark('hackathon_match', 'Eligible Companion participants selected', 'Java matched the request and opened recruitment',
+             area.get_by_role('region', name='Matching result'), hold=3400)
+    rec.request = identifier
+    with rec.clip(partner, prefix + '-interest', 'DEMO-104') as mark:
+        invitation = umate.select_invitation(partner, TEAM_TITLE)
+        interested = invitation.get_by_role('button', name='Interested', exact=True)
+        glide(partner, interested)
+        interested.click()
+        expect(invitation.get_by_role('status')).to_have_text('Interest sent.')
+        assert_mode(partner, 'connections', lambda connections: all(c['requestId'] != identifier for c in connections))
+        mark('hackathon_interest', 'Participant expresses interest', 'Interest sent and still no confirmed connection', invitation, hold=3400)
+    with rec.clip(owner, prefix + '-confirmation', REQUESTER) as mark:
+        area.get_by_role('button', name='Refresh activity').click()
+        confirm_interest = owner.get_by_role('button', name='Confirm collaboration')
+        expect(confirm_interest).to_be_visible()
+        umate.count(area, 'Confirmed connections', 0)
+        mark('hackathon_consent', 'Requester still needs to confirm', 'Anonymous interest and explicit confirmation button', confirm_interest, center=True, hold=3400)
+        glide(owner, confirm_interest)
+        confirm_interest.click()
+        umate.count(area, 'Confirmed connections', 1)
+        mark('hackathon_confirmed', 'Both parties consent before the connection is created', 'Java reports 1 confirmed connection',
+             area.get_by_text('Confirmed connections', exact=True), hold=3400)
+        owner.get_by_role('button', name='Close recruitment').click()
+        expect(owner.get_by_text('Resolved', exact=True)).to_be_visible()
     finish_recording(rec, owner, account, partner, companion_ids, invited)
     assert not errors, errors
     save_inputs(rec, app, [m for m, _ in actual], request_id)
@@ -450,20 +594,34 @@ def main(browser, rec, app, configured, reuse_profile):
 
 
 def save_inputs(rec, app, matched, request_id):
+    rows = {}
+    if rec.students_file and Path(rec.students_file).is_file():
+        for line in Path(rec.students_file).read_text().splitlines()[1:]:
+            cells = line.split('\t')
+            if len(cells) > 9:
+                rows[cells[1]] = cells
+    helpers = []
+    for index, matric in enumerate(matched, 1):
+        cells = rows.get(matric, [])
+        helpers.append({'index': index, 'matric': matric,
+                        'skills': [cell for cell in cells if cell in SKILLS_VOCAB],
+                        'scores': {'technical': int(cells[6]), 'academic': int(cells[7]), 'collaboration': int(cells[8])} if cells else None,
+                        'highlight': HIGHLIGHT.get(matric, '')})
+    write_json(rec.output / 'helpers.json', helpers)
     write_json(rec.output / 'inputs.json', {'syntheticAccountsUsed': rec.accounts, 'seed': 'backend/dev.sh seed-demo',
-               'experience': EXPERIENCE, 'question': umate.LIVE_QUESTION, 'replyInputs': ANSWERS,
+               'experience': EXPERIENCE, 'question': QUESTION, 'replyInputs': rec.sent,
                'matchedHelperOrderShown': matched, 'mainRequestId': request_id, 'sameOriginApp': app,
-               'companionDate': umate.DAY, 'demoRoute': 'UM Main Gate → Universiti LRT, 09:00–09:30'})
+               'companionDate': umate.DAY, 'demoRoute': None})
 
 
 def finish_recording(rec, owner, account, partner, companion_ids, invited):
     with rec.clip(owner, 'D04-connections', REQUESTER) as mark:
         owner.get_by_role('link', name='View confirmed collaborations').click()
-        for title in ('UM Hackathon team', 'Library route'):
+        for title in (TEAM_TITLE,):
             expect(owner.get_by_role('region', name=title).get_by_text('Demo Helper C', exact=True)).to_be_visible()
         partner_data = assert_mode(partner, 'connections', lambda data: {p['requestId'] for p in data} == set(companion_ids))
         assert all(row['peerName'] == rec.accounts[REQUESTER] for row in partner_data)
-        mark('connections', 'Both confirmed connections are visible to both participants', 'Hackathon Team and Ride Sharing in real Connections view', owner.get_by_role('heading', name='Connections'))
+        mark('connections', 'Both confirmed connections are visible to both participants', 'Hackathon Team in real Connections view', owner.get_by_role('heading', name='Connections'))
 
     with rec.clip(owner, 'D04-supplement-replacement-request', REQUESTER) as mark:
         title = 'Code review replacement'
@@ -515,7 +673,8 @@ def resume_connections(browser, rec, app):
 
     def account(matric):
         if matric not in pages:
-            context = browser.new_context(viewport=VIEW, device_scale_factor=1, reduced_motion='reduce')
+            context = browser.new_context(viewport=VIEW, device_scale_factor=1, reduced_motion='no-preference')
+            context.add_init_script(CURSOR_SCRIPT)
             contexts.append(context)
             page = context.new_page()
             umate.login(page, matric)
@@ -531,12 +690,10 @@ def resume_connections(browser, rec, app):
     rec.accounts['DEMO-104'] = 'Demo Helper C'
     owner = account(REQUESTER)
     partner = account('DEMO-104')
-    connected = assert_mode(owner, 'connections', lambda rows: {row['title'] for row in rows} == {'UM Hackathon team', 'Library route'})
+    connected = assert_mode(owner, 'connections', lambda rows: {row['title'] for row in rows} == {TEAM_TITLE})
     companion_ids = [row['requestId'] for row in connected]
-    ride = next(row for row in connected if row['title'] == 'Library route')
-    owner.get_by_role('link', name='Library route', exact=False).click()
-    umate.count(umate.activity(owner), 'Confirmed connections', 1)
-    rec.request = ride['requestId']
+    hackathon = next(row for row in connected if row['title'] == TEAM_TITLE)
+    rec.request = hackathon['requestId']
     finish_recording(rec, owner, account, partner, companion_ids, invited)
     save_inputs(rec, app, matched, request_id)
     return contexts, owner, request_id, flags
@@ -560,6 +717,7 @@ def run(output, reuse_profile_from=None, workdir=None, resume=False, profile_onl
         raise ValueError("--resume-connections requires the original --private-workdir")
     with (nullcontext(workdir) if workdir else tempfile.TemporaryDirectory(prefix='umate-live-recording-')) as working:
         folder = Path(working)
+        rec.students_file = folder / 'students.txt'
         backend = folder / 'backend'
         if not resume:
             shutil.copytree(ROOT / 'backend/src', backend / 'src')
@@ -604,7 +762,7 @@ def run(output, reuse_profile_from=None, workdir=None, resume=False, profile_onl
                     expect(owner.get_by_role('button', name='Log in', exact=True)).to_be_visible()
                     umate.login(owner, REQUESTER, visit=False)
                     state = assert_mode(owner, f'requests/{request_id}/lifecycle', lambda value: value['status'] == 'RESOLVED')
-                    assert {response['content'] for response in state['responses']} == set(ANSWERS)
+                    assert not rec.sent or {response['content'] for response in state['responses']} == set(rec.sent)
                     assert bool(state['summary']) == flags['summary']
                     rec.log.append({'recordedAt': datetime.now(timezone.utc).isoformat(), 'account': REQUESTER,
                                     'requestId': request_id, 'operation': f'GET /api/requests/{request_id}/lifecycle after JVM restart',

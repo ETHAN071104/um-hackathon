@@ -1710,47 +1710,47 @@
     "lines": [
       {
         "number": 73,
-        "source": "  async function submit(event: FormEvent<HTMLFormElement>) {"
+        "source": "    }"
       },
       {
         "number": 74,
-        "source": "    event.preventDefault();"
+        "source": "  }"
       },
       {
         "number": 75,
-        "source": "    if (!details) return;"
+        "source": ""
       },
       {
         "number": 76,
-        "source": "    setBusy('Finding eligible students…');"
+        "source": "  async function submit(event: FormEvent<HTMLFormElement>) {"
       },
       {
         "number": 77,
-        "source": "    setError('');"
+        "source": "    event.preventDefault();"
       },
       {
         "number": 78,
-        "source": "    try {"
+        "source": "    if (!details) return;"
       },
       {
         "number": 79,
-        "source": "      const result = await authorized((token) => matchingApi.submit(token, submissionId, draftId, details));"
+        "source": "    setBusy('Finding eligible students…');"
       },
       {
         "number": 80,
-        "source": "      onSaved(result.id, result.companionType);"
+        "source": "    setError('');"
       },
       {
         "number": 81,
-        "source": "    } catch (failure) {"
+        "source": "    try {"
       },
       {
         "number": 82,
-        "source": "      setError(errorMessage(failure));"
+        "source": "      const result = await authorized((token) => matchingApi.submit(token, submissionId, draftId, details));"
       },
       {
         "number": 83,
-        "source": "    } finally {"
+        "source": "      onSaved(result.id, result.companionType);"
       }
     ]
   },

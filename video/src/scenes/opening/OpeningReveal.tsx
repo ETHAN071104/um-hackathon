@@ -1,6 +1,9 @@
 import type {CSSProperties} from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {FrameUmi} from '../../components/FrameMascot';
 import {easeMove, ramp, useReducedMotion} from '../../components/Motion';
+import {MascotIntro, MASCOT_INTRO_FRAMES} from './MascotIntro';
+import {NETWORK_FRAMES, NetworkHop, ZOOM_END, ZOOM_WIDTH} from './NetworkHop';
 import './opening.css';
 
 // Coordinates follow the 1440 px desktop Home capture. The hero grows in place.
@@ -8,7 +11,6 @@ const hero = {left: 160, top: 82, width: 752, height: 501};
 const centerY = hero.top + hero.height / 2;
 const categories = ['Tech', 'Academic', 'Career', 'Team'];
 const requests = [
-  ['Library route', 'Campus Companion · Ride Sharing · Resolved'],
   ['UM Hackathon team', 'Campus Companion · Hackathon Team · Resolved'],
   ['Debug a Java CSV report crash', 'Technical · Resolved'],
 ];
@@ -42,18 +44,68 @@ function HeroSurface({frame, reduced}: {frame: number; reduced: boolean}) {
   </svg>;
 }
 
+const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+// A pretend cursor, in page coordinates, that Umi's eyes follow. It is drawn for the film and is not user input.
+const cursorPath: [number, number, number][] = [[36, 640, 320], [44, 340, 372], [53, 520, 480], [60, 700, 430]];
+function cursorAt(local: number): [number, number] {
+  for (let i = 1; i < cursorPath.length; i++) {
+    const [t0, x0, y0] = cursorPath[i - 1], [t1, x1, y1] = cursorPath[i];
+    if (local <= t1) {
+      const k = ramp(local, t0, t1, easeMove);
+      return [x0 + (x1 - x0) * k, y0 + (y1 - y0) * k];
+    }
+  }
+  const last = cursorPath[cursorPath.length - 1];
+  return [last[1], last[2]];
+}
+
+/* The push-in on Umi's face (NetworkHop) dissolves into this Home screen at the same zoom, then the camera pulls back.
+ * Umi's face sits at screen (986, 304): page (741, 243) x 1.25 + the page's 60 px left offset. */
+const HOME_FACE = {x: 986, y: 304};
+const HOME_ZOOM = ZOOM_WIDTH / (190 * 1.25);
+/** "UMate" slams in on the high-five (frame 113, the contact in MascotIntro) and leaves as the hopping starts. */
+function Stamp({frame}: {frame: number}) {
+  const t = frame - 113;
+  if (t < 0 || frame > 152) return null;
+  const slam = ramp(t, 0, 5);
+  const out = ramp(frame, 141, 152);
+  return <div aria-hidden="true" style={{position: 'absolute', left: 0, right: 0, top: 60 - 90 * out, textAlign: 'center',
+    font: '820 250px/1 var(--display)', letterSpacing: '-0.055em', color: 'var(--brand-dark)', textShadow: '8px 8px 0 #26201C',
+    opacity: slam * (1 - out), transform: `scale(${2.3 - 1.3 * slam}) rotate(${-2 - 4 * (1 - slam)}deg)`}}>UMate</div>;
+}
+
+const HANDOFF = MASCOT_INTRO_FRAMES + NETWORK_FRAMES;     // frame where the pull-back begins
+const PULL_FRAMES = 32;
+
 export function OpeningReveal() {
-  const frame = useCurrentFrame();
+  const absolute = useCurrentFrame();
   const reduced = useReducedMotion();
+  if (absolute < MASCOT_INTRO_FRAMES) return <><MascotIntro frame={absolute} /><Stamp frame={absolute} /></>;
+  const network = absolute - MASCOT_INTRO_FRAMES;
+  const local = absolute - HANDOFF;
+  const homeIn = ramp(network, ZOOM_END - 3, NETWORK_FRAMES - 3);
+  const pull = ramp(local, 0, PULL_FRAMES, easeMove);
+  const zoom = Math.exp(Math.log(HOME_ZOOM) * (1 - pull));
+  const frame = 400;                       // Home is shown fully built; the reveal is the camera pull-back
   const lift = (start: number, end: number, distance: number): CSSProperties => {
     const progress = ramp(frame, start, end);
     return {opacity: progress, transform: reduced ? undefined : `translateY(${distance * (1 - progress)}px)`};
   };
   const composer = ramp(frame, 94, 126);
-  const mascot = ramp(frame, 116, 139);
+  const mascot = 1;
   const aside = ramp(frame, 130, 153);
+  const [cursorX, cursorY] = cursorAt(local);
+  // Umi's eyes sit near page (741, 243) while it peeks over the composer.
+  const gazeX = clamp((cursorX - 741) / 260, -1, 1) * ramp(local, 30, 36);
+  const gazeY = clamp((cursorY - 243) / 260, -1, 1) * ramp(local, 30, 36);
+  const blinkNow = local > 0 && local % 40 > 37;
+  const cursorShown = ramp(local, 32, 38);
 
   return <AbsoluteFill className="opening-reveal">
+    {network < ZOOM_END + 12 && <NetworkHop frame={network} />}
+    <Stamp frame={absolute} />
+    {network >= ZOOM_END - 3 && <div style={{position: 'absolute', inset: 0, opacity: homeIn, transformOrigin: `${HOME_FACE.x}px ${HOME_FACE.y}px`,
+      transform: `translate(${960 - HOME_FACE.x}px, ${540 - HOME_FACE.y}px) scale(${zoom})`}}>
     <div className="opening-page">
       <HeroSurface frame={frame} reduced={reduced} />
       <header className="opening-nav" style={lift(142, 161, -10)}>
@@ -71,6 +123,9 @@ export function OpeningReveal() {
             <p className="opening-greeting">Hi Demo</p>
             <h1>Find someone who's been there.</h1>
           </div>
+          <div className="opening-umi" style={{opacity: mascot, transform: reduced ? undefined : `translateY(${70 * (1 - mascot)}px)`}}>
+            <FrameUmi width={190} pose={{lookX: gazeX, lookY: gazeY, blink: blinkNow ? 1 : 0, sprout: reduced ? 0 : Math.sin(absolute * 0.28) * 4}} />
+          </div>
           <div className="opening-composer" style={{
             opacity: composer,
             clipPath: reduced ? undefined : `inset(0 0 ${(1 - composer) * 100}% 0 round 16px)`,
@@ -83,10 +138,7 @@ export function OpeningReveal() {
               <span>AI interprets your text. Leave out private details.</span><span>Enter manually</span>
             </div>
           </div>
-          <Img className="opening-mascot" src={staticFile('assets/mascot.jpg')} alt="UMate mascot" style={{
-            opacity: mascot,
-            transform: reduced ? undefined : `scale(${0.9 + mascot * 0.1})`,
-          }} />
+
         </section>
         <aside className="opening-help" style={{
           opacity: aside,
@@ -107,6 +159,11 @@ export function OpeningReveal() {
           </div>)}
         </section>
       </main>
+      <svg className="opening-cursor" width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"
+        style={{left: cursorX, top: cursorY, opacity: cursorShown}}>
+        <path d="M2 2 L2 24 L8 18.5 L12.5 28 L17 26 L12.6 16.8 L21 16.5 Z" fill="#fff" stroke="#26201C" strokeWidth="2" strokeLinejoin="round" />
+      </svg>
     </div>
+    </div>}
   </AbsoluteFill>;
 }

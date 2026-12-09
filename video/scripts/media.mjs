@@ -5,6 +5,9 @@ import {resolve} from 'node:path';
 import ffmpegPkg from '@ffmpeg-installer/ffmpeg';
 import ffprobePkg from '@ffprobe-installer/ffprobe';
 
+// AI voice speed multiplier (1.25x by default). Set UMATE_SPEED=1 for the old pace.
+export const speed = Number(process.env.UMATE_SPEED || 1.25);
+export const rated = (wordsPerMinute) => Math.round(wordsPerMinute * speed);
 export const video = fileURLToPath(new URL('../', import.meta.url));
 export const publicPath = (path) => resolve(video, 'public', path);
 export const output = (path) => resolve(video, 'out', path);
