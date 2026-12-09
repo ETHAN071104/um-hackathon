@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from
 import { RegistrationPage } from '../pages/AccountForms';
 import { CollaborationPage } from '../pages/CollaborationPage';
 import { ConnectionsPage } from '../pages/ConnectionsPage';
+import { ChatPanel } from './Chat';
 import { ContributionsPage } from '../pages/InvitationsPage';
 import { OnboardingPage } from '../pages/OnboardingPage';
 import { StudentProfile } from '../pages/StudentPages';
@@ -198,10 +199,10 @@ function StudentApp({ account, route }: { account: Account; route: string }) {
       content = <MeSubpage><OnboardingPage onConfirmed={() => go('me')} /></MeSubpage>;
       break;
     case 'collaboration':
-      content = <MeSubpage><CollaborationPage /></MeSubpage>;
+      content = <MeSubpage><CollaborationPage hideRide /></MeSubpage>;
       break;
     case 'connections':
-      content = <MeSubpage><ConnectionsPage /></MeSubpage>;
+      content = <MeSubpage><ConnectionsPage renderExtra={(item) => <ChatPanel thread={`connection:${item.id}`} name={item.peerName} />} /></MeSubpage>;
       break;
     case 'contributions':
       content = <MeSubpage><ContributionsPage /></MeSubpage>;

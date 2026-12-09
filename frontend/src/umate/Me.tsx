@@ -77,10 +77,6 @@ export function Me({ account, onLogout, signingOut }: { account: Account; onLogo
         <a href="#/collaboration" className="link small" aria-label="Edit hackathon preferences">Edit</a>
       </div>
       <div className="pref">
-        <div><b>Ride Sharing</b><div className="small muted">Set a public route and time</div></div>
-        <a href="#/collaboration" className="link small" aria-label="Edit ride preferences">Edit</a>
-      </div>
-      <div className="pref">
         <div><b>Connections</b><div className="small muted">Your confirmed collaborations</div></div>
         <a href="#/connections" className="link small">View connections</a>
       </div>

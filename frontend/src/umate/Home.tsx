@@ -11,11 +11,12 @@ import { go } from './ui';
 
 type CategoryChoice = 'tech' | 'academic' | 'career' | 'team';
 const categories: [CategoryChoice, string][] = [['tech', 'Tech'], ['academic', 'Academic'], ['career', 'Career'], ['team', 'Team']];
+const COURSES = ['WIX1002 Fundamentals of Programming', 'WIA1002 Data Structure'];
 const placeholders: Record<CategoryChoice, string> = {
   tech: 'My nested loop prints one row short. Why?',
   academic: 'Which WIX1002 topics should I revise?',
   career: 'How should I prepare for a software engineering interview?',
-  team: 'Describe the teammates or ride you need.',
+  team: 'Describe the teammates you need.',
 };
 
 export function Home({ account, inbox, inboxError }: { account: Account; inbox: Inbox | null; inboxError: string }) {
@@ -51,19 +52,18 @@ export function Home({ account, inbox, inboxError }: { account: Account; inbox: 
 
 function Composer({ model, firstName }: { model: RequestComposer; firstName: string }) {
   const [selected, setSelected] = useState<CategoryChoice | null>(null);
-  const [skill, setSkill] = useState('');
-  const [topic, setTopic] = useState('');
-  const [career, setCareer] = useState('Internship preparation');
-  const [companion, setCompanion] = useState<CompanionType>('HACKATHON_TEAM');
-  const [eventName, setEventName] = useState('');
-  const [role, setRole] = useState('');
+  const [skill, setSkill] = useState('Java');
+  const [topic, setTopic] = useState(COURSES[0]);
+  const [career, setCareer] = useState('Interview experience');
+  const companion: CompanionType = 'HACKATHON_TEAM';
+  const [eventName, setEventName] = useState('UM Hackathon 2026');
   const [help, setHelp] = useState('Debug');
   const [acadKind, setAcadKind] = useState<'course' | 'fyp'>('course');
-  const [company, setCompany] = useState('');
-  const [careerRole, setCareerRole] = useState('');
+  const [company, setCompany] = useState('Intel');
+  const [careerRole, setCareerRole] = useState('SWE intern');
   const [teamSize, setTeamSize] = useState('4');
   const [members, setMembers] = useState('2');
-  const [roles, setRoles] = useState<string[]>([]);
+  const [roles, setRoles] = useState<string[]>(['Designer', 'Pitcher']);
   const { description, setDescription, maxDescription, analyzing, busy, aiReady, analyze, manual, matching } = model;
   const [focused, setFocused] = useState(false);
   const typing = focused && description.length > 0;
@@ -88,7 +88,7 @@ function Composer({ model, firstName }: { model: RequestComposer; firstName: str
       academicTopic: selected === 'academic' ? (acadKind === 'fyp' && !topic ? 'FYP' : topic) : selected === 'career' ? career : '',
       companionType: selected === 'team' ? companion : '',
       eventName: selected === 'team' && companion === 'HACKATHON_TEAM' ? eventName : '',
-      role: selected === 'team' && companion === 'HACKATHON_TEAM' ? (roles[0] ?? role) : '',
+      role: selected === 'team' && companion === 'HACKATHON_TEAM' ? (roles[0] ?? '') : '',
     });
   }
 
@@ -118,33 +118,34 @@ function Composer({ model, firstName }: { model: RequestComposer; firstName: str
           placeholder={selected ? placeholders[selected] : 'Ask anything. We find the right students.'}
           onChange={(event) => setDescription(event.target.value)} />
       </label>
-      {selected === 'tech' && <select className="field" aria-label="Technology" value={skill}
-        onChange={(event) => setSkill(event.target.value)} disabled={busy}>
-        <option value="">Any technology</option>
-        {['Java', 'Python', 'Git', 'React'].map((name) => <option key={name}>{name}</option>)}
-      </select>}
-      {selected === 'tech' && <select className="field" aria-label="Type of help" value={help}
-        onChange={(event) => setHelp(event.target.value)} disabled={busy}>
-        {['Debug', 'Concept', 'Setup', 'Code review'].map((name) => <option key={name}>{name}</option>)}
-      </select>}
+      <div className="cat-fields">
+      {selected === 'tech' && <div className="grid2">
+        <select className="field" aria-label="Technology" value={skill}
+          onChange={(event) => setSkill(event.target.value)} disabled={busy}>
+          {['Java', 'Python', 'Git', 'React'].map((name) => <option key={name}>{name}</option>)}
+        </select>
+        <select className="field" aria-label="Type of help" value={help}
+          onChange={(event) => setHelp(event.target.value)} disabled={busy}>
+          {['Debug', 'Concept', 'Setup', 'Code review'].map((name) => <option key={name}>{name}</option>)}
+        </select>
+      </div>}
       {selected === 'academic' && <div className="field-stack">
-        <div className="seg" role="group" aria-label="Academic type">
-          <button type="button" className={acadKind === 'course' ? 'on' : undefined} aria-pressed={acadKind === 'course'}
-            onClick={() => setAcadKind('course')}>Course or exam</button>
-          <button type="button" className={acadKind === 'fyp' ? 'on' : undefined} aria-pressed={acadKind === 'fyp'}
-            onClick={() => setAcadKind('fyp')}>FYP</button>
+        <div className="tags" role="group" aria-label="Academic type">
+          <button type="button" className={`tag${acadKind === 'course' ? ' on' : ''}`} aria-pressed={acadKind === 'course'}
+            onClick={() => { setAcadKind('course'); setTopic(COURSES[0]); }}>Course or exam</button>
+          <button type="button" className={`tag${acadKind === 'fyp' ? ' on' : ''}`} aria-pressed={acadKind === 'fyp'}
+            onClick={() => { setAcadKind('fyp'); setTopic(''); }}>FYP</button>
         </div>
-        {acadKind === 'course' && <select className="field" aria-label="Common courses" value=""
-          onChange={(event) => { if (event.target.value) setTopic(event.target.value); }} disabled={busy}>
-          <option value="">Pick a course, or type below</option>
-          {['WIX1002 Fundamentals of Programming', 'WIA1002 Data Structure'].map((name) => <option key={name}>{name}</option>)}
-        </select>}
-        <input className="field" aria-label="Course or topic" placeholder={acadKind === 'fyp' ? 'FYP topic' : 'Course, exam, or FYP topic'}
-          value={topic} onChange={(event) => setTopic(event.target.value)} disabled={busy} />
+        {acadKind === 'course'
+          ? <select className="field" aria-label="Course" value={topic} onChange={(event) => setTopic(event.target.value)} disabled={busy}>
+            {COURSES.map((name) => <option key={name}>{name}</option>)}
+          </select>
+          : <input className="field" aria-label="Course or topic" placeholder="FYP topic" value={topic}
+            onChange={(event) => setTopic(event.target.value)} disabled={busy} />}
       </div>}
       {selected === 'career' && <select className="field" aria-label="Type of question" value={career}
         onChange={(event) => setCareer(event.target.value)} disabled={busy}>
-        {['Internship preparation', 'Interview preparation', 'Interview experience', 'Company experience', 'Resume or portfolio']
+        {['Interview experience', 'Internship preparation', 'Interview preparation', 'Company experience', 'Resume or portfolio']
           .map((type) => <option key={type}>{type}</option>)}
       </select>}
       {selected === 'career' && <div className="grid2">
@@ -154,18 +155,8 @@ function Composer({ model, firstName }: { model: RequestComposer; firstName: str
           onChange={(event) => setCareerRole(event.target.value)} disabled={busy} />
       </div>}
       {selected === 'team' && <>
-        <div className="seg" role="group" aria-label="Campus Companion type">
-          <button type="button" className={companion === 'HACKATHON_TEAM' ? 'on' : undefined}
-            aria-pressed={companion === 'HACKATHON_TEAM'} onClick={() => setCompanion('HACKATHON_TEAM')}>Hackathon Team</button>
-          <button type="button" className={companion === 'RIDE_SHARING' ? 'on' : undefined}
-            aria-pressed={companion === 'RIDE_SHARING'} onClick={() => setCompanion('RIDE_SHARING')}>Ride Sharing</button>
-        </div>
-        {companion === 'HACKATHON_TEAM' && <div className="grid2">
-          <input className="field" aria-label="Hackathon name" placeholder="Hackathon name" value={eventName}
-            onChange={(event) => setEventName(event.target.value)} />
-          <input className="field" aria-label="Role needed" placeholder="Role needed" value={role}
-            onChange={(event) => setRole(event.target.value)} />
-        </div>}
+        {companion === 'HACKATHON_TEAM' && <input className="field" aria-label="Hackathon name" placeholder="Hackathon name" value={eventName}
+          onChange={(event) => setEventName(event.target.value)} />}
         {companion === 'HACKATHON_TEAM' && <>
           <div className="grid2">
             <label className="lbl">Team size required
@@ -181,10 +172,10 @@ function Composer({ model, firstName }: { model: RequestComposer; firstName: str
                 <button key={name} type="button" className={`tag${roles.includes(name) ? ' on' : ''}`} aria-pressed={roles.includes(name)}
                   onClick={() => setRoles((current) => current.includes(name) ? current.filter((x) => x !== name) : [...current, name])}>{name}</button>)}
             </div>
-            <span className="xs muted">Matching uses the first role you pick. All roles and team size are added to your request text.</span>
           </div>
         </>}
       </>}
+      </div>
       <label className="composer-privacy small muted"><input type="checkbox" checked disabled /> Ask anonymously</label>
       <button className="btn block" type="submit" disabled={busy}>
         {analyzing ? 'Interpreting your request…' : selected === 'team' && companion === 'HACKATHON_TEAM' ? 'Find teammates' : 'Find people'}

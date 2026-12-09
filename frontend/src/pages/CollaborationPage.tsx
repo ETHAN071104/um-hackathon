@@ -4,7 +4,7 @@ import { errorMessage } from '../services/api';
 import { useAuth } from '../services/auth';
 import { emptyRide, matchingApi, type Collaboration, type MeetingArea } from '../services/matching';
 
-export function CollaborationPage() {
+export function CollaborationPage({ hideRide = false }: { hideRide?: boolean } = {}) {
   const { authorized } = useAuth();
   const [preferences, setPreferences] = useState<Collaboration | null>(null);
   const [areas, setAreas] = useState<MeetingArea[]>([]);
@@ -62,9 +62,9 @@ export function CollaborationPage() {
         <ModeField id="offer-mode" value={preferences.hackathon.mode}
           onChange={(mode) => setPreferences({ ...preferences, hackathon: { ...preferences.hackathon!, mode } })} />
       </div>}
-      <label className="check-label"><input type="checkbox" checked={!!preferences.ride}
-        onChange={(event) => setPreferences({ ...preferences, ride: event.target.checked ? emptyRide : null })} /> Opt in to ride sharing</label>
-      {preferences.ride && <RideFields value={preferences.ride} areas={areas} prefix="offer-ride"
+      {!hideRide && <label className="check-label"><input type="checkbox" checked={!!preferences.ride}
+        onChange={(event) => setPreferences({ ...preferences, ride: event.target.checked ? emptyRide : null })} /> Opt in to ride sharing</label>}
+      {!hideRide && preferences.ride && <RideFields value={preferences.ride} areas={areas} prefix="offer-ride"
         onChange={(ride) => setPreferences({ ...preferences, ride })} />}
       {message && <p role="status">{message}</p>}
       <button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save preferences'}</button>

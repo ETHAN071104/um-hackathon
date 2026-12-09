@@ -256,7 +256,7 @@ h1,h2,h3,.section-title{font-family:var(--display)}
 .peek-front{z-index:2;top:-86px}
 .btn{border-bottom-width:0;box-shadow:0 2px 0 rgba(38,32,28,.35)}
 .seg button.on{background:var(--brand-soft);color:var(--ink)}
-@media (min-width:900px){.hero h1{font-size:34px}.composer-wrap{margin-top:76px}.peek{width:140px;top:-104px;right:40px}.peek-front{top:-104px}}
+@media (min-width:900px){.hero-head h1{font-size:34px}.composer-wrap{margin-top:76px}.peek{width:140px;top:-104px;right:40px}.peek-front{top:-104px}}
 
 /* Request journey and signature moments */
 .stage{position:relative;border:1.5px solid var(--ink);border-radius:14px;background:var(--surface);padding:14px 16px;overflow:hidden;display:grid;gap:10px}
@@ -291,3 +291,44 @@ h1,h2,h3,.section-title{font-family:var(--display)}
 .demo-login{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
 .demo-login p{margin:0}
 .demo-switch{font:500 12px var(--font);color:var(--muted);background:#F3EDE7;border:0;border-radius:8px;padding:7px 8px;min-height:32px;cursor:pointer}
+
+/* Sizing taken from the original prototype: soft peach panel, large heading, plain white composer card. */
+.hero{background:#F7E3D7;border-radius:24px;padding:22px 18px 18px;gap:16px}
+.hero-head{gap:4px}
+.hero-head h1{font:700 30px/1.05 var(--display);letter-spacing:-.9px;padding-right:100px}
+.greeting{font-size:14px;color:#8E3219}
+.composer{border:0;box-shadow:none;border-radius:16px;padding:14px;gap:12px}
+.peek{top:-70px;right:22px;width:104px}
+.peek-front{top:-70px}
+.composer-wrap{margin-top:34px}
+@media (min-width:900px){
+  .hero{border-radius:28px;padding:36px 36px 30px;gap:22px}
+  .hero-head h1{font-size:48px;letter-spacing:-1.5px;padding-right:200px}
+  .composer-wrap{margin-top:30px}
+  .peek{top:-112px;right:36px;width:150px}
+  .peek-front{top:-112px}
+}
+.team-roster{border:0;border-radius:24px;background:#F7E3D7}
+
+.cat-fields{display:flex;flex-direction:column;gap:12px}
+
+/* Meetup preview */
+.meet-open{padding-left:0;color:var(--brand-text);font-weight:600}
+.meet{margin-top:8px;padding:12px 14px;background:#FBF7F2;border-radius:12px;display:flex;flex-direction:column;gap:10px}
+.meet-preview{margin:0;color:#7A5300}
+.meet-form,.meet-fields,.meet-summary,.meet-senior{display:flex;flex-direction:column;gap:10px}
+.meet-summary p,.meet-senior p{margin:0}
+.meet-senior{background:#fff;border-radius:10px;padding:10px 12px}
+.meet-actions{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+
+/* Chat (preview) */
+.chat-list{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto}
+.chat-list p{margin:0}
+.chat-msg{max-width:85%;padding:8px 12px;border-radius:14px;background:#fff;overflow-wrap:anywhere}
+.chat-mine{align-self:flex-end;background:#F7E3D7;border-bottom-right-radius:4px}
+.chat-invite{display:flex;flex-direction:column;gap:4px;width:min(100%,340px)}
+.chat-peek{padding-left:0;align-self:flex-start}
+.chat-quick{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 13px var(--font);color:var(--ink-2);background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chat-compose{display:flex;gap:8px}
+.chat-compose .field{flex:1;min-width:0}

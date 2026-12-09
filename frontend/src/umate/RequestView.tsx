@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Umi } from './mascot/Mascot';
+import { ChatPanel } from './Chat';
 import { DeliveryStage, HighFive, JourneyStrip, MatiArrival, useNewResponses } from './RequestMoments';
 import { SummaryView, useRequestLifecycle } from '../pages/RequestLifecyclePanel';
 import { categoryLabel, outcomeLabels, useSavedRequest } from '../pages/SavedRequestsPage';
@@ -74,7 +75,7 @@ function OwnedRequest({ item, areas, onStatus }: {
         <Umi width={72} expression="joy" gaze="off" />
         <h2 className="display">Resolved</h2>
       </section>}
-      {!companion && state && <Answers state={state} fresh={fresh} />}
+      {!companion && state && <Answers state={state} fresh={fresh} requestId={item.id} />}
       {companion && state && <Interests activity={activity} state={state} />}
     </div>
     <aside className="stack request-aside">
@@ -95,7 +96,7 @@ function OwnedRequest({ item, areas, onStatus }: {
   </div>;
 }
 
-function Answers({ state, fresh }: { state: RequestLifecycle; fresh: number }) {
+function Answers({ state, fresh, requestId }: { state: RequestLifecycle; fresh: number; requestId: string }) {
   return <section aria-labelledby="answers-title">
     <h2 id="answers-title" className="section-title">Original student responses</h2>
     {state.responseCount === 0 && <p className="small muted">No responses yet.</p>}
@@ -105,6 +106,7 @@ function Answers({ state, fresh }: { state: RequestLifecycle; fresh: number }) {
         <div className="section-line"><b>Response {response.reference}</b>
           <time dateTime={response.createdAt} className="xs muted">{new Date(response.createdAt).toLocaleDateString('en')}</time></div>
         <p className="request-description">{response.content}</p>
+        <ChatPanel thread={`${requestId}:${response.reference}`} name={response.reference} anonymous />
       </div>
     </article>)}
   </section>;
